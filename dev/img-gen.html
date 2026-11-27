@@ -15,7 +15,7 @@ window.onload = function() {
   canvas.style.border = "1px solid grey";
   canvas.width = canvas.height =  80;
   const ctx = canvas.getContext('2d');
-  
+  const name = 
   //gear(ctx); // 32, 32
   //cross(ctx); // 32, 32
   //menu(ctx); // 32, 32
@@ -35,7 +35,7 @@ window.onload = function() {
   
   // Open in web browser to download.
   let link = document.createElement('a');
-  link.download = "temperature" + ".png";
+  link.download = name + ".png";
   link.href = canvas.toDataURL();
   link.style.position = "absolute";
   link.style.top = "10px";
@@ -52,7 +52,7 @@ function pick(ctx) {
   ctx.beginPath();
   const aa = a * 5 / 8;
   ctx.arc(64, 64, 60, aa - a / 10, aa + a / 10);
-  ctx.arc(70, 70, 60, aa + a / 16, aa - a / 16, true);
+  ctx.arc(84, 84, 81, aa + a / 20, aa - a / 20, true);
   ctx.fill();
   
   ctx.strokeStyle = "#000000";
@@ -62,6 +62,8 @@ function pick(ctx) {
   ctx.moveTo(20, 20);
   ctx.lineTo(64, 64);
   ctx.stroke();
+  
+  return "pickaxe";
 }
 
 
@@ -74,7 +76,9 @@ function temp(ctx) {
   ctx.closePath()
   ctx.strokeStyle = "#ffffff"
   ctx.lineWidth = 2
-  ctx.stroke()
+  ctx.stroke();
+  
+  return "temperature";
 }
 
 function notImpl(ctx) {

@@ -1,5 +1,6 @@
-import {COLOR} from './ui-properties.js';
+import {COLOR, SHORT_VIBRATE} from './ui-properties.js';
 import {ITEMS, FLUIDS} from './item-definitions.js';
+import {STATE} from './entity-properties.js';
 import {SPRITES} from './sprite-pool.js';
 
 function UiInventory(parent, x, y) {
@@ -11,6 +12,8 @@ function UiInventory(parent, x, y) {
   this.wrap = 100;
   this.start = 0;
   this.end = 100;
+  
+  this.pressedSlot = -1;
 }
 
 UiInventory.prototype.set = function(inventory) {
@@ -50,7 +53,8 @@ UiInventory.prototype.draw = function(ctx) {
       const j = this.start + i + row * this.wrap;
       const isFull = this.inventory.amounts[j] >= this.inventory.filters?.[j]?.amount * 2;
       ctx.fillStyle = isFull && this.isOutput ?
-          "#686028" : COLOR.background3;
+          "#686028" : this.pressedSlot == j ?
+          COLOR.backgroundPressed : COLOR.background3;
       ctx.fillRect(x + i * 46, y + row * 46, 40, 40);
       ctx.strokeRect(x + i * 46, y + row * 46, 40, 40);
       if (!this.inventory.items[j] && 
@@ -77,6 +81,67 @@ UiInventory.prototype.draw = function(ctx) {
     }
   }
   ctx.textAlign = "start";
+};
+
+UiInventory.prototype.touchStart = function(e, doubleTap) {
+  if (!this.inventory) return;
+  const x = Math.floor(this.parent.x + this.x),
+        y = Math.floor(this.parent.y + this.y);
+  const t = e.touches[0];
+  const dx = t.clientX - x, dy = t.clientY - y;
+  const amount = (this.end < this.inventory.capacity ? this.end : this.inventory.capacity) - this.start;
+  const rows = Math.ceil(amount / this.wrap);
+  if (dx < 0 || dx > 46 * Math.min(this.warp, amount) ||
+      dy < 0 || dy > 46 * rows) return;
+  if (dx % 46 > 40 || dy % 46 > 40) return;
+  const slot = this.start + Math.floor(dx / 46) +
+      this.wrap * Math.floor(dy / 46);
+  if (slot >= this.end || slot >= this.inventory.capacity) return;
+  this.pressedSlot = slot;
+};
+
+UiInventory.prototype.touchMove = function(e, longTouch, doubleTap) {
+  if (this.pressedSlot == -1) return;
+  this.pressedSlot = -1;
+};
+
+UiInventory.prototype.touchEnd = function(e, shortTouch, doubleTap) {
+  if (this.pressedSlot == -1) return;
+  action: {
+    if (doubleTap) {
+      const item = this.inventory.items[this.pressedSlot];
+      const amount = this.inventory.amounts[this.pressedSlot];
+      if (!item || !amount) break action;
+      const world = this.parent.ui.world;
+      const entity = this.parent.selectedEntity;
+      if (this.inventory == world.character.inventory) {
+        const count = entity.insert(item, amount, world.playTime);
+        this.inventory.extract(item, count);
+      } else {
+        const count = world.character.inventory.insert(item, amount);
+        this.inventory.extract(item, count);
+        for (let inputEntity of entity.inputEntities) {
+          if (inputEntity.state == STATE.outputFull ||
+              inputEntity.state == STATE.itemReady) {
+            inputEntity.nextUpdate = world.playTime;
+          }
+        }
+      }
+      navigator.vibrate(SHORT_VIBRATE);
+    }
+  }
+  this.pressedSlot = -1;
+};
+
+UiInventory.prototype.touchLong = function(e, doubleTap) {
+  if (this.pressedSlot == -1) return;
+  const item = this.inventory.items[this.pressedSlot];
+  const amount = this.inventory.amounts[this.pressedSlot];
+  if (!doubleTap) {
+    this.parent.ui.dragStart(item, amount);
+  } else {
+    
+  }
 };
 
 function UiFluidInventory(parent, x, y) {

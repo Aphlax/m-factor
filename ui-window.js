@@ -8,7 +8,7 @@ import {S} from './sprite-pool.js';
 import {SETTINGS} from './storage.js';
 
 const OPEN_HEIGHT = 44 + 2 * 46;
-const MIN_Y = 222;
+const MIN_Y = 220;
 
 /*
   default buttons:
@@ -40,14 +40,18 @@ function UiWindow(ui, canvas) {
   this.entityUi = undefined;
   this.defaultUi = {};
   this.showDefaultUi = true;
+  this.touchStartInside = false;
 }
 
 UiWindow.prototype.scrollX = function(position) {
   this.scrollerX.scrollTo(position);
 };
 
-UiWindow.prototype.scrollY = function(position) {
+UiWindow.prototype.scrollY = function(position, max) {
   this.scroller.scrollTo(position);
+  if (max) {
+    this.scroller.max = max;
+  }
 };
 
 UiWindow.prototype.update = function(dt) {
@@ -84,14 +88,16 @@ UiWindow.prototype.draw = function(ctx, playTime) {
     const label = entity.label ||
         RESOURCE_LABELS[entity.id] ||
         "Tree";
-    ctx.fillText(label, 8, y + 17);
+    ctx.fillText(label, (width - 362) / 2, y + 18);
     window.numberOtherDraws++;
     
     if (SETTINGS.debugInfo) {
       const info = entity.type ?
           entity.x + " " + entity.y :
           entity.x.toFixed(1) + " " + entity.y.toFixed(1);
-      ctx.fillText(info, width / 2 + 10, y + 17);
+      ctx.textAlign = "end";
+      ctx.fillText(info, (width + 362) / 2, y + 18);
+      ctx.textAlign = "start";
     }
   }
   
@@ -120,6 +126,10 @@ UiWindow.prototype.touchStart = function(e, doubleTap) {
   if (e.touches.length == 1 && !doubleTap) {
     this.scroller.startDrag(e.touches[0].clientY);
   }
+  if (e.touches[0].clientY < this.canvasHeight - this.height + 32) return;
+  if (e.touches.length == 1) {
+    this.touchStartInside = true;
+  }
   
   for (let c of this.entityUi.all) {
     c.touchStart?.(e, doubleTap);
@@ -140,6 +150,7 @@ UiWindow.prototype.touchMove = function(e, longTouch, doubleTap) {
     }
   }
   
+  if (!this.touchStartInside) return;
   for (let c of this.entityUi.all) {
     c.touchMove?.(e, longTouch, doubleTap);
   }
@@ -152,6 +163,8 @@ UiWindow.prototype.touchMove = function(e, longTouch, doubleTap) {
 
 UiWindow.prototype.touchEnd = function(e, shortTouch, doubleTap) {
   this.scroller.endDrag();
+  if (!this.touchStartInside) return;
+  this.touchStartInside = false;
   
   for (let c of this.entityUi.all) {
     c.touchEnd?.(e, shortTouch, doubleTap);
@@ -168,6 +181,7 @@ UiWindow.prototype.touchLong = function(e, doubleTap) {
     this.scroller.endDrag();
   }
   
+  if (!this.touchStartInside) return;
   for (let c of this.entityUi.all) {
     c.touchLong?.(e, doubleTap);
   }
@@ -198,7 +212,7 @@ UiWindow.prototype.initialize = function() {
   this.entityUis.set(NATURAL.resource, {
     resource: new UiResource(this, padding, 40),
     gather: new UiResourceGather(this, this.canvasWidth / 2, 40)
-        .setType(NATURAL.resource).setMaxProgress(2),
+        .setType(NATURAL.resource).setMaxProgress(3),
   });
   
   this.entityUis.set(NATURAL.tree, {
@@ -520,6 +534,7 @@ UiWindow.prototype.set = function(entity, scrollToOpenHeight) {
   this.defaultUi.inventoryLabel.y += 30;
   this.defaultUi.inventory.y += 60;
   
+  if (this.scrollerX.pos) return;
   this.scroller.max = defaultY + padding + 54 +
       Math.ceil(charInventory.capacity / 8) * 46;
 };
@@ -540,7 +555,7 @@ function Scroller(min, max) {
 Scroller.prototype.scrollTo = function(target) {
   const d = target - this.pos;
   if (!d) return this.velocity = 0;
-  this.velocity = d * FRICTION;// + Math.sign(d) * MIN_VELOCITY;
+  this.velocity = d * FRICTION * 0.88;
 }
 
 Scroller.prototype.startDrag = function(point) {

@@ -35,6 +35,8 @@ function GameUi(game, canvas) {
   
   this.mode = MODE.none;
   this.lastUpdate = 0;
+  this.dragItem = 0;
+  this.dragAmount = 0;
   
   this.shortTouch = false;
   this.longTouchEnd = 0;
@@ -113,12 +115,16 @@ GameUi.prototype.draw = function(ctx, time) {
     ctx.strokeStyle = COLOR.longTouchIndicator;
     ctx.lineWidth = Math.floor(intensity * 10) * 2;
     ctx.strokeRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    window.numberOtherDraws++;
     ctx.lineWidth = Math.floor(intensity * 10);
     ctx.strokeRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    window.numberOtherDraws++;
     ctx.globalAlpha = 1;
+    window.numberOtherDraws += 2;
   }
+};
+
+GameUi.prototype.dragStart = function(item, amount) {
+  this.dragItem = item;
+  this.dragAmount = amount;
 };
 
 GameUi.prototype.touchStart = function(e) {

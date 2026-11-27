@@ -2,6 +2,21 @@ import {I} from './item-definitions.js';
 import {NAME} from './entity-properties.js';
 import {S} from './sprite-pool.js';
 
+/** Order categories  */
+const NONE = 1,
+    MATERIAL = 2,
+    COMPONENT = 3,
+    SCIENCE = 4,
+    LOGISTICS = 6,
+    STORAGE = 7,
+    PROCESSING = 8,
+    PRODUCTION = 9,
+    LIQUIDS = 10,
+    ELECTRIC = 11,
+    TRAINS = 12,
+    LOGIC = 13,
+    MILITARY = 14;
+
 export const RECIPES = [
   {
     prototypeName: "iron-plate",
@@ -13,6 +28,7 @@ export const RECIPES = [
     ],
     entities: [NAME.stoneFurnace, NAME.steelFurnace, NAME.electricFurnace],
     duration: 3200,
+    order: [MATERIAL, 1],
   },
   {
     prototypeName: "copper-plate",
@@ -24,6 +40,7 @@ export const RECIPES = [
     ],
     entities: [NAME.stoneFurnace, NAME.steelFurnace, NAME.electricFurnace],
     duration: 3200,
+    order: [MATERIAL, 2],
   },
   {
     prototypeName: "stone-brick",
@@ -35,6 +52,7 @@ export const RECIPES = [
     ],
     entities: [NAME.stoneFurnace, NAME.steelFurnace, NAME.electricFurnace],
     duration: 3200,
+    order: [MATERIAL, 6],
   },
   {
     prototypeName: "steel-plate",
@@ -46,6 +64,7 @@ export const RECIPES = [
     ],
     entities: [NAME.stoneFurnace, NAME.steelFurnace, NAME.electricFurnace],
     duration: 16000,
+    order: [MATERIAL, 5],
   },
   {
     prototypeName: "iron-gear-wheel",
@@ -57,6 +76,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [COMPONENT, 1],
   },
   {
     prototypeName: "electronic-circuit",
@@ -69,6 +89,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [COMPONENT, 3],
   },
   {
     prototypeName: "copper-cable",
@@ -80,6 +101,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [COMPONENT, 2],
   },
   {
     prototypeName: "automation-science-pack",
@@ -92,6 +114,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [SCIENCE, 1],
   },
   {
     prototypeName: "basic-oil-processing",
@@ -104,6 +127,7 @@ export const RECIPES = [
     entities: [NAME.oilRefinery],
     duration: 5000,
     sprite: S.basicOilProcessingRecipe,
+    order: [LIQUIDS, 1],
   },
   {
     prototypeName: "plastic-bar",
@@ -116,6 +140,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 1000,
+    order: [MATERIAL, 5],
   },
   {
     prototypeName: "advanced-circuit",
@@ -129,6 +154,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
+    order: [COMPONENT, 4],
   },
   {
     prototypeName: "advanced-oil-processing",
@@ -144,6 +170,7 @@ export const RECIPES = [
     entities: [NAME.oilRefinery],
     duration: 5000,
     sprite: S.advancedOilProcessingRecipe,
+    order: [LIQUIDS, 2],
   },
   {
     prototypeName: "heavy-oil-cracking",
@@ -157,6 +184,7 @@ export const RECIPES = [
     entities: [NAME.chemicalPlant],
     duration: 2000,
     sprite: S.heavyOilCrackingRecipe,
+    order: [LIQUIDS, 3],
   },
   {
     prototypeName: "light-oil-cracking",
@@ -170,6 +198,7 @@ export const RECIPES = [
     entities: [NAME.chemicalPlant],
     duration: 2000,
     sprite: S.lightOilCrackingRecipe,
+    order: [LIQUIDS, 4],
   },
   {
     prototypeName: "coal-liquefaction",
@@ -186,6 +215,7 @@ export const RECIPES = [
     entities: [NAME.oilRefinery],
     duration: 5000,
     sprite: S.coalLiquefactionRecipe,
+    order: [LIQUIDS, 5],
   },
   {
     prototypeName: "sulfur",
@@ -198,6 +228,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 1000,
+    order: [LIQUIDS, 6],
   },
   {
     prototypeName: "solid-fuel-from-heavy-oil",
@@ -210,6 +241,7 @@ export const RECIPES = [
     entities: [NAME.chemicalPlant],
     duration: 1000,
     sprite: S.solidFuelFromHeavyOilRecipe,
+    order: [LIQUIDS, 7],
   },
   {
     prototypeName: "solid-fuel-from-light-oil",
@@ -222,6 +254,7 @@ export const RECIPES = [
     entities: [NAME.chemicalPlant],
     duration: 1000,
     sprite: S.solidFuelFromLightOilRecipe,
+    order: [LIQUIDS, 8],
   },
   {
     prototypeName: "solid-fuel-from-petroleum-gas",
@@ -234,6 +267,7 @@ export const RECIPES = [
     entities: [NAME.chemicalPlant],
     duration: 1000,
     sprite: S.solidFuelFromPetroleumGasRecipe,
+    order: [LIQUIDS, 9],
   },
   {
     prototypeName: "battery",
@@ -247,6 +281,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 4000,
+    order: [COMPONENT, 9],
   },
   {
     prototypeName: "explosives",
@@ -260,6 +295,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 4000,
+    order: [LIQUIDS, 10],
   },
   {
     prototypeName: "sulfuric-acid",
@@ -273,6 +309,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 1000,
+    order: [LIQUIDS, 11],
   },
   {
     prototypeName: "lubricant",
@@ -284,6 +321,7 @@ export const RECIPES = [
     ],
     entities: [NAME.chemicalPlant],
     duration: 1000,
+    order: [LIQUIDS, 12],
   },
   {
     prototypeName: "iron-stick",
@@ -295,6 +333,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [COMPONENT, 12],
   },
   {
     prototypeName: "processing-unit",
@@ -308,6 +347,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [COMPONENT, 5],
   },
   {
     prototypeName: "electric-engine-unit",
@@ -321,6 +361,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [COMPONENT, 7],
   },
   {
     prototypeName: "flying-robot-frame",
@@ -335,6 +376,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 20000,
+    order: [COMPONENT, 12],
   },
   {
     prototypeName: "low-density-structure",
@@ -348,6 +390,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [COMPONENT, 11],
   },
   {
     prototypeName: "rocket-fuel",
@@ -360,6 +403,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [COMPONENT, 13],
   },
   {
     prototypeName: "logistic-science-pack",
@@ -372,6 +416,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
+    order: [SCIENCE, 2],
   },
   {
     prototypeName: "military-science-pack",
@@ -385,6 +430,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [SCIENCE, 3],
   },
   {
     prototypeName: "chemical-science-pack",
@@ -398,6 +444,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 24000,
+    order: [SCIENCE, 4],
   },
   {
     prototypeName: "production-science-pack",
@@ -411,6 +458,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 21000,
+    order: [SCIENCE, 5],
   },
   {
     prototypeName: "utility-science-pack",
@@ -424,6 +472,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 21000,
+    order: [SCIENCE, 6],
   },
   {
     prototypeName: "satellite",
@@ -440,6 +489,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [SCIENCE, 7],
   },
   {
     prototypeName: "construction-robot",
@@ -452,6 +502,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 10],
   },
   {
     prototypeName: "logistic-robot",
@@ -464,6 +515,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 11],
   },
   {
     prototypeName: "uranium-processing",
@@ -478,6 +530,7 @@ export const RECIPES = [
     duration: 12000,
     sprite: S.uraniumProcessing,
     hasChance: 1,
+    order: [COMPONENT, 21],
   },
   {
     prototypeName: "nuclear-fuel-reprocessing",
@@ -490,6 +543,7 @@ export const RECIPES = [
     entities: [NAME.centrifuge],
     duration: 60000,
     sprite: S.nuclearFuelReprocessing,
+    order: [COMPONENT, 22],
   },
   {
     prototypeName: "kovarex-enrichment-process",
@@ -504,6 +558,7 @@ export const RECIPES = [
     entities: [NAME.centrifuge],
     duration: 60000,
     sprite: S.kovarexEnrichmentProcess,
+    order: [COMPONENT, 23],
   },
   {
     prototypeName: "uranium-fuel-cell",
@@ -517,6 +572,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [COMPONENT, 24],
   },
   
   
@@ -533,6 +589,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 1],
   },
   {
     prototypeName: "inserter",
@@ -546,6 +603,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 10],
   },
   {
     prototypeName: "wooden-chest",
@@ -557,6 +615,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 1],
   },
   {
     prototypeName: "burner-mining-drill",
@@ -570,6 +629,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [PROCESSING, 1],
   },
   {
     prototypeName: "stone-furnace",
@@ -581,6 +641,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [PROCESSING, 3],
   },
   {
     prototypeName: "assembling-machine-1",
@@ -594,6 +655,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [PRODUCTION, 1],
   },
   {
     prototypeName: "lab",
@@ -607,6 +669,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [PRODUCTION, 20],
   },
   {
     prototypeName: "offshore-pump",
@@ -620,6 +683,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LIQUIDS, 10],
   },
   {
     prototypeName: "pipe",
@@ -631,6 +695,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LIQUIDS, 11],
   },
   {
     prototypeName: "boiler",
@@ -643,6 +708,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LIQUIDS, 15],
   },
   {
     prototypeName: "steam-engine",
@@ -656,6 +722,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LIQUIDS, 16],
   },
   {
     prototypeName: "small-electric-pole",
@@ -668,6 +735,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [ELECTRIC, 1],
   },
   {
     prototypeName: "underground-belt",
@@ -680,6 +748,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
+    order: [LOGISTICS, 2],
   },
   {
     prototypeName: "pipe-to-ground",
@@ -692,6 +761,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LIQUIDS, 12],
   },
   {
     prototypeName: "splitter",
@@ -705,6 +775,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
+    order: [LOGISTICS, 3],
   },
   {
     prototypeName: "burner-inserter",
@@ -717,6 +788,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 10],
   },
   {
     prototypeName: "fast-inserter",
@@ -730,6 +802,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 11],
   },
   {
     prototypeName: "long-handed-inserter",
@@ -743,6 +816,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 12],
   },
   {
     prototypeName: "pumpjack",
@@ -757,6 +831,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [PROCESSING, 7],
   },
   {
     prototypeName: "oil-refinery",
@@ -771,6 +846,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
+    order: [PRODUCTION, 5],
   },
   {
     prototypeName: "chemical-plant",
@@ -785,6 +861,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [PRODUCTION, 4],
   },
   {
     prototypeName: "pump",
@@ -798,6 +875,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LIQUIDS, 13],
   },
   {
     prototypeName: "electric-furnace",
@@ -811,6 +889,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [PROCESSING, 5],
   },
   {
     prototypeName: "fast-transport-belt",
@@ -823,6 +902,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 4],
   },
   {
     prototypeName: "fast-underground-belt",
@@ -835,6 +915,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGISTICS, 5],
   },
   {
     prototypeName: "fast-splitter",
@@ -848,6 +929,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGISTICS, 6],
   },
   {
     prototypeName: "express-transport-belt",
@@ -861,6 +943,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 7],
   },
   {
     prototypeName: "express-underground-belt",
@@ -874,6 +957,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGISTICS, 8],
   },
   {
     prototypeName: "express-splitter",
@@ -888,6 +972,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGISTICS, 9],
   },
   {
     prototypeName: "medium-electric-pole",
@@ -901,6 +986,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [ELECTRIC, 2],
   },
   {
     prototypeName: "big-electric-pole",
@@ -914,6 +1000,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [ELECTRIC, 3],
   },
   {
     prototypeName: "substation",
@@ -927,6 +1014,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [ELECTRIC, 4],
   },
   {
     prototypeName: "iron-chest",
@@ -938,6 +1026,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 2],
   },
   {
     prototypeName: "steel-chest",
@@ -949,6 +1038,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 3],
   },
   {
     prototypeName: "storage-tank",
@@ -961,6 +1051,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
+    order: [LIQUIDS, 14],
   },
   {
     prototypeName: "steel-furnace",
@@ -973,6 +1064,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
+    order: [PROCESSING, 4],
   },
   {
     prototypeName: "wall",
@@ -984,6 +1076,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [MILITARY, 1],
   },
   {
     prototypeName: "beacon",
@@ -998,6 +1091,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [PRODUCTION, 10],
   },
   {
     prototypeName: "rail",
@@ -1011,6 +1105,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [TRAINS, 1],
   },
   {
     prototypeName: "assembling-machine-2",
@@ -1025,6 +1120,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [PRODUCTION, 2],
   },
   {
     prototypeName: "assembling-machine-3",
@@ -1037,6 +1133,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [PRODUCTION, 3],
   },
   {
     prototypeName: "speed-module",
@@ -1049,6 +1146,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [PRODUCTION, 11],
   },
   {
     prototypeName: "speed-module-2",
@@ -1062,6 +1160,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
+    order: [PRODUCTION, 12],
   },
   {
     prototypeName: "speed-module-3",
@@ -1075,6 +1174,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
+    order: [PRODUCTION, 13],
   },
   {
     prototypeName: "efficiency-module",
@@ -1087,6 +1187,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [PRODUCTION, 14],
   },
   {
     prototypeName: "efficiency-module-2",
@@ -1100,6 +1201,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
+    order: [PRODUCTION, 15],
   },
   {
     prototypeName: "efficiency-module-3",
@@ -1113,6 +1215,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
+    order: [PRODUCTION, 16],
   },
   {
     prototypeName: "productivity-module",
@@ -1125,6 +1228,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
+    order: [PRODUCTION, 17],
   },
   {
     prototypeName: "productivity-module-2",
@@ -1138,6 +1242,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
+    order: [PRODUCTION, 18],
   },
   {
     prototypeName: "productivity-module-3",
@@ -1151,6 +1256,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
+    order: [PRODUCTION, 19],
   },
   {
     prototypeName: "firearm-magazine",
@@ -1162,6 +1268,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
+    order: [MILITARY, 2],
   },
   {
     prototypeName: "piercing-rounds-magazine",
@@ -1175,6 +1282,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
+    order: [MILITARY, 3],
   },
   {
     prototypeName: "grenade",
@@ -1187,6 +1295,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
+    order: [MILITARY, 4],
   },
   {
     prototypeName: "locomotive",
@@ -1200,6 +1309,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 4000,
+    order: [TRAINS, 5],
   },
   {
     prototypeName: "cargo-wagon",
@@ -1213,6 +1323,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
+    order: [TRAINS, 6],
   },
   {
     prototypeName: "fluid-wagon",
@@ -1227,6 +1338,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1500,
+    order: [TRAINS, 7],
   },
   {
     prototypeName: "train-stop",
@@ -1241,6 +1353,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [TRAINS, 2],
   },
   {
     prototypeName: "rail-signal",
@@ -1253,6 +1366,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [TRAINS, 3],
   },
   {
     prototypeName: "rail-chain-signal",
@@ -1265,6 +1379,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [TRAINS, 4],
   },
   {
     prototypeName: "radar",
@@ -1278,6 +1393,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGIC, 2],
   },
   {
     prototypeName: "accumulator",
@@ -1290,6 +1406,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [ELECTRIC, 5],
   },
   {
     prototypeName: "solar-panel",
@@ -1303,6 +1420,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [ELECTRIC, 6],
   },
   {
     prototypeName: "rocket-silo",
@@ -1318,6 +1436,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
+    order: [PRODUCTION, 9],
   },
   {
     prototypeName: "concrete",
@@ -1331,6 +1450,22 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
+    order: [COMPONENT, 15],
+  },
+  {
+    prototypeName: "refined-concrete",
+    inputs: [
+      {item: I.concrete, amount: 20},
+      {item: I.ironStick, amount: 8},
+      {item: I.steelPlate, amount: 1},
+      {item: I.water, amount: 100},
+    ],
+    outputs: [
+      {item: I.refinedConcrete, amount: 10},
+    ],
+    entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
+    duration: 15000,
+    order: [COMPONENT, 16],
   },
   {
     prototypeName: "refined-hazard-concrete",
@@ -1340,8 +1475,9 @@ export const RECIPES = [
     outputs: [
       {item: I.refinedHazardConcrete, amount: 10},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 250,
+    order: [COMPONENT, 17],
   },
   {
     prototypeName: "roboport",
@@ -1355,6 +1491,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
+    order: [STORAGE, 9],
   },
   {
     prototypeName: "storage-chest",
@@ -1368,6 +1505,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 4],
   },
   {
     prototypeName: "passive-provider-chest",
@@ -1381,6 +1519,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 5],
   },
   {
     prototypeName: "requester-chest",
@@ -1394,6 +1533,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 6],
   },
   {
     prototypeName: "active-provider-chest",
@@ -1407,6 +1547,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 7],
   },
   {
     prototypeName: "buffer-chest",
@@ -1420,6 +1561,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [STORAGE, 8],
   },
   {
     prototypeName: "constant-combinator",
@@ -1432,6 +1574,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGIC, 3],
   },
   {
     prototypeName: "arithmetic-combinator",
@@ -1444,6 +1587,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGIC, 4],
   },
   {
     prototypeName: "decider-combinator",
@@ -1456,6 +1600,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGIC, 5],
   },
   {
     prototypeName: "power-switch",
@@ -1469,6 +1614,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGIC, 6],
   },
   {
     prototypeName: "programmable-speaker",
@@ -1483,6 +1629,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
+    order: [LOGIC, 7],
   },
   {
     prototypeName: "small-lamp",
@@ -1496,6 +1643,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGIC, 1],
   },
   {
     prototypeName: "centrifuge",
@@ -1510,6 +1658,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 4000,
+    order: [PRODUCTION, 8],
   },
   {
     prototypeName: "nuclear-reactor",
@@ -1524,6 +1673,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
+    order: [ELECTRIC, 7],
   },
   {
     prototypeName: "heat-pipe",
@@ -1536,6 +1686,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
+    order: [ELECTRIC, 8],
   },
   {
     prototypeName: "heat-exchanger",
@@ -1549,6 +1700,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
+    order: [ELECTRIC, 9],
   },
   {
     prototypeName: "steam-turbine",
@@ -1562,6 +1714,7 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
+    order: [ELECTRIC, 10],
   },
   {
     prototypeName: "bulk-inserter",
@@ -1576,6 +1729,21 @@ export const RECIPES = [
     ],
     entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
+    order: [LOGISTICS, 14],
+  },
+  {
+    prototypeName: "electric-mining-drill",
+    inputs: [
+      {item: I.electronicCircuit, amount: 3},
+      {item: I.ironGear, amount: 5},
+      {item: I.ironPlate, amount: 10},
+    ],
+    outputs: [
+      {item: I.electricMiningDrill, amount: 1},
+    ],
+    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    duration: 2000,
+    order: [PROCESSING, 2],
   },
   
   
@@ -1588,6 +1756,7 @@ export const RECIPES = [
     ],
     entities: [NAME.offshorePump],
     duration: 1000 / 6,
+    order: [NONE, 1],
   },
   {
     prototypeName: "steam",
@@ -1599,6 +1768,7 @@ export const RECIPES = [
     ],
     entities: [NAME.boiler],
     duration: 1000 / 6,
+    order: [NONE, 2],
   },
   {
     prototypeName: "heat-steam",
@@ -1610,6 +1780,7 @@ export const RECIPES = [
     ],
     entities: [NAME.heatExchanger],
     duration: 1000 / 6,
+    order: [NONE, 3],
   },
   {
     prototypeName: "rocket-part",
@@ -1621,6 +1792,7 @@ export const RECIPES = [
     outputs: [],
     entities: [NAME.rocketSilo],
     duration: 1500,
+    order: [NONE, 4],
   },
   {
     prototypeName: "rocket-science",
@@ -1632,6 +1804,7 @@ export const RECIPES = [
     ],
     entities: [NAME.rocketSilo],
     duration: 0,
+    order: [NONE, 5],
   },
   
   
@@ -1645,6 +1818,13 @@ export const FURNACE_FILTERS = RECIPES
 
 export const PROTO_TO_RECIPE = new Map(
     RECIPES.map(r => [r.prototypeName, r]));
+
+export const RECIPE_GROUPS = RECIPES
+    .reduce((groups, recipe) => {
+      groups[recipe.order[0] - 1].push(recipe);
+      return groups;
+    }, Array.from({ length: MILITARY }, () => []))
+    .map(group => group.sort((a, b) => a.order[1] - b.order[1]));
 
 export const WATER_PUMPING_RECIPE =
     PROTO_TO_RECIPE.get("water-pumping");

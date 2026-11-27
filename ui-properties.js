@@ -12,6 +12,7 @@ export const COLOR = {
   background2: "#373739",
   background3: "#454550",
   backgroundDrag: "#404050",
+  backgroundPressed: "#606070",
   border1: "#282830",
   border2: "#555565",
   primary: "#FFFBF8",
