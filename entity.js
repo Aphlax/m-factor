@@ -19,6 +19,7 @@ function Entity() {
   this.width = 0;
   this.height = 0;
   this.direction = 0;
+  this.isGhost = false;
   this.sprite = 0;
   this.spriteShadow = 0;
   this.animation = 0;
@@ -50,7 +51,7 @@ function Entity() {
   this.electricConnections = [];
 }
 
-Entity.prototype.setup = function(name, x, y, direction, time, data) {
+Entity.prototype.setup = function(name, x, y, direction, isGhost, time, data) {
   const def = ENTITIES.get(name);
   this.name = name;
   this.type = def.type;
@@ -69,6 +70,7 @@ Entity.prototype.setup = function(name, x, y, direction, time, data) {
     this.height = def.size[direction].height;
   }
   this.direction = direction;
+  this.isGhost = isGhost;
   this.energySource = ENERGY.none;
   this.sprite = def.sprites?.[direction]?.[0];
   this.spriteShadow = def.sprites?.[direction]?.[1];
@@ -203,6 +205,9 @@ Entity.prototype.setup = function(name, x, y, direction, time, data) {
   } else if (this.type == TYPE.chest) {
     this.inputInventory = this.outputInventory =
         new Inventory(def.capacity);
+    if (data?.bar) {
+      this.inputInventory.bar = data.bar;
+    }
   } else if (this.type == TYPE.lab) {
     this.state = STATE.missingItem;
     this.nextUpdate = NEVER;
@@ -413,6 +418,9 @@ Entity.prototype.setup = function(name, x, y, direction, time, data) {
   } else if(this.type == TYPE.logisticContainer) {
     this.inputInventory = this.outputInventory =
         new Inventory(def.capacity);
+    if (data?.bar) {
+      this.inputInventory.bar = data.bar;
+    }
   } else if(this.type == TYPE.reactor) {
     this.state = STATE.missingItem;
     this.taskDuration = def.energyPerItem / def.powerOutput * 1000;

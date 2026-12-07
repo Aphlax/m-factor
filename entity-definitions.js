@@ -14,6 +14,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: true,
+    item: I.burnerDrill,
     icon: S.burnerDrillIcon,
     sprites: {
       [north]: [S.burnerDrillN, S.burnerDrillShadowN],
@@ -43,6 +44,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.woodenChest,
     icon: S.woodenChestIcon,
     sprites: {
       [north]: [S.woodenChest, S.woodenChestShadow],
@@ -53,7 +55,7 @@ export const ENTITIES = new Map([
     animationLength: 0,
     mapColor: "#006094",
     
-    capacity: 8,
+    capacity: 16,
   }],
   [NAME.transportBelt,
   {
@@ -63,6 +65,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.transportBelt,
     icon: S.transportBeltIcon,
     sprites: {
       [north]: [S.transportBeltN],
@@ -97,6 +100,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.inserter,
     icon: S.inserterIcon,
     sprites: {
       [north]: [S.inserter],
@@ -122,6 +126,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.stoneFurnace,
     icon: S.stoneFurnaceIcon,
     sprites: {
       [north]: [S.stoneFurnaceWorking],
@@ -152,6 +157,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.assemblingMachine1,
     icon: S.assemblingMachine1Icon,
     sprites: {
       [north]: [S.assemblingMachine1, S.assemblingMachine1Shadow],
@@ -175,6 +181,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.lab,
     icon: S.labIcon,
     sprites: {
       [north]: [S.lab, S.labShadow],
@@ -201,6 +208,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 1},
     },
     rotatable: false,
+    item: I.offshorePump,
     icon: S.offshorePumpIcon,
     sprites: {
       [north]: [S.offshorePumpN, S.offshorePumpShadowN],
@@ -228,6 +236,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.pipe,
     icon: S.pipeIcon,
     sprites: {
       [north]: [S.pipeSingle],
@@ -270,6 +279,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 3},
     },
     rotatable: true,
+    item: I.boiler,
     icon: S.boilerIcon,
     sprites: {
       [north]: [S.boilerN, S.boilerShadowN],
@@ -324,6 +334,7 @@ export const ENTITIES = new Map([
       [west]: {width: 5, height: 3},
     },
     rotatable: true,
+    item: I.steamEngine,
     icon: S.steamEngineIcon,
     sprites: {
       [north]: [S.steamEngineV, S.steamEngineShadowV],
@@ -352,6 +363,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.smallElectricPole,
     icon: S.smallElectricPoleIcon,
     sprites: {
       [north]: [S.smallElectricPole, S.smallElectricPoleShadow],
@@ -375,6 +387,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.electricFurnace,
     icon: S.electricFurnaceIcon,
     sprites: {
       [north]: [S.electricFurnaceWorking],
@@ -406,6 +419,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.undergroundBelt,
     icon: S.undergroundBeltIcon,
     sprites: {
       [north]: [S.undergroundBeltNI],
@@ -440,6 +454,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.pipeToGround,
     icon: S.pipeToGroundIcon,
     sprites: {
       [north]: [S.pipeToGroundN],
@@ -467,6 +482,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.electricMiningDrill,
     icon: S.electricMiningDrillIcon,
     sprites: {
       [north]: [S.electricMiningDrillN, S.electricMiningDrillShadowN],
@@ -501,6 +517,7 @@ export const ENTITIES = new Map([
       [west]: {width: 1, height: 2},
     },
     rotatable: true,
+    item: I.splitter,
     icon: S.splitterIcon,
     sprites: {
       [north]: [S.splitterN],
@@ -536,6 +553,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.burnerInserter,
     icon: S.burnerInserterIcon,
     sprites: {
       [north]: [S.burnerInserter],
@@ -560,6 +578,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.fastInserter,
     icon: S.fastInserterIcon,
     sprites: {
       [north]: [S.fastInserter],
@@ -585,6 +604,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.longHandedInserter,
     icon: S.longHandedInserterIcon,
     sprites: {
       [north]: [S.longHandedInserter],
@@ -610,6 +630,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.pumpjack,
     icon: S.pumpjackIcon,
     sprites: {
       [north]: [S.pumpjackN, S.pumpjackShadow],
@@ -641,6 +662,7 @@ export const ENTITIES = new Map([
     width: 5,
     height: 5,
     rotatable: true,
+    item: I.oilRefinery,
     icon: S.oilRefineryIcon,
     sprites: {
       [north]: [S.oilRefineryWorkingN],
@@ -690,6 +712,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.chemicalPlant,
     icon: S.chemicalPlantIcon,
     sprites: {
       [north]: [S.chemicalPlantN, S.chemicalPlantShadowN],
@@ -738,6 +761,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 1},
     },
     rotatable: true,
+    item: I.pump,
     icon: S.pumpIcon,
     sprites: {
       [north]: [S.pumpN],
@@ -772,6 +796,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.mediumElectricPole,
     icon: S.mediumElectricPoleIcon,
     sprites: {
       [north]: [S.mediumElectricPole, S.mediumElectricPoleShadow],
@@ -795,6 +820,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.bigElectricPole,
     icon: S.bigElectricPoleIcon,
     sprites: {
       [north]: [S.bigElectricPole, S.bigElectricPoleShadow],
@@ -818,6 +844,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.substation,
     icon: S.substationIcon,
     sprites: {
       [north]: [S.substation, S.substationShadow],
@@ -841,6 +868,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.ironChest,
     icon: S.ironChestIcon,
     sprites: {
       [north]: [S.ironChest, S.ironChestShadow],
@@ -861,6 +889,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.steelChest,
     icon: S.steelChestIcon,
     sprites: {
       [north]: [S.steelChest, S.steelChestShadow],
@@ -881,6 +910,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.storageTank,
     icon: S.storageTankIcon,
     sprites: {
       [north]: [S.storageTank, S.storageTankShadow],
@@ -907,6 +937,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.steelFurnace,
     icon: S.steelFurnaceIcon,
     sprites: {
       [north]: [S.steelFurnaceWorking, S.steelFurnaceShadow],
@@ -938,6 +969,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.assemblingMachine2,
     icon: S.assemblingMachine2Icon,
     sprites: {
       [north]: [S.assemblingMachine2, S.assemblingMachine2Shadow],
@@ -973,6 +1005,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: true,
+    item: I.assemblingMachine3,
     icon: S.assemblingMachine3Icon,
     sprites: {
       [north]: [S.assemblingMachine3, S.assemblingMachine3Shadow],
@@ -1008,6 +1041,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.fastTransportBelt,
     icon: S.fastTransportBeltIcon,
     sprites: {
       [north]: [S.fastTransportBeltN],
@@ -1042,6 +1076,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.expressTransportBelt,
     icon: S.expressTransportBeltIcon,
     sprites: {
       [north]: [S.expressTransportBeltN],
@@ -1076,6 +1111,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.fastUndergroundBelt,
     icon: S.fastUndergroundBeltIcon,
     sprites: {
       [north]: [S.fastUndergroundBeltNI],
@@ -1110,6 +1146,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.expressUndergroundBelt,
     icon: S.expressUndergroundBeltIcon,
     sprites: {
       [north]: [S.expressUndergroundBeltNI],
@@ -1148,6 +1185,7 @@ export const ENTITIES = new Map([
       [west]: {width: 1, height: 2},
     },
     rotatable: true,
+    item: I.fastSplitter,
     icon: S.fastSplitterIcon,
     sprites: {
       [north]: [S.fastSplitterN],
@@ -1187,6 +1225,7 @@ export const ENTITIES = new Map([
       [west]: {width: 1, height: 2},
     },
     rotatable: true,
+    item: I.expressSplitter,
     icon: S.expressSplitterIcon,
     sprites: {
       [north]: [S.expressSplitterN],
@@ -1222,6 +1261,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.rail,
     icon: S.railIcon,
     sprites: {
       [north]: [S.railStoneStraight, S.railMetalStraight],
@@ -1241,6 +1281,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.trainStop,
     icon: S.trainStopIcon,
     sprites: {
       [north]: [S.trainStop + 0, S.trainStopBottom + 0],
@@ -1259,6 +1300,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.railSignal,
     icon: S.railSignalIcon,
     sprites: {
       [north]: [S.railSignal],
@@ -1274,6 +1316,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.railChainSignal,
     icon: S.railChainSignalIcon,
     sprites: {
       [north]: [S.railChainSignal],
@@ -1289,6 +1332,7 @@ export const ENTITIES = new Map([
     width: 9,
     height: 9,
     rotatable: false,
+    item: I.rocketSilo,
     icon: S.rocketSiloIcon,
     sprites: {
       [north]: [S.rocketSilo, S.rocketSiloShadow],
@@ -1325,6 +1369,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.accumulator,
     icon: S.accumulatorIcon,
     sprites: {
       [north]: [S.accumulator, S.accumulatorShadow],
@@ -1346,6 +1391,7 @@ export const ENTITIES = new Map([
     width: 4,
     height: 4,
     rotatable: false,
+    item: I.roboport,
     icon: S.roboportIcon,
     sprites: {
       [north]: [S.roboport, S.roboportShadow],
@@ -1372,6 +1418,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.radar,
     icon: S.radarIcon,
     sprites: {
       [north]: [S.radar, S.radarShadow],
@@ -1390,6 +1437,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.storageChest,
     icon: S.storageChestIcon,
     sprites: {
       [north]: [S.storageChest, S.logisticChestShadow],
@@ -1406,6 +1454,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.passiveProviderChest,
     icon: S.passiveProviderChestIcon,
     sprites: {
       [north]: [S.passiveProviderChest, S.logisticChestShadow],
@@ -1422,6 +1471,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.requesterChest,
     icon: S.requesterChestIcon,
     sprites: {
       [north]: [S.requesterChest, S.logisticChestShadow],
@@ -1438,6 +1488,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.activeProviderChest,
     icon: S.activeProviderChestIcon,
     sprites: {
       [north]: [S.activeProviderChest, S.logisticChestShadow],
@@ -1454,6 +1505,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.bufferChest,
     icon: S.bufferChestIcon,
     sprites: {
       [north]: [S.bufferChest, S.logisticChestShadow],
@@ -1470,6 +1522,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.constantCombinator,
     icon: S.constantCombinatorIcon,
     sprites: {
       [north]: [S.constantCombinator, S.constantCombinatorShadow],
@@ -1488,6 +1541,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 1},
     },
     rotatable: true,
+    item: I.arithmeticCombinator,
     icon: S.arithmeticCombinatorIcon,
     sprites: {
       [north]: [S.arithmeticCombinator+0, S.arithmeticCombinatorShadow+0],
@@ -1509,6 +1563,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 1},
     },
     rotatable: true,
+    item: I.deciderCombinator,
     icon: S.deciderCombinatorIcon,
     sprites: {
       [north]: [S.deciderCombinator+0, S.deciderCombinatorShadow+0],
@@ -1526,6 +1581,7 @@ export const ENTITIES = new Map([
     width: 2,
     height: 2,
     rotatable: false,
+    item: I.powerSwitch,
     icon: S.powerSwitchIcon,
     sprites: {
       [north]: [S.powerSwitch, S.powerSwitchShadow],
@@ -1540,6 +1596,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.programmableSpeaker,
     icon: S.programmableSpeakerIcon,
     sprites: {
       [north]: [S.programmableSpeaker, S.programmableSpeakerShadow],
@@ -1554,6 +1611,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.lamp,
     icon: S.lampIcon,
     sprites: {
       [north]: [S.lamp, S.lampShadow],
@@ -1568,6 +1626,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.solarPanel,
     icon: S.solarPanelIcon,
     sprites: {
       [north]: [S.solarPanel, S.solarPanelShadow],
@@ -1582,6 +1641,7 @@ export const ENTITIES = new Map([
     width: 3,
     height: 3,
     rotatable: false,
+    item: I.centrifuge,
     icon: S.centrifugeIcon,
     sprites: {
       [north]: [S.centrifuge, S.centrifugeShadow],
@@ -1602,6 +1662,7 @@ export const ENTITIES = new Map([
     width: 5,
     height: 5,
     rotatable: false,
+    item: I.nuclearReactor,
     icon: S.nuclearReactorIcon,
     sprites: {
       [north]: [S.nuclearReactorIdle, S.nuclearReactorShadow],
@@ -1641,6 +1702,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: false,
+    item: I.heatPipe,
     icon: S.heatPipeIcon,
     sprites: {
       [north]: [S.heatPipeSingle],
@@ -1700,6 +1762,7 @@ export const ENTITIES = new Map([
       [west]: {width: 2, height: 3},
     },
     rotatable: true,
+    item: I.heatExchanger,
     icon: S.heatExchangerIcon,
     sprites: {
       [north]: [S.heatExchangerN, S.boilerShadowN],
@@ -1764,6 +1827,7 @@ export const ENTITIES = new Map([
       [west]: {width: 5, height: 3},
     },
     rotatable: true,
+    item: I.steamTurbine,
     icon: S.steamTurbineIcon,
     sprites: {
       [north]: [S.steamTurbineV, S.steamTurbineShadowV],
@@ -1799,6 +1863,7 @@ export const ENTITIES = new Map([
     width: 1,
     height: 1,
     rotatable: true,
+    item: I.bulkInserter,
     icon: S.bulkInserterIcon,
     sprites: {
       [north]: [S.bulkInserter],
@@ -1826,6 +1891,13 @@ ENTITIES.keys().forEach(name =>
 export const PROTO_TO_NAME = new Map(
     ENTITIES.values().map(def =>
     [def.prototypeName, def.name]));
+
+export const ITEM_TO_NAME = new Map(
+    ENTITIES.values().map(def =>
+    [def.item, def.name]));
+export const NAME_TO_ITEM = new Map(
+    ENTITIES.values().map(def =>
+    [def.name, def.item]));
 
 export const ENTITY_ELECTRIC_CONSUMPTIONS =
     new Set(ENTITIES.values().flatMap(def => [

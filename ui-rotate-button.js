@@ -15,12 +15,15 @@ UiRotateButton.prototype.draw = function(ctx) {
   ctx.globalAlpha = Math.max(0, Math.min(1, 1 - (this.ui.window.height - 50) / 100));
   ctx.fillStyle = COLOR.buildBackground;
   ctx.strokeStyle = COLOR.buildBorder;
+  ctx.shadowColor = "black";
+  ctx.shadowBlur = 7;
   ctx.beginPath();
   ctx.arc(this.x, this.y, 40, 0, 2 * Math.PI);
   ctx.fill();
   ctx.stroke();
   ctx.fillStyle = COLOR.buildSingleBackground;
   ctx.strokeStyle = COLOR.buildSingleBorder;
+  ctx.shadowBlur = 0;
   ctx.beginPath();
   ctx.moveTo(this.x, this.y);
   const start = (2.5 + this.direction) * 0.5 * Math.PI;

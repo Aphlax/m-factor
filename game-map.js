@@ -3,6 +3,7 @@ import {Chunk, SIZE} from './chunk.js';
 import {MINIMAP_SCALE_BOUNDRY} from './game-map-input.js';
 import {S} from './sprite-definitions.js';
 import {NAME, TYPE, STATE, MAX_SIZE, MAX_LOGISTIC_CONNECTION, MAX_UNDERGROUND_CONNECTION, ENERGY, DIRECTIONS, MAX_WIRE_REACH, MAX_SHADOW, MAX_ELECTRIC_SUPPLY, MAX_TREE_SIZE, SMOKE_TYPE} from './entity-properties.js';
+import {NAME_TO_ITEM} from './entity-definitions.js';
 import {Entity} from './entity.js';
 import {TransportNetwork} from './transport-network.js';
 import {FluidNetwork} from './fluid-network.js';
@@ -68,7 +69,8 @@ GameMap.prototype.update = function(time, dt) {
   for (let chunks of this.chunks.values()) {
     for (let chunk of chunks.values()) {
       for (let entity of chunk.entities) {
-        if (entity.type == TYPE.belt ||
+        if (entity.isGhost ||
+            entity.type == TYPE.belt ||
             entity.type == TYPE.chest ||
             entity.type == TYPE.pipe ||
             entity.type == TYPE.electricPole ||
@@ -80,9 +82,8 @@ GameMap.prototype.update = function(time, dt) {
             entity.type == TYPE.logisticContainer ||
             entity.type == TYPE.roboport ||
             entity.type == TYPE.constantCombinator ||
-            entity.type == TYPE.heatPipe
-            ) continue;
-        if (time < entity.nextUpdate) continue;
+            entity.type == TYPE.heatPipe ||
+            time < entity.nextUpdate) continue;
         entity.update(this, time);
       }
       let expired = 0;
@@ -379,14 +380,14 @@ GameMap.prototype.drawMap = function(ctx) {
   window.numberParticleDraws = 0;
 };
 
-GameMap.prototype.createEntity = function({name, x, y, direction, data}, time) {
+GameMap.prototype.createEntity = function({name, x, y, direction, isGhost, data}, time) {
   const cx = Math.floor(x / SIZE);
   const cy = Math.floor(y / SIZE);
   if (!this.chunks.has(cx) || !this.chunks.get(cx).has(cy))
     this.generateChunk(cx, cy);
   
   time = time ?? this.world.playTime;
-  const entity = new Entity().setup(name, x, y, direction, time, data);
+  const entity = new Entity().setup(name, x, y, direction, isGhost, time, data);
   
   const entities = this.chunks.get(cx).get(cy).entities;
   const i = entities.findIndex(e => e.y >= y && (e.y > y || e.x > x));
@@ -408,6 +409,16 @@ GameMap.prototype.deleteEntity = function(entity, time) {
   
   time = time ?? this.world.playTime;
   this.disconnectEntity(entity, time);
+};
+
+GameMap.prototype.playerCreateEntity = function(entity, time) {
+  const item = NAME_TO_ITEM.get(entity.name);
+  const character = this.world.character;
+  const hasItem = character.getItemCount(item) >= 1;
+  
+  if (hasItem) {
+    character.extractItem(item);
+  }
 };
 
 GameMap.prototype.canPlace = function(x, y, width, height, ignoredEntity) {
@@ -519,12 +530,13 @@ GameMap.prototype.connectEntity = function(entity, time) {
       if (!chunks.has(j)) continue;
       for (let other of chunks.get(j).entities) {
         if (other == entity) continue;
-        if ((entity.type == TYPE.electricPole &&
+        if (((entity.type == TYPE.electricPole &&
             (other.energySource == ENERGY.electric ||
             other.type == TYPE.generator)) ||
             ((entity.energySource == ENERGY.electric ||
             entity.type == TYPE.generator) &&
-            other.type == TYPE.electricPole)) {
+            other.type == TYPE.electricPole)) &&
+            !entity.isGhost && !other.isGhost) {
           const pole = entity.type == TYPE.electricPole ? entity : other;
           const dist = pole.data.powerSupplyArea;
           if (!(entity.x + entity.width + dist > other.x &&
@@ -579,16 +591,16 @@ GameMap.prototype.connectEntity = function(entity, time) {
         if (entity.data.heatConnections && other.data.heatConnections) {
           entity.connectHeat(other);
         }
-        if (entity.type == TYPE.inserter) {
+        if (entity.type == TYPE.inserter && !entity.isGhost && !other.isGhost) {
           entity.connectInserter(other, time);
         }
-        if (other.type == TYPE.inserter) {
+        if (other.type == TYPE.inserter && !entity.isGhost && !other.isGhost) {
           other.connectInserter(entity, time);
         }
-        if (entity.type == TYPE.mine) {
+        if (entity.type == TYPE.mine && !entity.isGhost && !other.isGhost) {
           entity.connectMine(other, time);
         }
-        if (other.type == TYPE.mine) {
+        if (other.type == TYPE.mine && !entity.isGhost && !other.isGhost) {
           other.connectMine(entity, time);
         }
         
@@ -619,18 +631,18 @@ GameMap.prototype.connectEntity = function(entity, time) {
       }
     }
   }
-  if (entity.type == TYPE.belt ||
+  if ((entity.type == TYPE.belt ||
       entity.type == TYPE.undergroundBelt ||
-      entity.type == TYPE.splitter) {
+      entity.type == TYPE.splitter) && !entity.isGhost) {
     this.transportNetwork.addBelt(entity);
   }
-  if (entity.data.pipeConnections) {
+  if (entity.data.pipeConnections && !entity.isGhost) {
     if (this.fluidNetwork.addPipe(entity)) {
       this.deleteEntity(entity);
       return true;
     }
   }
-  if (entity.data.heatConnections) {
+  if (entity.data.heatConnections && !entity.isGhost) {
     this.heatNetwork.addPart(entity);
   }
   if (isPole) {
@@ -644,13 +656,13 @@ GameMap.prototype.connectEntity = function(entity, time) {
       }
     }
   }
-  if (entity.energySource == ENERGY.electric) {
+  if (entity.energySource == ENERGY.electric && !entity.isGhost) {
     this.electricNetwork.modifyConsumer(entity, time);
   }
-  if (entity.type == TYPE.generator) {
+  if (entity.type == TYPE.generator && !entity.isGhost) {
     this.electricNetwork.modifyGenerator(entity);
   }
-  if (entity.type == TYPE.mine) {
+  if (entity.type == TYPE.mine && !entity.isGhost) {
     entity.connectResources(this);
   }
 };
@@ -666,7 +678,9 @@ GameMap.prototype.disconnectEntity = function(entity, time) {
   if (entity.type == TYPE.belt ||
       entity.type == TYPE.undergroundBelt ||
       entity.type == TYPE.splitter) {
-    this.transportNetwork.removeBelt(entity);
+    if (!entity.isGhost) {
+      this.transportNetwork.removeBelt(entity);
+    }
     for (let other of entity.inputEntities) {
       if (other.type == TYPE.belt ||
           other.type == TYPE.undergroundBelt) {
@@ -714,17 +728,21 @@ GameMap.prototype.disconnectEntity = function(entity, time) {
     if (entity.type == TYPE.pipeToGround) {
       entity.disconnectPipeToGround();
     }
-    this.fluidNetwork.removePipe(entity);
+    if (!entity.isGhost) {
+      this.fluidNetwork.removePipe(entity);
+    }
     entity.disconnectPipe();
   }
   if (entity.data.heatConnections) {
     this.heatNetwork.removePart(entity);
-    entity.disconnectHeat();
+    if (!entity.isGhost) {
+      entity.disconnectHeat();
+    }
   }
-  if (entity.outputFluidTank) {
+  if (entity.outputFluidTank && !entity.isGhost) {
     this.fluidNetwork.removeOutputFluidTank(entity);
   }
-  if (entity.inputFluidTank) {
+  if (entity.inputFluidTank && !entity.isGhost) {
     this.fluidNetwork.removeInputFluidTank(entity);
   }
   if (entity.type == TYPE.electricPole) {
@@ -738,13 +756,18 @@ GameMap.prototype.disconnectEntity = function(entity, time) {
       }
     }
   }
-  if (entity.energySource == ENERGY.electric) {
+  if (entity.energySource == ENERGY.electric && !entity.isGhost) {
     entity.electricConnections.length = 0;
     this.electricNetwork.modifyConsumer(entity, time);
   }
-  if (entity.type == TYPE.generator) {
+  if (entity.type == TYPE.generator && !entity.isGhost) {
     entity.electricConnections.length = 0;
     this.electricNetwork.modifyGenerator(entity);
+  }
+  if ((entity.type == TYPE.chest ||
+      entity.type == TYPE.logisticContainer) &&
+      !entity.isGhost) {
+    this.world.character.removeChest(entity);
   }
 };
 
@@ -855,21 +878,6 @@ GameMap.prototype.getSelectedEntity = function(screenX, screenY) {
   return this.getEntityAt(x, y) ||
       this.getResourceAt(x, y) ||
       this.getTreeAt(x, y);
-};
-
-GameMap.prototype.tryCreateEntityFromScreen = function(screenX, screenY, direction, entityDef, data) {
-  direction = entityDef.rotatable ? direction : 0;
-  const {width, height} = !entityDef.size ? entityDef :
-      entityDef.size[direction];
-  const x = Math.round((this.view.x + screenX) /
-      this.view.scale - width / 2);
-  const y = Math.round((this.view.y + screenY) /
-      this.view.scale - height / 2);
-  if (this.canPlace(x, y, width, height)) {
-    return this.createEntity({
-        name: entityDef.name,
-        x, y, direction, data});
-  }
 };
 
 GameMap.prototype.canPlaceEntities = function(entities, x, y) {

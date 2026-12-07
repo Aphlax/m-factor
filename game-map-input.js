@@ -141,7 +141,7 @@ GameMapInput.prototype.touchEnd = function(e, shortTouch) {
       navigator.vibrate(SHORT_VIBRATE);
     } else if (entry?.entity) {
       const d = this.ui.rotateButton.direction;
-      const entity = this.gameMap.tryCreateEntityFromScreen(
+      const entity = this.tryCreateEntityFromScreen(
           sx, sy, d, entry.entity);
       navigator.vibrate(SHORT_VIBRATE);
       if (entity?.type == TYPE.undergroundBelt &&
@@ -209,6 +209,21 @@ GameMapInput.prototype.mouseWheel = function(e) {
   this.view.scale *= scale;
   this.view.x = Math.round((this.view.x + e.clientX) * scale - e.clientX);
   this.view.y = Math.round((this.view.y + e.clientY) * scale - e.clientY);
+};
+
+GameMapInput.prototype.tryCreateEntityFromScreen = function(screenX, screenY, direction, entityDef, data) {
+  direction = entityDef.rotatable ? direction : 0;
+  const {width, height} = !entityDef.size ? entityDef :
+      entityDef.size[direction];
+  const x = Math.round((this.view.x + screenX) /
+      this.view.scale - width / 2);
+  const y = Math.round((this.view.y + screenY) /
+      this.view.scale - height / 2);
+  if (this.gameMap.canPlace(x, y, width, height)) {
+    return this.gameMap.createEntity({
+        name: entityDef.name,
+        x, y, direction, data});
+  }
 };
 
 GameMapInput.prototype.setOffshorePumpMode = function(entity) {

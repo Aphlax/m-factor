@@ -701,6 +701,7 @@ export const S = {
   temperatureIcon: 16589,
   bulkInserterIcon: 16590,
   pickaxeIcon: 16591,
+  barIcon: 16592,
   
   smoke: 17000, // 60
   oilRefineryFire: 17060, // 60
@@ -2785,6 +2786,10 @@ export const SPRITES = [
   {
     path: "graphics/icons/pickaxe.png",
     sprites: sprites(S.pickaxeIcon, 80, 80, 1, 1),
+  },
+  {
+    path: "graphics/icons/bar.png",
+    sprites: sprites(S.barIcon, 40, 40, 1, 1),
   },
 ];
 

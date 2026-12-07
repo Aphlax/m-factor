@@ -64,6 +64,8 @@ Game.prototype.update = function(time) {
       this.ui.setWorld(this.world);
       this.mode = MODE.playing;
     }
+  } else if (this.mode == MODE.pauseMenu) {
+    this.ui.update(time);
   }
   this.lastUpdate = time;
 };

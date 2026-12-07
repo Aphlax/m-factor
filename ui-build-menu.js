@@ -115,11 +115,11 @@ function UiBuildMenu(ui, canvas) {
   
   this.menu = BUILD_MENU.map(group => {
     const entries = group.map(entry => {
-      const x = 0, y = 0, size = 0, alpha = 1;
+      const x = 0, y = 0, size = 0, alpha = 1, amount = 0;
       if (entry > 0) {
         const entity = ENTITIES.get(entry);
         if (!entity) throw new Error(`Can not find ${entry}.`);
-        return {sprite: entity.icon, entity, x, y, size, alpha};
+        return {sprite: entity.icon, entity, x, y, size, alpha, amount};
       } else {
         const sprite = TOOL_ICON.get(entry);
         return {sprite, tool: entry, x, y, size, alpha};
@@ -153,6 +153,7 @@ UiBuildMenu.prototype.update = function(dt) {
   }
   mx *= 0.9;
 
+  const character = this.ui.world.character;
   for (let i = 0; i < this.menu.length; i++) {
     const d = Math.abs(i - this.scroller.pos - mx);
     if (this.menu[i].visible != (d <= 3.2)) {
@@ -177,12 +178,19 @@ UiBuildMenu.prototype.update = function(dt) {
           Math.max(0, 1 - (d / 15)) * size / 88;
       entry.size = size * Math.max(0, 1 - (d / 4.5));
       entry.alpha = Math.max(0, Math.min(2, 3.5 - d)) / 2;
+      if (entry.entity) {
+        entry.amount = character.getItemCount(entry.entity.item);
+      }
     }
   }
 };
 
 UiBuildMenu.prototype.draw = function(ctx) {
   if (this.ui.window.height > 150) return false;
+  ctx.textAlign = "end";
+  ctx.textBaseline = "middle";
+  ctx.shadowColor = "black";
+  ctx.shadowBlur = 7;
   const alphaMod = Math.max(0, Math.min(1, 1 - (this.ui.window.height - 50) / 100));
   for (let i = 0; i < this.menu.length; i++) {
     const group = this.menu[i];
@@ -190,7 +198,7 @@ UiBuildMenu.prototype.draw = function(ctx) {
     let j = 0, k = group.entries.length - 1;
     while (j <= k) {
       const l = group.entries[j].size <= group.entries[k].size ? j : k;
-      const {x, y, size, alpha, sprite} = group.entries[l];
+      const {x, y, size, alpha, sprite, amount} = group.entries[l];
       const selected = group.entries[l] == this.selectedEntry;
       if (l == j) j++; else k--;
       if (!size || y - size / 2 >= this.canvasHeight) continue;
@@ -209,8 +217,15 @@ UiBuildMenu.prototype.draw = function(ctx) {
           s.x, s.y, s.width, s.height,
           x - size / 2 + 4, y - size / 2 + 4, size - 8, size - 8);
       window.numberImageDraws++;
+      if (amount !== undefined) {
+        ctx.fillStyle = COLOR.buildLabel;
+        ctx.font = (Math.ceil(size / 3 * 10) / 10) + "px monospace";
+        ctx.fillText(amount, x + 0.4 * size, y + 0.4 * size - 4);
+      }
     }
   }
+  ctx.textAlign = "start";
+  ctx.shadowBlur = 0;
   ctx.globalAlpha = 1;
 };
 

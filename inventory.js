@@ -6,6 +6,7 @@ function Inventory(capacity) {
   this.amounts = [];
   this.filters = undefined;
   this.isFilteredSlots = false;
+  this.bar = 0;
 }
 
 Inventory.prototype.setFilters = function(filters) {
@@ -51,7 +52,7 @@ Inventory.prototype.allowsItems = function(a, b, c) {
     return full ? -1 : 0;
   }
   if (this.filters) {
-    if (this.items.length < this.capacity) {
+    if (this.items.length < this.capacity - this.bar) {
       for (let filter of this.filters) {
         if (!filter.item) continue;
         if (a == filter.item) return a;
@@ -62,7 +63,8 @@ Inventory.prototype.allowsItems = function(a, b, c) {
     }
     // All slots occupied, e.g. fuel slot with one present.
     let full = true;
-    for (let i = 0; i < this.items.length; i++) {
+    const len = Math.min(this.items.length, this.capacity - this.bar);
+    for (let i = 0; i < len; i++) {
       const item = this.items[i];
       for (let filter of this.filters) {
         if (!filter.item) continue;
@@ -79,12 +81,13 @@ Inventory.prototype.allowsItems = function(a, b, c) {
     }
     return full ? -1 : 0;
   }
-  if (this.items.length < this.capacity) {
+  if (this.items.length < this.capacity - this.bar) {
     return a;
   }
   // Each spot is full, ckeck if a stack is incomplete.
   let stackSize = 0, full = true;
-  for (let i = 0; i < this.items.length; i++) {
+  const len = Math.min(this.items.length, this.capacity - this.bar);
+  for (let i = 0; i < len; i++) {
     const item = this.items[i];
     if (!i || item != this.items[i - 1]) {
       stackSize = ITEMS.get(item).stackSize;
@@ -130,7 +133,8 @@ Inventory.prototype.insert = function(item, amount) {
   }
   let count = 0, insertIndex = this.items.length;
   const stackSize = ITEMS.get(item).stackSize;
-  for (let i = 0; i < this.items.length; i++) {
+  const len = Math.min(this.items.length, this.capacity - this.bar);
+  for (let i = 0; i < len; i++) {
     if (this.items[i] == item && this.amounts[i] < stackSize) {
       const transfer = Math.min(amount - count, stackSize - this.amounts[i]);
       this.amounts[i] += transfer;
@@ -141,12 +145,22 @@ Inventory.prototype.insert = function(item, amount) {
       insertIndex = i;
     }
   }
-  while (count != amount && this.items.length < this.capacity) {
+  while (count != amount && this.items.length < this.capacity - this.bar) {
     this.items.splice(insertIndex, 0, item);
     const transfer = Math.min(amount - count, stackSize);
     this.amounts.splice(insertIndex, 0, transfer);
     count += transfer;
     insertIndex++;
+  }
+  return count;
+};
+
+Inventory.prototype.getItemCount = function(item) {
+  let count = 0;
+  for (let i = 0; i < this.capacity; i++) {
+    if (this.items[i] == item) {
+      count += this.amounts[i];
+    } else if (count) break;
   }
   return count;
 };

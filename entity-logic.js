@@ -2,6 +2,7 @@ import {TYPE, NAME, NEVER, STATE, ENERGY, FUEL_FILTERS, MINE_PATTERN, RESOURCE_N
 import {ITEMS, FLUID_START, FLUID_END} from './item-definitions.js';
 
 export function insert(item, amount, time) {
+  if (this.isGhost) return 0;
   if (this.fuelInventory) {
     for (let filter of FUEL_FILTERS) {
       if (item == filter.item) {
@@ -88,6 +89,7 @@ export function inserterAllowsItems(a, b, c) {
 }
 
 export function extract(item, amount, time) {
+  if (this.isGhost) return 0;
   if (this.outputInventory) {
     const count = this.outputInventory.extract(item, amount);
     if (count) {
@@ -116,6 +118,7 @@ export function extract(item, amount, time) {
  * If 0, the item was put on the belt.
  */
 export function beltInsert(item, time, origin, positionForBelt) {
+  if (this.isGhost) return NEVER;
   let lane;
   if (this.type != TYPE.splitter) {
     lane = this.data.lane;
@@ -149,6 +152,7 @@ export function beltInsert(item, time, origin, positionForBelt) {
  * returns a positive wait time in ms if no item.
  */
 export function beltExtract(inserter, time, positionForBelt) {
+  if (this.isGhost) return NEVER;
   let lane;
   if (this.type != TYPE.splitter) {
     lane = this.data.lane;

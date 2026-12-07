@@ -1,7 +1,7 @@
 import {COLOR, SHORT_VIBRATE} from './ui-properties.js';
 import {ITEMS, FLUIDS} from './item-definitions.js';
 import {STATE} from './entity-properties.js';
-import {SPRITES} from './sprite-pool.js';
+import {SPRITES, S} from './sprite-pool.js';
 
 function UiInventory(parent, x, y) {
   this.parent = parent;
@@ -12,12 +12,15 @@ function UiInventory(parent, x, y) {
   this.wrap = 100;
   this.start = 0;
   this.end = 100;
+  this.barButton = false;
+  this.setBarMode = false;
   
   this.pressedSlot = -1;
 }
 
 UiInventory.prototype.set = function(inventory) {
   this.inventory = inventory;
+  this.setBarMode = false;
   return this;
 };
 
@@ -37,6 +40,11 @@ UiInventory.prototype.setPart = function(start, end) {
   return this;
 };
 
+UiInventory.prototype.setBarButton = function(enabled) {
+  this.barButton = enabled;
+  return this;
+};
+
 UiInventory.prototype.draw = function(ctx) {
   if (!this.inventory) return;
   const x = Math.floor(this.parent.x + this.x),
@@ -48,15 +56,27 @@ UiInventory.prototype.draw = function(ctx) {
   ctx.textBaseline = "middle";
   const amount = (this.end < this.inventory.capacity ? this.end : this.inventory.capacity) - this.start;
   const rows = Math.ceil(amount / this.wrap);
+  const barSprite = this.barButton ? SPRITES.get(S.barIcon) : undefined;
   for (let row = 0; row < rows; row++) {
     for (let i = 0; i < this.wrap && i + row * this.wrap < amount; i++) {
       const j = this.start + i + row * this.wrap;
       const isFull = this.inventory.amounts[j] >= this.inventory.filters?.[j]?.amount * 2;
-      ctx.fillStyle = isFull && this.isOutput ?
-          "#686028" : this.pressedSlot == j ?
-          COLOR.backgroundPressed : COLOR.background3;
+      ctx.fillStyle = isFull && this.isOutput ? COLOR.inventoryFull :
+          this.setBarMode && this.pressedSlot == j ? COLOR.inventoryBarPressed :
+          this.setBarMode || (j >= this.inventory.capacity - this.inventory.bar)? COLOR.inventoryBar :
+          this.pressedSlot == j ? COLOR.backgroundPressed :
+          COLOR.background3;
       ctx.fillRect(x + i * 46, y + row * 46, 40, 40);
       ctx.strokeRect(x + i * 46, y + row * 46, 40, 40);
+      if (this.setBarMode || (this.inventory.bar &&
+          j == this.inventory.capacity - this.inventory.bar)) {
+        ctx.globalAlpha = 0.4;
+        ctx.drawImage(barSprite.image,
+            barSprite.x, barSprite.y,
+            barSprite.width, barSprite.height,
+            x + i * 46 + 4, y + row * 46 + 4, 32, 32);
+        ctx.globalAlpha = 1;
+      }
       if (!this.inventory.items[j] && 
           this.inventory.filters?.length != this.inventory.capacity)
         continue;
@@ -80,6 +100,19 @@ UiInventory.prototype.draw = function(ctx) {
       }
     }
   }
+  if (this.barButton) {
+    ctx.fillStyle = this.setBarMode && this.pressedSlot == -2 ? COLOR.inventoryBarPressed :
+        this.setBarMode ? COLOR.inventoryBar :
+        this.pressedSlot == -2 ? COLOR.buttonBackgroundPressed :
+        COLOR.buttonBackground;
+    ctx.fillRect(x, y + rows * 46, 40, 40);
+    ctx.strokeStyle = COLOR.buttonBorder;
+    ctx.strokeRect(x, y + rows * 46, 40, 40);
+    ctx.drawImage(barSprite.image,
+        barSprite.x, barSprite.y,
+        barSprite.width, barSprite.height,
+        x + 4, y + rows * 46 + 4, 32, 32);
+  }
   ctx.textAlign = "start";
 };
 
@@ -91,6 +124,11 @@ UiInventory.prototype.touchStart = function(e, doubleTap) {
   const dx = t.clientX - x, dy = t.clientY - y;
   const amount = (this.end < this.inventory.capacity ? this.end : this.inventory.capacity) - this.start;
   const rows = Math.ceil(amount / this.wrap);
+  if (dx >= 0 && dx <= 40 &&
+      dy >= rows * 46 && dy <= rows * 46 + 40) {
+    this.pressedSlot = -2;
+    return;
+  }
   if (dx < 0 || dx > 46 * Math.min(this.warp, amount) ||
       dy < 0 || dy > 46 * rows) return;
   if (dx % 46 > 40 || dy % 46 > 40) return;
@@ -108,6 +146,24 @@ UiInventory.prototype.touchMove = function(e, longTouch, doubleTap) {
 UiInventory.prototype.touchEnd = function(e, shortTouch, doubleTap) {
   if (this.pressedSlot == -1) return;
   action: {
+    if (this.setBarMode) {
+      this.inventory.bar = this.pressedSlot == -2 ? 0 :
+          this.inventory.capacity - this.pressedSlot;
+      this.setBarMode = false;
+      const world = this.parent.ui.world;
+      const entity = this.parent.selectedEntity;
+      for (let inputEntity of entity.inputEntities) {
+        if (inputEntity.state == STATE.outputFull ||
+            inputEntity.state == STATE.itemReady) {
+          inputEntity.nextUpdate = world.playTime;
+        }
+      }
+      break action;
+    }
+    if (this.pressedSlot == -2) {
+      this.setBarMode = true;
+      break action;
+    }
     if (doubleTap) {
       const item = this.inventory.items[this.pressedSlot];
       const amount = this.inventory.amounts[this.pressedSlot];

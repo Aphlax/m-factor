@@ -227,12 +227,12 @@ UiWindow.prototype.initialize = function() {
   
   this.entityUis.set(TYPE.chest, {
     inventory: new UiInventory(this, padding, 40)
-        .setWrap(8),
+        .setWrap(8).setBarButton(true),
   });
   
   this.entityUis.set(TYPE.logisticContainer, {
     inventory: new UiInventory(this, padding, 40)
-        .setWrap(8),
+        .setWrap(8).setBarButton(true),
   });
   
   this.entityUis.set(TYPE.offshorePump, {});
@@ -529,14 +529,19 @@ UiWindow.prototype.set = function(entity, scrollToOpenHeight) {
     this.defaultUi.windUp.set();
   }
   
-  const charInventory = this.ui.world.character.inventory;
-  this.defaultUi.inventory.set(charInventory);
+  const character = this.ui.world.character;
+  this.defaultUi.inventory.set(character.inventory);
   this.defaultUi.inventoryLabel.y += 30;
   this.defaultUi.inventory.y += 60;
+  if ((entity.type == TYPE.chest ||
+      entity.type == TYPE.logisticContainer) &&
+      !entity.isGhost) {
+    character.addChest(entity);
+  }
   
   if (this.scrollerX.pos) return;
   this.scroller.max = defaultY + padding + 54 +
-      Math.ceil(charInventory.capacity / 8) * 46;
+      Math.ceil(character.inventory.capacity / 8) * 46;
 };
 
 const FRICTION = 16;

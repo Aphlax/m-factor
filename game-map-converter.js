@@ -157,6 +157,8 @@ GMC.serializeEntity = function(index, entity, blueprintOnly) {
         {direction: entity.direction * 2} : {}),
     ...(entity.data.recipe ?
         {recipe: entity.data.recipe.prototypeName} : {}),
+    ...(entity.type == TYPE.chest || entity.type == TYPE.logisticContainer ?
+        {bar: entity.outputInventory.bar} : {}),
     ...(entity.type == TYPE.undergroundBelt ?
         {type: entity.data.undergroundUp ? "output" : "input"} : {}),
     ...(entity.type == TYPE.splitter ? {
@@ -225,8 +227,13 @@ GMC.serializeEntity = function(index, entity, blueprintOnly) {
 };
 
 GMC.serializeCharacter = function(character) {
+  const chestIndex  = [];
+  for (let [item, chests] of character.chestIndex.entries()) {
+    chestIndex.push([item, ...chests.flatMap(c => [c.x, c.y])]);
+  }
   return {
     inventory: GMC.serializeInventory(character.inventory),
+    chestIndex,
   };
 };
 
@@ -254,7 +261,7 @@ GMC.deserializeWorld = function(w) {
   world.achievedVictory = w.achievedVictory,
   
   world.gameMap = GMC.deserializeMap(w.gameMap, w.seed),
-  world.character = GMC.deserializeCharacter(w.character),
+  world.character = GMC.deserializeCharacter(w.character, world.gameMap),
   
   world.productionRandom =
       Random.fromState(w.productionRandom);
@@ -325,6 +332,8 @@ GMC.deserializeEntity = function(e) {
       y = e.position.y - Math.floor(height / 2);
   
   const data = {
+    ...((def.type == TYPE.chest || def.type == TYPE.logisticContainer) && e.bar ?
+        {bar: e.bar} : {}),
     ...(def.type == TYPE.assembler && e.recipe ?
         {recipe: PROTO_TO_RECIPE.get(e.recipe)} : {}),
     ...(def.type == TYPE.undergroundBelt ?
@@ -372,13 +381,11 @@ GMC.deserializeEntityCustomFields = function(e, entity) {
     entity.animationSpeed = e.animationSpeed;
   }
   if (e.inputInventory) {
-    entity.inputInventory.items.push(...e.inputInventory.items);
-    entity.inputInventory.amounts.push(...e.inputInventory.amounts);
+    Object.assign(entity.inputInventory, e.inputInventory);
   }
   if (e.outputInventory &&
       entity.inputInventory != entity.outputInventory) {
-    entity.outputInventory.items.push(...e.outputInventory.items);
-    entity.outputInventory.amounts.push(...e.outputInventory.amounts);
+    Object.assign(entity.outputInventory, e.outputInventory);
   }
   if (e.fuelInventory) {
     entity.fuelInventory.items.push(...e.fuelInventory.items);
@@ -427,9 +434,18 @@ GMC.deserializeEntityCustomFields = function(e, entity) {
   }
 };
 
-GMC.deserializeCharacter = function(c) {
+GMC.deserializeCharacter = function(c, gameMap) {
   const character = new Character();
   Object.assign(character.inventory, c.inventory);
+  for (let entry of c.chestIndex) {
+    const chests = [];
+    for (let i = 1; i < entry.length; i += 2) {
+      const chest = gameMap.getEntityAt(entry[i], entry[i + 1]);
+      if (!chest) continue;
+      chests.push(chest);
+    }
+    character.chestIndex.set(entry[0], chests);
+  }
   return character;
 };
 
