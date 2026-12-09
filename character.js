@@ -31,6 +31,10 @@ Character.prototype.extractItem = function(item) {
   return 0;
 };
 
+Character.prototype.insertItem = function(item) {
+  return this.inventory.insert(item, 1);
+};
+
 Character.prototype.addChest = function(entity) {
   const inventory = entity.outputInventory;
   let changed = false;

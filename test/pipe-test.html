@@ -319,6 +319,19 @@ it("pump works", () => {
     assertEqual(p3.data.channel.amount, 100);
   });
 });
+it("ghost pipes", () => {
+  const pipe = NAME.pipe;
+  blueprintScrambled([
+    {name: pipe, x: 0, y: 0, ...north},
+    {name: pipe, x: 1, y: 0, ...north, isGhost: true},
+    {name: pipe, x: 2, y: 0, ...north},
+  ], ([p1, p2, p3], map, r) => {
+    assertNotEqual(p1.data.channel, p3.data.channel);
+    map.deleteEntity(p2);
+    map.createEntity(r({name: pipe, x: 1, y: 0, ...north}));
+    assertEqual(p1.data.channel, p3.data.channel);
+  });
+});
 
 test(document.getElementById("root"));
 </script>

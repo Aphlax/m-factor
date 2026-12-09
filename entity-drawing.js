@@ -22,6 +22,11 @@ export function draw(ctx, view, time) {
     return;
   if ((y - MAX_HEIGHT) * s > vy + vh || (y + height) * s <= vy)
     return;
+  if (this.isGhost) {
+    ctx.globalAlpha = 0.7;
+    ctx.shadowColor = COLOR.ghostShadow;
+    ctx.shadowBlur = 8;
+  }
   if (this.extraSpriteUnder) {
     const {x: sx, y: sy, width: sw, height: sh, left, right, top, bottom, image} =
         SPRITES.get(this.extraSpriteUnder);
@@ -35,7 +40,7 @@ export function draw(ctx, view, time) {
     window.numberImageDraws++;
   }
   let animation = this.animation;
-  if (this.animationLength &&
+  if (this.animationLength && !this.isGhost &&
       (this.state == STATE.running || this.state == STATE.working)) {
     // This results in 18.33 fps...
     animation += (time - this.taskStart) *
@@ -65,10 +70,15 @@ export function draw(ctx, view, time) {
         (sh * yScale));
     window.numberImageDraws++;
   }
+  if (this.isGhost) {
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
   if (this.extraSpriteOver) {
-    if (this.data.conduit) {
-      const temp = this.data.conduit.getTemp(this);
-      ctx.globalAlpha = temp < 100 ? 0 : (temp - 100) / 900;
+    if (this.data.heatConnections) {
+      const temp = this.data.conduit?.getTemp(this) ?? 0;
+      if (temp < 100) return;
+      ctx.globalAlpha = (temp - 100) / 900;
     }
     const {x: sx, y: sy, width: sw, height: sh, left, right, top, bottom, image} =
         SPRITES.get(this.extraSpriteOver);
@@ -80,7 +90,7 @@ export function draw(ctx, view, time) {
         (sw * xScale),
         (sh * yScale));
     window.numberImageDraws++;
-    if (this.data.conduit) {
+    if (this.data.heatConnections) {
       ctx.globalAlpha = 1;
     }
   }
@@ -135,7 +145,12 @@ export function drawBelt(ctx, view, time) {
     return;
   if ((y - 1) * s > vy + vh || (y + height) * s <= vy)
     return;
-  let animation = Math.floor(
+  if (this.isGhost) {
+    ctx.globalAlpha = 0.7;
+    ctx.shadowColor = COLOR.ghostShadow;
+    ctx.shadowBlur = 8;
+  }
+  let animation = this.isGhost ? 0 : Math.floor(
       time * this.data.beltAnimationSpeed / 60) % this.data.beltAnimation;
   const sprite = SPRITES.get(this.data.beltSprite + animation);
   const xScale = s /
@@ -240,6 +255,10 @@ export function drawBelt(ctx, view, time) {
         Math.ceil(spr.height * yScale));
     window.numberImageDraws++;
   }
+  if (this.isGhost) {
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
 }
 
 export function drawInserterHand(ctx, view, time) {
@@ -253,6 +272,11 @@ export function drawInserterHand(ctx, view, time) {
   const base = SPRITES.get(this.data.inserterHandSprites);
   const hand = SPRITES.get(this.data.inserterHandSprites +
       (this.data.inserterItem ? 2 : 1));
+  if (this.isGhost) {
+    ctx.globalAlpha = 0.7;
+    ctx.shadowColor = COLOR.ghostShadow;
+    ctx.shadowBlur = 8;
+  }
   
   let p;
   if (this.state == STATE.running) {
@@ -320,6 +344,10 @@ export function drawInserterHand(ctx, view, time) {
       base.height * scale * reach);
   window.numberImageDraws++;
   ctx.setTransform();
+  if (this.isGhost) {
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+  }
 }
 
 export function drawPipeCaps(ctx, view, below) {
@@ -329,13 +357,16 @@ export function drawPipeCaps(ctx, view, below) {
     return;
   if ((y - MAX_HEIGHT - 0.3) * s > vy + vh || (y + height) * s <= vy)
     return;
+  if (this.isGhost) {
+    ctx.globalAlpha = 0.7;
+  }
   const ift = this.inputFluidTank;
   const l = (ift?.internalInlet ? this.data.pipeConnections.length :
       ift?.pipeConnections.length) ?? 0;
   for (let i = 0; 1; i++) {
     if (ift || this.outputFluidTank) {
       if (i == l + (this.outputFluidTank?.pipeConnections.length ?? 0))
-        return;
+        break;
       if (i < l ?
           (ift.internalInlet ? this.data.pipes[i] : ift.pipes[i]) :
           this.outputFluidTank.pipes[i - l])
@@ -371,6 +402,9 @@ export function drawPipeCaps(ctx, view, below) {
         (sprite.height * yScale));
     window.numberImageDraws++;
   }
+  if (this.isGhost) {
+    ctx.globalAlpha = 1;
+  }
 }
 
 export function drawRocketSilo(ctx, view, time) {
@@ -401,6 +435,11 @@ export function drawRocketSilo(ctx, view, time) {
       off = rocket > 1 ? 2 : 0,
       rdx = (1 - pos) * rocketPosition[0 + off] + pos * rocketPosition[2 + off],
       rdy = (1 - pos) * rocketPosition[1 + off] + pos * rocketPosition[3 + off];
+  if (this.isGhost) {
+    ctx.globalAlpha = 0.7;
+    ctx.shadowColor = COLOR.ghostShadow;
+    ctx.shadowBlur = 8;
+  }
   
   for (let i = 0; 1; i++) {
     let id = 0, dx = 0, dy = 0;
@@ -420,13 +459,14 @@ export function drawRocketSilo(ctx, view, time) {
       const anim = Math.floor(arms * (armAnimation - 1));
       id = armSprites[i == 11 ? 2 : i - 5] + anim;
     } else if (i == 7) { // Flame.
+      if (p == 0) break;
       if (rocket < 1.2 || rocket > 2) continue;
       const anim = Math.floor(time / 60) % 8;
       id = rocketSprites[2] + (rocket < 1.4 ? 8 : 0) + anim;
       dx = rocketPosition[6] + rdx;
       dy = rocketPosition[7] + rdy;
     } else if (i == 1 || i == 8) { // Rocket.
-      if (i == 1 && ctx.globalAlpha != 1) {
+      if (i == 1 && p >= 2.5 && p <= 3.8) {
         ctx.globalAlpha = 1;
       }
       if ((i == 1) != (rocket == 0)) continue;
@@ -460,6 +500,10 @@ export function drawRocketSilo(ctx, view, time) {
         (sw * s / 32),
         (sh * s / 32));
     window.numberImageDraws++;
+  }
+  if (this.isGhost) {
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
   }
 }
 

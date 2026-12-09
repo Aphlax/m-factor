@@ -94,7 +94,7 @@ UiButton.prototype.touchEnd = function(e) {
         CHOICE.assemblerRecipe, this.parent.selectedEntity);
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.name == BUTTON.deleteEntity) {
-    this.parent.ui.world.gameMap.deleteEntity(
+    this.parent.ui.world.gameMap.playerDeleteEntity(
         this.parent.selectedEntity);
     this.parent.set();
     navigator.vibrate(SHORT_VIBRATE);

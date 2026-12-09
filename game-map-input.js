@@ -219,11 +219,8 @@ GameMapInput.prototype.tryCreateEntityFromScreen = function(screenX, screenY, di
       this.view.scale - width / 2);
   const y = Math.round((this.view.y + screenY) /
       this.view.scale - height / 2);
-  if (this.gameMap.canPlace(x, y, width, height)) {
-    return this.gameMap.createEntity({
-        name: entityDef.name,
-        x, y, direction, data});
-  }
+  return this.gameMap.playerCreateEntity(
+      {name: entityDef.name, x, y, direction, data});
 };
 
 GameMapInput.prototype.setOffshorePumpMode = function(entity) {

@@ -310,7 +310,7 @@ Channel.prototype.split = function(pipe, not, a, b, c) {
     if (p == a || p == b || p == c) return;
     pipes.add(p);
     for (let i = 0; i < p.data.pipeConnections.length; i++) {
-      if (p.data.pipes[i] &&
+      if (p.data.pipes[i] && !p.data.pipes[i].isGhost &&
           p.data.pipes[i] != not &&
           p.data.pipes[i].data.pipeConnections &&
           !pipes.has(p.data.pipes[i])) {

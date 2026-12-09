@@ -434,9 +434,8 @@ PasteTool.prototype.computeEntityState = function() {
       dy = Math.floor(this.y - this.height / 2);
   for (let e of this.entities) {
     const entity = e.entity;
-    const {width, height} = e.definition.size?.[entity.direction] ?? e.definition;
     const x = entity.x + dx, y = entity.y + dy;
-    const canPlace = this.gameMap.canPlace(x, y, width, height);
+    const canPlace = this.gameMap.canPlace({x, y, name: entity.name, direction: entity.direction});
     if (!canPlace) {
       const other = this.gameMap.getEntityAt(x, y);
       if (other && other.name == entity.name &&
@@ -526,7 +525,7 @@ PasteTool.prototype.touchEnd = function(sx, sy, shortTouch, last) {
       const entities = [];
       for (let {entity, state} of this.entities) {
         if (state == 1) {
-          entities.push(entity);
+          entities.push({...entity, isGhost: true});
         }
       }
       const dx = Math.floor(this.x - this.width / 2),

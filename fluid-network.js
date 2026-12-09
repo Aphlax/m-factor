@@ -14,7 +14,7 @@ FluidNetwork.prototype.addPipe = function(pipe) {
   }
   for (let i = 0; i < pipe.data.pipeConnections.length; i++) {
     const other = pipe.data.pipes[i];
-    if (!other || !other.data.pipeConnections)
+    if (!other || !other.data.pipeConnections || other.isGhost)
       continue;
     let isPipeConnection = false;
     for (let j = 0; j < other.data.pipeConnections.length; j++) {
@@ -29,7 +29,7 @@ FluidNetwork.prototype.addPipe = function(pipe) {
     fluid = other.data.channel.fluid;
   }
   for (let entity of pipe.inputEntities) {
-    if (!entity.outputFluidTank) continue;
+    if (!entity.outputFluidTank || entity.isGhost) continue;
     for (let i = 0; i < entity.outputFluidTank.pipes.length; i++) {
       if (entity.outputFluidTank.pipes[i] == pipe) {
         const tanklet = entity.outputFluidTank.tanklets[i] ??
@@ -45,7 +45,8 @@ FluidNetwork.prototype.addPipe = function(pipe) {
   }
   for (let entity of pipe.outputEntities) {
     if (!entity.inputFluidTank ||
-        entity.inputFluidTank.internalInlet) continue;
+        entity.inputFluidTank.internalInlet ||
+        entity.isGhost) continue;
     for (let i = 0; i < entity.inputFluidTank.pipes.length; i++) {
       if (entity.inputFluidTank.pipes[i] == pipe) {
         const tanklet = entity.inputFluidTank.tanklets[i] ??
@@ -62,7 +63,7 @@ FluidNetwork.prototype.addPipe = function(pipe) {
   let connected = false;
   for (let i = 0; i < pipe.data.pipeConnections.length; i++) {
     const other = pipe.data.pipes[i];
-    if (!other || !other.data.pipeConnections)
+    if (!other || !other.data.pipeConnections || other.isGhost)
       continue;
     let isPipeConnection = false;
     for (let j = 0; j < other.data.pipeConnections.length; j++) {
@@ -93,7 +94,7 @@ FluidNetwork.prototype.removePipe = function(pipe) {
   for (let i = 0; i < pipe.data.pipeConnections.length; i++) {
     const other = pipe.data.pipes[i];
     if (!other || !other.data.pipeConnections ||
-        other.data.channel != channel)
+        other.data.channel != channel || other.isGhost)
       continue;
     if (previous1) {
       const segment = other.data.channel.split(
@@ -138,12 +139,12 @@ FluidNetwork.prototype.draw = function(ctx, view) {
 
 FluidNetwork.prototype.removeInputFluidTank = function(entity) {
   if (entity.inputFluidTank.internalInlet &&
-      entity.data.channel) {
+      entity.data.channel || entity.isGhost) {
     entity.data.channel.removeOutputEntity(entity);
     return;
   }
   for (let other of entity.inputEntities) {
-    if (!other.data.pipeConnections) continue;
+    if (!other.data.pipeConnections || other.isGhost) continue;
     for (let i = 0; i < other.data.pipeConnections.length; i++) {
       if (other.data.pipes[i] != entity) continue;
       other.data.pipes[i] = undefined;
@@ -156,7 +157,7 @@ FluidNetwork.prototype.removeInputFluidTank = function(entity) {
 
 FluidNetwork.prototype.removeOutputFluidTank = function(entity) {
   for (let other of entity.outputEntities) {
-    if (!other.data.pipeConnections) continue;
+    if (!other.data.pipeConnections || other.isGhost) continue;
     for (let i = 0; i < other.data.pipeConnections.length; i++) {
       if (other.data.pipes[i] != entity) continue;
       other.data.pipes[i] = undefined;

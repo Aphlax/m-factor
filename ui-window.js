@@ -8,7 +8,7 @@ import {S} from './sprite-pool.js';
 import {SETTINGS} from './storage.js';
 
 const OPEN_HEIGHT = 44 + 2 * 46;
-const MIN_Y = 220;
+const MIN_Y = 260;
 
 /*
   default buttons:

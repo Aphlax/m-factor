@@ -2,6 +2,7 @@ import React from 'react';
 import {createRoot} from 'react-dom/client';
 import {GameMap, MAP} from '../game-map.js';
 import {World} from '../world.js';
+import {Character} from '../character.js';
 import {ENTITIES} from '../entity-definitions.js';
 
 const style = document.createElement('style');
@@ -149,6 +150,7 @@ function pp(x) {
 export function blueprint(blueprint, check) {
   const world = new World();
   world.gameMap = new GameMap(0, MAP.test);
+  world.character = new Character();
   world.initialize();
   const entities = blueprint.map(bp =>
       world.gameMap.createEntity(bp, 0));
@@ -168,6 +170,7 @@ export function blueprintScrambled(blueprint, check, startPerm, rotations) {
       const rotFn = createRotation(rot);
       const world = new World();
       world.gameMap = new GameMap(0, MAP.test);
+      world.character = new Character();
       world.initialize();
       const entities = new Array(perm.length);
       for (let i = 0; i < perm.length; i++) {

@@ -197,7 +197,8 @@ Grid.prototype.split = function(entity, not, targets, network, time) {
       return;
     poles.add(pole);
     for (let other of pole.data.wires) {
-      if (other == not || poles.has(other)) continue;
+      if (other == not || poles.has(other) ||
+          other.isGhost) continue;
       stack.push(other);
     }
   }

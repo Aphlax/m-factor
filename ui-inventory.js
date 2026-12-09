@@ -170,6 +170,7 @@ UiInventory.prototype.touchEnd = function(e, shortTouch, doubleTap) {
       if (!item || !amount) break action;
       const world = this.parent.ui.world;
       const entity = this.parent.selectedEntity;
+      if (entity.isGhost) return;
       if (this.inventory == world.character.inventory) {
         const count = entity.insert(item, amount, world.playTime);
         this.inventory.extract(item, count);

@@ -2,8 +2,8 @@ import {MapGenerator, TestGenerator} from './map-generator.js';
 import {Chunk, SIZE} from './chunk.js';
 import {MINIMAP_SCALE_BOUNDRY} from './game-map-input.js';
 import {S} from './sprite-definitions.js';
-import {NAME, TYPE, STATE, MAX_SIZE, MAX_LOGISTIC_CONNECTION, MAX_UNDERGROUND_CONNECTION, ENERGY, DIRECTIONS, MAX_WIRE_REACH, MAX_SHADOW, MAX_ELECTRIC_SUPPLY, MAX_TREE_SIZE, SMOKE_TYPE} from './entity-properties.js';
-import {NAME_TO_ITEM} from './entity-definitions.js';
+import {NAME, TYPE, STATE, MAX_SIZE, MAX_LOGISTIC_CONNECTION, MAX_UNDERGROUND_CONNECTION, ENERGY, DIRECTIONS, COLOR, MAX_WIRE_REACH, MAX_SHADOW, MAX_ELECTRIC_SUPPLY, MAX_TREE_SIZE, SMOKE_TYPE} from './entity-properties.js';
+import {ENTITIES, NAME_TO_ITEM} from './entity-definitions.js';
 import {Entity} from './entity.js';
 import {TransportNetwork} from './transport-network.js';
 import {FluidNetwork} from './fluid-network.js';
@@ -351,11 +351,13 @@ GameMap.prototype.drawMap = function(ctx) {
     if ((x + 1) * size <= vx - s || x * size > vx + vw + s) continue;
     for (let [y, chunk] of chunks.entries()) {
   	if ((y + 1) * size <= vy - s || y * size > vy + vh + s) continue;
-      for (let {type, x: ex, y: ey, width, height, mapColor} of chunk.entities) {
-        if (type == TYPE.belt ||
-            type == TYPE.undergroundBelt ||
+      for (let {type, x: ex, y: ey, width, height, mapColor, isGhost} of chunk.entities) {
+        if (((type == TYPE.belt ||
+            type == TYPE.undergroundBelt) && !isGhost) ||
             (s < MINIMAP_SCALE_BOUNDRY &&
-            (type == TYPE.chest ||
+            (type == TYPE.belt ||
+            type == TYPE.undergroundBelt ||
+            type == TYPE.chest ||
             type == TYPE.inserter ||
             (type == TYPE.electricPole && width == 1) ||
             type == TYPE.undergroundBelt ||
@@ -364,8 +366,9 @@ GameMap.prototype.drawMap = function(ctx) {
             type == TYPE.pipeToGround ||
             type == TYPE.logisticContainer ||
             type == TYPE.heatPipe))) continue;
-        if (mapColor != lastColor) {
-          ctx.fillStyle = lastColor = mapColor;
+        const color = isGhost ? COLOR.ghostMap : mapColor;
+        if (color != lastColor) {
+          ctx.fillStyle = lastColor = color;
         }
         ctx.fillRect(Math.floor(ex * s - vx), Math.floor(ey * s - vy),
             Math.ceil(width * s), Math.ceil(height * s));
@@ -400,6 +403,32 @@ GameMap.prototype.createEntity = function({name, x, y, direction, isGhost, data}
   return entity;
 };
 
+GameMap.prototype.createEntities = function(entities, x = 0, y = 0, time) {
+  for (let ent of entities) {
+    const entity = {...ent, x: ent.x + x, y: ent.y + y};
+    this.createEntity(entity, time);
+  }
+};
+
+GameMap.prototype.playerCreateEntity = function(entity, time) {
+  const def = ENTITIES.get(entity.name);
+  if (!this.canPlace(entity)) return;
+  const character = this.world.character;
+  entity.isGhost = character.getItemCount(def.item) < 1;
+  const result = this.createEntity(entity, time);
+  if (!entity.isGhost && result) {
+    character.extractItem(def.item);
+  }
+  return result;
+};
+
+GameMap.prototype.playerCreateEntities = function(entities, x = 0, y = 0, time) {
+  for (let ent of entities) {
+    const entity = {...ent, x: ent.x + x, y: ent.y + y};
+    this.playerCreateEntity(entity, time);
+  }
+};
+
 GameMap.prototype.deleteEntity = function(entity, time) {
   if (!entity) return;
   const cx = Math.floor(entity.x / SIZE);
@@ -411,22 +440,42 @@ GameMap.prototype.deleteEntity = function(entity, time) {
   this.disconnectEntity(entity, time);
 };
 
-GameMap.prototype.playerCreateEntity = function(entity, time) {
-  const item = NAME_TO_ITEM.get(entity.name);
-  const character = this.world.character;
-  const hasItem = character.getItemCount(item) >= 1;
-  
-  if (hasItem) {
-    character.extractItem(item);
+GameMap.prototype.deleteEntities = function(entities, time) {
+  for (let entity of entities) {
+    this.deleteEntity(entity, time);
   }
 };
 
-GameMap.prototype.canPlace = function(x, y, width, height, ignoredEntity) {
-  for (let i = 0; i < width; i++) {
-    for (let j = 0; j < height; j++) {
-      if (this.getTerrainAt(x + i, y + j) >= S.water) {
-        return false;
+GameMap.prototype.playerDeleteEntity = function(entity, time) {
+  this.deleteEntity(entity, time);
+  if (entity.isGhost) return;
+  const character = this.world.character;
+  const def = ENTITIES.get(entity.name);
+  character.insertItem(def.item);
+};
+
+GameMap.prototype.canPlace = function(entity, ignoredEntity) {
+  const def = ENTITIES.get(entity.name);
+  if (!def) throw new Error('Unknown entity: ' + JSON.stringify(entity));
+  const {x, y, direction} = entity;
+  const {width, height} = def.size ? def.size[direction] : def;
+  if (def.type != TYPE.offshorePump) {
+    for (let i = 0; i < width; i++) {
+      for (let j = 0; j < height; j++) {
+        if (this.getTerrainAt(x + i, y + j) >= S.water) {
+          return false;
+        }
       }
+    }
+  } else {
+    const xb = direction == 3 ? x + 1 : x;
+    const yb = direction == 0 ? y + 1 : y;
+    const {dx, dy} = DIRECTIONS[direction];
+    const px = -dy, py = dx;
+    for (let d = -1; d <= 1; d++) {
+      if (this.getTerrainAt(xb + d * px, yb + d * py) < S.water ||
+          this.getTerrainAt(xb + dx + d * px, yb + dy + d * py) >= S.water)
+        return false;
     }
   }
   const cx1 = Math.floor((x - MAX_SIZE) / SIZE);
@@ -734,10 +783,10 @@ GameMap.prototype.disconnectEntity = function(entity, time) {
     entity.disconnectPipe();
   }
   if (entity.data.heatConnections) {
-    this.heatNetwork.removePart(entity);
     if (!entity.isGhost) {
-      entity.disconnectHeat();
+      this.heatNetwork.removePart(entity);
     }
+    entity.disconnectHeat();
   }
   if (entity.outputFluidTank && !entity.isGhost) {
     this.fluidNetwork.removeOutputFluidTank(entity);
@@ -878,63 +927,6 @@ GameMap.prototype.getSelectedEntity = function(screenX, screenY) {
   return this.getEntityAt(x, y) ||
       this.getResourceAt(x, y) ||
       this.getTreeAt(x, y);
-};
-
-GameMap.prototype.canPlaceEntities = function(entities, x, y) {
-  for (let entity of entities) {
-    const def = ENTITIES.get(entity.name);
-    if (def.type == TYPE.offshorePump) {
-      const x = entity.x + (entity.direction == 3 ? 1 : 0);
-      const y = entity.y + (entity.direction == 0 ? 1 : 0);
-      if (this.canPlaceOffshorePump(x, y) != entity.direction)
-        return false;
-    } else {
-      const {width, height} = def.size ? def.size[entity.direction] : def;
-      if (!this.canPlace(entity.x + x, entity.y + y, width, height))
-        return false;
-    }
-  }
-  return true;
-};
-
-GameMap.prototype.createEntities = function(entities, x = 0, y = 0, time) {
-  for (let ent of entities) {
-    const entity = {...ent, x: ent.x + x, y: ent.y + y};
-    this.createEntity(entity, time);
-  }
-};
-
-GameMap.prototype.deleteEntities = function(entities, time) {
-  for (let entity of entities) {
-    this.deleteEntity(entity, time);
-  }
-};
-
-/** Returns the direction it is possible to place, otherwise -1. */
-GameMap.prototype.canPlaceOffshorePump = function(x, y) {
-  if (this.getTerrainAt(x, y) < S.water) return -1;
-  let adjacent = 0, direction;
-  for (let i = 0; i < DIRECTIONS.length; i++) {
-    const {dx, dy} = DIRECTIONS[i];
-    if (this.getTerrainAt(x + dx, y + dy) >= S.water) continue;
-    direction = i;
-    adjacent++;
-  }
-  if (adjacent != 1) return -1;
-  const {dx, dy} = DIRECTIONS[direction];
-  const px = -dy, py = dx;
-  if (this.getTerrainAt(x - dx + px, y - dy + py) < S.water) return -1;
-  if (this.getTerrainAt(x - dx - px, y - dy - py) < S.water) return -1;
-  if (this.getTerrainAt(x + dx + px, y + dy + py) >= S.water) return -1;
-  if (this.getTerrainAt(x + dx - px, y + dy - py) >= S.water) return -1;
-  
-  if (!this.canPlace(
-      x + dx - Math.abs(px),
-      y + dy - Math.abs(py),
-      direction % 2 ? 1 : 3,
-      direction % 2 ? 3 : 1)) return -1;
-  
-  return direction;
 };
 
 GameMap.prototype.createSmoke = function(type, x, y, time, duration) {

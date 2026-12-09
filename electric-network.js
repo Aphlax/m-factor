@@ -36,14 +36,16 @@ ElectricNetwork.prototype.addPole = function(entity, poleConnections, time) {
     }
     entity.data.wires.add(pole);
     pole.data.wires.add(entity);
-    if (!connected) {
-      connected = true;
-      pole.data.grid.add(entity);
-    } else {
-      pole.data.grid.join(entity.data.grid, this, time);
+    if (!entity.isGhost && !pole.isGhost) {
+      if (!connected) {
+        connected = true;
+        pole.data.grid.add(entity);
+      } else {
+        pole.data.grid.join(entity.data.grid, this, time);
+      }
     }
   }
-  if (!connected) {
+  if (!connected && !entity.isGhost) {
     this.grids.push(Grid.fromPole(entity));
   }
 };
@@ -73,16 +75,21 @@ ElectricNetwork.prototype.removePole = function(entity, time) {
       }
       pole.data.wires.add(other);
       other.data.wires.add(pole);
+      if (entity.isGhost && !other.isGhost && !pole.isGhost) {
+        other.data.grid.join(pole.data.grid, this, time);
+      }
     }
   }
   for (let pole of entity.data.wires) {
     pole.data.wires.delete(entity);
   }
+  if (entity.isGhost) return;
   entity.data.grid.poles.delete(entity);
   
   // split grid.
   const previous = [];
   for (let pole of entity.data.wires) {
+    if (pole.isGhost) continue;
     if (previous.length) {
       const segment = pole.data.grid.split(pole, entity, previous, this, time);
       if (segment) {

@@ -69,13 +69,11 @@ MultiBuild.prototype.touchEnd = function(sx, sy, shortTouch, last) {
   for (let i = 0; i < this.length; i++) {
     const x = this.x + i * dx * width,
         y = this.y + i * dy * height;
-    if (!this.gameMap.canPlace(x, y, width, height))
-      continue;
     entities.push({
         x, y, direction: this.ui.rotateButton.direction,
         name: this.entity.name});
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -122,12 +120,11 @@ function BeltDrag(ui) {
 BeltDrag.prototype.initialize = function(entity, sx, sy) {
   this.x = Math.floor((sx + this.view.x) / this.view.scale);
   this.y = Math.floor((sy + this.view.y) / this.view.scale);
-  if (!this.gameMap.canPlace(this.x,
-      this.y, 1, 1)) {
-    return undefined;
-  }
   this.entity = entity;
   this.direction = this.ui.rotateButton.direction;
+  if (!this.gameMap.canPlace({x: this.x, y: this.y, name: entity.name, direction: this.direction})) {
+    return undefined;
+  }
   this.length = 1;
   return this;
 };
@@ -154,7 +151,7 @@ BeltDrag.prototype.touchMove = function(sx, sy) {
         ((this.direction - 2) % 2);
     const y = this.y + i *
         ((this.direction - 1) % 2);
-    if (!this.gameMap.canPlace(x, y, 1, 1)) {
+    if (!this.gameMap.canPlace({x, y, name: this.entity.name, direction: this.direction})) {
       this.length = i;
       break;
     }
@@ -171,13 +168,11 @@ BeltDrag.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
   for (let i = 0; i < this.length; i++) {
     const x = this.x - i * ((this.direction - 2) % 2);
     const y = this.y + i * ((this.direction - 1) % 2);
-    if (!this.gameMap.canPlace(x, y, 1, 1))
-      break;
     entities.push({
         name: this.entity.name, x, y,
         direction: this.direction});
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -320,8 +315,6 @@ SnakeBelt.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
     for (let i = 0; i < node.length; i++) {
       const x = node.x + i * dx,
           y = node.y + i * dy;
-      if (!this.gameMap.canPlace(x, y, 1, 1))
-        continue;
       for (let entity of entities) {
         if (entity.x == x && entity.y == y)
           continue next;
@@ -331,7 +324,7 @@ SnakeBelt.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
           direction: node.direction});
     }
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -467,7 +460,7 @@ UndergroundChain.prototype.initialize = function(entity, sx, sy) {
   this.entity = entity;
   this.x = Math.floor((sx + this.view.x) / this.view.scale);
   this.y = Math.floor((sy + this.view.y) / this.view.scale);
-  if (!this.gameMap.canPlace(this.x, this.y, 1, 1))
+  if (!this.gameMap.canPlace({x: this.x, y: this.y, name: entity.name, direction: 0}))
     return;
   this.direction = 0;
   this.length = 1;
@@ -496,7 +489,8 @@ UndergroundChain.prototype.touchMove = function(sx, sy) {
   const {dx, dy} = DIRECTIONS[this.direction];
   for (let i = oldLength; i < this.length; i++) {
     this.placeable[i] = this.gameMap.canPlace(
-        this.x + i * dx, this.y + i * dy, 1, 1);
+        {x: this.x + i * dx, y: this.y + i * dy,
+        name: this.entity.name, direction: 0});
   }
   this.gaps.length = 0;
   let current = 1;
@@ -552,7 +546,7 @@ UndergroundChain.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
       entities.push({x: x + dx, y: y + dy, ...start});
     current += 2;
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -642,18 +636,15 @@ UndergroundExit.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
       dx * -((d - 2) % 2) < length :
       dx == 0 && dy * ((d - 1) % 2) >= 0 &&
       dy * ((d - 1) % 2) < length) {
-    if (this.gameMap.canPlace(x, y, 1, 1)) {
-      const data = this.entity.type == TYPE.undergroundBelt &&
-          !this.entity.data.undergroundUp ?
-          {undergroundUp: true} : undefined;
-      const direction = (this.direction +
-          (this.entity.type == TYPE.undergroundBelt &&
-          this.entity.data.undergroundUp ? 2 : 0)) % 4;
-      this.gameMap.createEntity({
-        name: this.entity.name,
-        x, y, direction, data});
-      navigator.vibrate(SHORT_VIBRATE);
-    }
+    const direction = (this.direction +
+        (this.entity.type == TYPE.undergroundBelt &&
+        this.entity.data.undergroundUp ? 2 : 0)) % 4;
+    const data = this.entity.type == TYPE.undergroundBelt &&
+        !this.entity.data.undergroundUp ?
+        {undergroundUp: true} : undefined;
+    const entity = {name: this.entity.name, x, y, direction, data};
+    this.gameMap.playerCreateEntity(entity);
+    navigator.vibrate(SHORT_VIBRATE);
   }
 };
 
@@ -722,7 +713,7 @@ InserterDrag.prototype.touchMove = function(sx, sy) {
     if (this.positions[this.positions.length - 1] > i)
       continue;
     const x = this.x + i * dx, y = this.y + i * dy;
-    if (!this.gameMap.canPlace(x, y, 1, 1))
+    if (!this.gameMap.canPlace({x, y, name: this.entity.name, direction: this.direction}))
       continue;
     let input = this.gameMap.getEntityAt(x - idx, y - idy);
     if (input?.type == TYPE.belt ||
@@ -754,14 +745,12 @@ InserterDrag.prototype.touchEnd = function(sx, sy, shortTouch, last) {
   for (let i of this.positions) {
     if (i >= this.length) break;
     const x = this.x + i * dx,
-        y = this.y + i * dy;
-    if (!this.gameMap.canPlace(x, y, 1, 1))
-      continue;
-    entities.push({
-        name: this.entity.name, x, y,
-        direction: this.inserterDirection});
+        y = this.y + i * dy,
+        entity = {name: this.entity.name, x, y,
+          direction: this.inserterDirection};
+    entities.push(entity);
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -809,23 +798,24 @@ InserterDrag.prototype.draw = function(ctx) {
 
 function PowerPoleDrag(ui) {
   this.ui = ui;
-  this.positions = [{}];
+  this.entities = [{name: 0, x: 0, y: 0, direction: 0}];
 }
 
 PowerPoleDrag.prototype.initialize = function(entity, sx, sy) {
   this.x = Math.floor((sx + this.view.x) / this.view.scale);
   this.y = Math.floor((sy + this.view.y) / this.view.scale);
   this.entity = entity;
-  this.positions.length = 1;
-  this.positions[0].x = this.x;
-  this.positions[0].y = this.y;
+  this.entities.length = 1;
+  this.entities[0].name = this.entity.name;
+  this.entities[0].x = this.x;
+  this.entities[0].y = this.y;
   return this;
 };
 
 PowerPoleDrag.prototype.touchMove = function(sx, sy) {
   this.x = Math.floor((sx + this.view.x) / this.view.scale);
   this.y = Math.floor((sy + this.view.y) / this.view.scale);
-  const last = this.positions[this.positions.length - 1];
+  const last = this.entities[this.entities.length - 1];
   if ((last.x - this.x) ** 2 + (last.y - this.y) ** 2 >=
       this.entity.wireReach ** 2) {
     outer:
@@ -836,13 +826,14 @@ PowerPoleDrag.prototype.touchMove = function(sx, sy) {
       if ((last.x - x) ** 2 + (last.y - y) ** 2 >
           this.entity.wireReach ** 2)
         continue;
-      if (!this.gameMap.canPlace(x, y, 1, 1))
+      const entity = {name: this.entity.name, x, y, direction: 0};
+      if (!this.gameMap.canPlace(entity))
         continue;
-      for (let pole of this.positions) {
+      for (let pole of this.entities) {
         if (x == pole.x && y == pole.y)
           continue outer;
       }
-      this.positions.push({x, y});
+      this.entities.push(entity);
       navigator.vibrate(SHORT_VIBRATE);
       break;
     }
@@ -851,26 +842,19 @@ PowerPoleDrag.prototype.touchMove = function(sx, sy) {
 
 PowerPoleDrag.prototype.touchEnd = function(sx, sy, shortTouch, last) {
   if (!last) return this;
-  const entities = [];
-  for (let {x, y} of this.positions) {
-    if (!this.gameMap.canPlace(x, y, 1, 1))
-      continue;
-    entities.push(
-        {name: this.entity.name, x, y, direction: 0});
-  }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(this.entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
 PowerPoleDrag.prototype.draw = function(ctx) {
-  if (!this.positions.length) return;
+  if (!this.entities.length) return;
   ctx.strokeStyle = COLOR.buildPlanner;
   ctx.lineWidth = 1;
   const s = this.view.scale, ox = -this.view.x, oy = -this.view.y;
   const eps = 0.08 * s, half = s / 2;
   const {width, height} = this.entity;
   ctx.beginPath();
-  for (let {x, y} of this.positions) {
+  for (let {x, y} of this.entities) {
     ctx.roundRect(x * s + ox + eps, y * s + oy + eps,
         width * s - 2 * eps, height * s - 2 * eps, 2 * eps);
   }
@@ -879,10 +863,10 @@ PowerPoleDrag.prototype.draw = function(ctx) {
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
   ctx.fillStyle = COLOR.buildPlanner;
-  const nr = Math.ceil((this.positions.length + 1) / 8);
+  const nr = Math.ceil((this.entities.length + 1) / 8);
   for (let i = 0; i < nr; i++) {
-    const position = this.positions[(i * 8 - (i ? 1 : 0))];
-    ctx.fillText(this.positions.length,
+    const position = this.entities[(i * 8 - (i ? 1 : 0))];
+    ctx.fillText(this.entities.length,
         position.x * s + ox + width * half,
         position.y * s + oy + height * half);
   }
@@ -899,7 +883,7 @@ const GRID_START = {x: 25, y: 75};
 GridDrag.prototype.initialize = function(entity) {
   this.entity = entity;
   this.active = false;
-  this.points = [new Point(entity.x, entity.y, entity.direction)];
+  this.entities = [{x: entity.x, y: entity.y, direction: entity.direction, name: entity.name, valid: true}];
   this.lastX = 0;
   this.lastY = 0;
   if (!this.icon) {
@@ -915,7 +899,7 @@ GridDrag.prototype.isClickMode = function() {
 GridDrag.prototype.touchStart = function(sx, sy, firstTouch) {
   const ox = -this.view.x, oy = -this.view.y, s = this.view.scale;
   const {width, height} = this.entity;
-  const {x, y} = this.points[0];
+  const {x, y} = this.entity;
   const cx = (x + width) * s + ox + GRID_START.x,
       cy = (y + height) * s + oy + GRID_START.y;
   if (firstTouch && !this.active &&
@@ -941,10 +925,10 @@ GridDrag.prototype.touchMove = function(sx, sy) {
   } else {
     dir = pdy > 0 ? DIRECTION.south : DIRECTION.north;
   }
-  const last = this.points[this.points.length - 1];
-  if (this.points.length > 1 &&
+  const last = this.entities[this.entities.length - 1];
+  if (this.entities.length > 1 &&
       (dir + 2) % 4 == last.direction) {
-    this.points.pop();
+    this.entities.pop();
     navigator.vibrate(SHORT_VIBRATE);
     return;
   }
@@ -976,16 +960,20 @@ GridDrag.prototype.touchMove = function(sx, sy) {
     if (shift + 1 > setback) setback = shift + 1;
     if (setback >= len) break;
   }
+  const entity = {name: this.entity.name, direction: dir, valid: true};
   for (let i = 0; i < reach - setback; i++) {
     const dist = reach - setback - i;
-    if (!this.gameMap.canPlace(x + dx * dist, y + dy * dist,
-        this.entity.width, this.entity.height))
+    entity.x = x + dx * dist;
+    entity.y = y + dy * dist;
+    if (!this.gameMap.canPlace(entity))
       continue;
-    this.points.push(new Point(x + dx * dist, y + dy * dist, dir));
+    this.entities.push(entity);
     navigator.vibrate(SHORT_VIBRATE);
     return;
   }
-  this.points.push(new Point(x2, y2, dir, false));
+  entity.x = x2; entity.y = y2;
+  entity.valid = false;
+  this.entities.push(entity);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -1000,16 +988,14 @@ GridDrag.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
   }
   const entities = [];
   outer:
-  for (let {x, y} of this.points) {
-    if (!this.gameMap.canPlace(x, y, this.entity.width, this.entity.height))
-      continue;
+  for (let entity of this.entities) {
     for (let e of entities) {
-      if (e.x == x && e.y == y) continue outer;
+      if (e.x == entity.x && e.y == entity.y) continue outer;
     }
-    entities.push(
-        {name: this.entity.name, x, y, direction: 0});
+    entity.direction = 0;
+    entities.push(entity);
   }
-  this.gameMap.createEntities(entities);
+  this.gameMap.playerCreateEntities(entities);
   navigator.vibrate(SHORT_VIBRATE);
 };
 
@@ -1020,7 +1006,7 @@ GridDrag.prototype.draw = function(ctx) {
   ctx.strokeStyle = COLOR.buildPlanner;
   ctx.lineWidth = 1;
   if (!this.active) {
-    const {x, y} = this.points[0];
+    const {x, y} = this.entities[0];
     ctx.beginPath();
     ctx.roundRect(x * s + ox + eps, y * s + oy + eps,
         width * s - 2 * eps, height * s - 2 * eps, 2 * eps);
@@ -1051,8 +1037,8 @@ GridDrag.prototype.draw = function(ctx) {
   ctx.fillStyle = ENTITY_COLOR.powerSupplyArea;
   ctx.beginPath();
   let lastValid = true;
-  for (let i = 0; i < this.points.length; i++) {
-    const {x, y, valid} = this.points[i];
+  for (let i = 0; i < this.entities.length; i++) {
+    const {x, y, valid} = this.entities[i];
     ctx.fillRect((x - area) * s + ox, (y - area) * s + oy,
         (area * 2 + this.entity.width) * s, (area * 2 + this.entity.height) * s);
     if (valid != lastValid) {
@@ -1067,13 +1053,6 @@ GridDrag.prototype.draw = function(ctx) {
   }
   ctx.stroke();
 };
-
-function Point(x, y, direction, valid = true) {
-  this.x = x;
-  this.y = y;
-  this.direction = direction;
-  this.valid = valid;
-}
 
 function OffshorePump(ui) {
   this.ui = ui;
@@ -1090,30 +1069,25 @@ OffshorePump.prototype.isClickMode = function() {
 
 OffshorePump.prototype.touchEnd = function(sx, sy, shortTouch, lastTouch) {
   if (!shortTouch) return this;
-  let x = Math.floor((sx + this.view.x) / this.view.scale);
-  let y = Math.floor((sy + this.view.y) / this.view.scale);
-  if (this.gameMap.getTerrainAt(x, y) < S.water) {
-    for (let i = 0; i < DIRECTIONS.length; i++) {
-      const {dx, dy} = DIRECTIONS[i];
-      if (this.gameMap.getTerrainAt(x + dx, y + dy) >= S.water) {
-        x += dx;
-        y += dy;
-        break;
-      }
+  const entity = {name: this.entity.name};
+  const x = Math.floor((sx + this.view.x) / this.view.scale);
+  const y = Math.floor((sy + this.view.y) / this.view.scale);
+  for (let direction = 0; true; direction++) {
+    if (direction == 4) {
+      this.ui.buildMenu.reset();
+      return;
     }
+    entity.x = x; entity.y = y;
+    entity.direction = direction;
+    if (this.gameMap.canPlace(entity)) break;
+    if (direction % 2 == 0) entity.y--;
+    else entity.x--;
+    if (this.gameMap.canPlace(entity)) break;
   }
-  const direction = this.gameMap.canPlaceOffshorePump(x, y);
-  if (direction != -1) {
-    if (direction == DIRECTION.west) x--;
-    if (direction == DIRECTION.north) y--;
-    this.gameMap.createEntity({
-        name: this.entity.name,
-        x, y, direction});
-    navigator.vibrate(SHORT_VIBRATE);
-    return this;
-  } else {
-    this.ui.buildMenu.reset();
-  }
+    
+  this.gameMap.playerCreateEntity(entity);
+  navigator.vibrate(SHORT_VIBRATE);
+  return this;
 };
 
 OffshorePump.prototype.draw = function(ctx) {
@@ -1126,19 +1100,26 @@ OffshorePump.prototype.draw = function(ctx) {
   const xEnd = Math.ceil((vx + this.view.width) / s) + 1;
   const yStart = Math.floor(vy / s) - 1;
   const yEnd = Math.ceil((vy + this.view.height) / s) + 1;
+  const entity = {name: this.entity.name};
   for (let x = xStart; x < xEnd; x++) {
+    entity.x = x;
     for (let y = yStart; y < yEnd; y++) {
-      const direction = this.gameMap.canPlaceOffshorePump(x, y);
-      if (direction == -1) continue;
-      
-      const x1 = Math.floor(x * s - vx);
-      const x2 = x1 - ((direction - 2) % 2) * s;
-      const y1 = Math.floor(y * s - vy);
-      const y2 = y1 + ((direction - 1) % 2) * s;
-      ctx.strokeRect(
-          Math.min(x1, x2) + eps, Math.min(y1, y2) + eps,
-          Math.abs(x1 - x2) + s - 2 * eps,
-          Math.abs(y1 - y2) + s - 2 * eps);
+      entity.y = y;
+      for (let direction = 0; direction < 4; direction++) {
+        entity.direction = direction;
+        if (!this.gameMap.canPlace(entity)) continue;
+        
+        const xb = direction == 3 ? x + 1 : x;
+        const yb = direction == 0 ? y + 1 : y;
+        const x1 = Math.floor(xb * s - vx);
+        const x2 = x1 - ((direction - 2) % 2) * s;
+        const y1 = Math.floor(yb * s - vy);
+        const y2 = y1 + ((direction - 1) % 2) * s;
+        ctx.strokeRect(
+            Math.min(x1, x2) + eps, Math.min(y1, y2) + eps,
+            Math.abs(x1 - x2) + s - 2 * eps,
+            Math.abs(y1 - y2) + s - 2 * eps);
+      }
     }
   }
 };

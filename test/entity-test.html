@@ -17,7 +17,8 @@ import {PROTO_TO_RECIPE} from '../recipe-definitions.js';
 const north = {direction: DIRECTION.north},
     east = {direction: DIRECTION.east},
     south = {direction: DIRECTION.south},
-    west = {direction: DIRECTION.west};
+    west = {direction: DIRECTION.west},
+    isGhost = true;
 
 it("creates drill", () => {
   const drill = NAME.burnerDrill;
@@ -184,6 +185,34 @@ it("power generation", () => {
     elapse(map, 2);
     assertEqual(ep.data.grid.satisfaction, 0.5);
     assertEqual(entity.taskEnd >= 20000, true);
+  });
+});
+it("player ghost placement", () => {
+  const ass = NAME.assemblingMachine1;
+  const ins = NAME.inserter;
+  blueprint([], ([], map) => {
+    const ghost = map.playerCreateEntity({x: 0, y: 0, ...north, name: ass});
+    map.world.character.inventory.insert(I.inserter, 50);
+    const real = map.playerCreateEntity({x: -1, y: 0, ...west, name: ins})
+    assertEqual(ghost.isGhost, true);
+    assertEqual(real.isGhost, false);
+  });
+});
+it("pole ghosts", () => {
+  const pole = NAME.smallElectricPole;
+  blueprint([
+    {name: pole, x: 0, y: 0, ...north},
+    {name: pole, x: 5, y: 1, ...north, isGhost},
+    {name: pole, x: 10, y: 0, ...north},
+  ], ([p1, p2, p3], map, r) => {
+    assertNotEqual(p1.data.grid, p3.data.grid);
+    const g = map.createEntity({name: pole, x: 5, y: 0, ...north, isGhost})
+    map.deleteEntity(p2);
+    assertNotEqual(p1.data.grid, p3.data.grid);
+    map.createEntity({name: pole, x: 5, y: 1, ...north})
+    assertNotEqual(p1.data.grid, p3.data.grid);
+    map.deleteEntity(g);
+    assertEqual(p1.data.grid, p3.data.grid);
   });
 });
 

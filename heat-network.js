@@ -10,7 +10,7 @@ HeatNetwork.prototype.addPart = function(part) {
   let connected = false;
   for (let i = 0; i < part.data.heatConnections.length; i++) {
     const other = part.data.heatParts[i];
-    if (!other) continue;
+    if (!other || other.isGhost) continue;
     
     if (connected) {
       part.data.conduit.join(other.data.conduit);

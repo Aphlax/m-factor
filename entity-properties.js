@@ -180,6 +180,8 @@ export const COLOR = {
   shadow: "#000000",
   powerSupplyArea: "#88AAFF40",
   mineDrillArea: "#AADDFF30",
+  ghostShadow:"#C0C0FF",
+  ghostMap:"#6040B0",
 };
 
 export const NATURAL = {

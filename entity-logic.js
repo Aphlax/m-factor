@@ -285,10 +285,10 @@ export function updateBeltSprites() {
   }
   this.data.beltExtraRightSprite = right?.data.beltEndSprites[1] ?? 0;
   this.data.beltExtraRightAnimation = right ?
-      right.data.beltAnimation * 100 + right.data.beltAnimationSpeed : 0;
+      right.data.beltAnimation * 100 + (right.isGhost ? 0 : right.data.beltAnimationSpeed) : 0;
   this.data.beltExtraLeftSprite = left?.data.beltEndSprites[1] ?? 0;
   this.data.beltExtraLeftAnimation = left ?
-      left.data.beltAnimation * 100 + left.data.beltAnimationSpeed : 0;
+      left.data.beltAnimation * 100 + (left.isGhost ? 0 : left.data.beltAnimationSpeed) : 0;
   if (this.type == TYPE.belt) {
     if (!this.data.beltInput) {
       this.data.beltSprite = this.data.beltSprites[0];
