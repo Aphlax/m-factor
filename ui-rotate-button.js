@@ -15,6 +15,7 @@ UiRotateButton.prototype.draw = function(ctx) {
   ctx.globalAlpha = Math.max(0, Math.min(1, 1 - (this.ui.window.height - 50) / 100));
   ctx.fillStyle = COLOR.buildBackground;
   ctx.strokeStyle = COLOR.buildBorder;
+  ctx.lineWidth = 1;
   ctx.shadowColor = "black";
   ctx.shadowBlur = 7;
   ctx.beginPath();

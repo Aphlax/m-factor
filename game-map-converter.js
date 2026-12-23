@@ -5,7 +5,7 @@ import {Chunk} from './chunk.js';
 import {ENTITIES, PROTO_TO_NAME} from './entity-definitions.js';
 import {TYPE, ENERGY, STATE} from './entity-properties.js';
 import {ITEMS, PROTO_TO_ITEM} from './item-definitions.js';
-import {PROTO_TO_RECIPE} from './recipe-definitions.js';
+import {PROTO_TO_RECIPE, ITEM_TO_RECIPE} from './recipe-definitions.js';
 import {Random} from './utils.js';
 
 
@@ -104,46 +104,6 @@ GMC.serializeMap = function(gameMap) {
   };
 };
 
-GMC.entityConstructor = function(entity, dx = 0, dy = 0) {
-  const data = {}; let hasData = false;
-  if (entity.type == TYPE.assembler &&
-      entity.data.recipe) {
-    data.recipe = entity.data.recipe;
-    hasData = true;
-  }
-  if (entity.type == TYPE.undergroundBelt) {
-    data.undergroundUp = entity.data.undergroundUp;
-    hasData = true;
-  }
-  if (entity.type == TYPE.splitter) {
-    if (entity.data.inputPriority) {
-      data.inputPriority = entity.data.inputPriority;
-      hasData = true;
-    }
-    if (entity.data.outputPriority) {
-      data.outputPriority = entity.data.outputPriority;
-      hasData = true;
-    }
-    if (entity.data.itemFilter) {
-      data.itemFilter = entity.data.itemFilter;
-      hasData = true;
-    }
-  }
-  if (entity.type == TYPE.inserter &&
-      entity.data.itemFilters) {
-    data.itemFilters = entity.data.itemFilters;
-    data.filterMode = entity.data.filterMode;
-    hasData = true;
-  }
-  return {
-    name: entity.name,
-    x: entity.x + dx,
-    y: entity.y + dy,
-    direction: entity.direction,
-    ...(hasData ? {data} : {}),
-  };
-};
-
 GMC.serializeEntity = function(index, entity, blueprintOnly) {
   const def = ENTITIES.get(entity.name);
   return {
@@ -176,6 +136,7 @@ GMC.serializeEntity = function(index, entity, blueprintOnly) {
     
     // Non-blueprintable.
     ...(blueprintOnly ? {} : {
+      isGhost: entity.isGhost,
       ...(entity.type == TYPE.inserter ||
           entity.type == TYPE.mine ||
           entity.type == TYPE.furnace ||
@@ -227,13 +188,19 @@ GMC.serializeEntity = function(index, entity, blueprintOnly) {
 };
 
 GMC.serializeCharacter = function(character) {
-  const chestIndex  = [];
+  const chestIndex = [];
   for (let [item, chests] of character.chestIndex.entries()) {
     chestIndex.push([item, ...chests.flatMap(c => [c.x, c.y])]);
+  }
+  const craftingQueue = [];
+  for (let {item, amount, autoPlace, output} of character.craftingQueue) {
+    craftingQueue.push({item, amount, autoPlace, output});
   }
   return {
     inventory: GMC.serializeInventory(character.inventory),
     chestIndex,
+    craftingQueue,
+    craftingUpdate: character.craftingUpdate,
   };
 };
 
@@ -330,6 +297,7 @@ GMC.deserializeEntity = function(e) {
   const {width, height} = def.size ? def.size[direction] : def;
   const x = e.position.x - Math.floor(width / 2),
       y = e.position.y - Math.floor(height / 2);
+  const isGhost = !!e.isGhost;
   
   const data = {
     ...((def.type == TYPE.chest || def.type == TYPE.logisticContainer) && e.bar ?
@@ -351,7 +319,7 @@ GMC.deserializeEntity = function(e) {
         }, []),
         filterMode: e.filter_mode == "whitelist"} : {}),
   };
-  return {name, x, y, direction, data};
+  return {name, x, y, direction, isGhost, data};
 };
 
 GMC.deserializeEntityCustomFields = function(e, entity) {
@@ -446,6 +414,17 @@ GMC.deserializeCharacter = function(c, gameMap) {
     }
     character.chestIndex.set(entry[0], chests);
   }
+  let autoPlaceCount = 0;
+  for (let {item, amount, autoPlace, output} of c.craftingQueue) {
+    const recipe = ITEM_TO_RECIPE.get(item);
+    const duration = recipe.duration;
+    const sprite = recipe.sprite ?? ITEMS.get(item).sprite;
+    character.craftingQueue.push(
+        {item, amount, duration, autoPlace, output, sprite});
+    autoPlaceCount += autoPlace?.length ?? 0;
+  }
+  character.craftingUpdate = c.craftingUpdate;
+  character.autoPlaceCount = autoPlaceCount;
   return character;
 };
 

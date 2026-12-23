@@ -446,6 +446,50 @@ Entity.prototype.setup = function(name, x, y, direction, isGhost, time, data) {
   return this;
 };
 
+Entity.prototype.getConstructor = function(dx = 0, dy = 0) {
+  let data; let hasData = false;
+  if (this.type == TYPE.assembler &&
+      this.data.recipe) {
+    data = {recipe: this.data.recipe};
+    hasData = true;
+  }
+  if (this.type == TYPE.undergroundBelt) {
+    data = {undergroundUp: this.data.undergroundUp};
+    hasData = true;
+  }
+  if (this.type == TYPE.splitter) {
+    data = {};
+    if (this.data.inputPriority) {
+      data.inputPriority = this.data.inputPriority;
+      hasData = true;
+    }
+    if (this.data.outputPriority) {
+      data.outputPriority = this.data.outputPriority;
+      hasData = true;
+    }
+    if (this.data.itemFilter) {
+      data.itemFilter = this.data.itemFilter;
+      hasData = true;
+    }
+  }
+  if (this.type == TYPE.inserter &&
+      this.data.itemFilters) {
+    data = {
+      itemFilters: this.data.itemFilters,
+      filterMode: this.data.filterMode,
+    };
+    hasData = true;
+  }
+  return {
+    name: this.name,
+    x: this.x + dx,
+    y: this.y + dy,
+    direction: this.direction,
+    isGhost: this.isGhost,
+    ...(hasData ? {data} : {}),
+  };
+};
+
 Entity.prototype.update = function(gameMap, time) {
   if (this.type == TYPE.inserter) {
     let state, nextUpdate = NEVER;

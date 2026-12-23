@@ -498,7 +498,8 @@ UiResourceGather.prototype.set = function(resource) {
   if (this.resource != resource) {
     this.progress = 0;
   }
-  this.resource = resource;
+  this.resource = resource.id == RESOURCE_NAMES.crudeOil ?
+      undefined : resource;
 };
 
 UiResourceGather.prototype.setMaxProgress = function(maxProgress) {
@@ -512,6 +513,7 @@ UiResourceGather.prototype.setType = function(type) {
 };
 
 UiResourceGather.prototype.draw = function(ctx, realTime) {
+  if (!this.resource) return;
   const x = Math.floor(this.parent.x + this.x),
         y = Math.floor(this.parent.y + this.y);
   

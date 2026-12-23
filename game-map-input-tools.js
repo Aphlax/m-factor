@@ -205,7 +205,7 @@ SelectionTool.prototype.touchEnd = function(sx, sy, shortTouch, last) {
       }
       const entities = [];
       for (let e of this.entities) {
-        entities.push(GMC.entityConstructor(e, -x, -y));
+        entities.push(e.getConstructor(-x, -y));
       }
       CLIPBOARD.value = entities;
       this.ui.buildMenu.trySelectEntry(TOOL.paste);

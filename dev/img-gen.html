@@ -13,7 +13,7 @@ window.onload = function() {
   canvas.style.left = "10px";
   canvas.style.padding = "4px";
   canvas.style.border = "1px solid grey";
-  canvas.width = canvas.height =  40;
+  canvas.width = canvas.height =  32;
   const ctx = canvas.getContext('2d');
   const name = 
   //gear(ctx); // 32, 32
@@ -32,7 +32,8 @@ window.onload = function() {
   //notImpl(ctx); // 40, 40
   //temp(ctx); // 40, 40
   //pick(ctx); // 80, 80
-  bar(ctx); // 40, 40
+  //bar(ctx); // 40, 40
+  inventory(ctx); // 32, 32
   
   // Open in web browser to download.
   let link = document.createElement('a');
@@ -47,8 +48,29 @@ window.onload = function() {
   document.body.appendChild(canvas);
 };
 
-function bar(ctx) {
+function inventory(ctx) {
+  ctx.lineWidth = 4;
+  ctx.strokeStyle = '#EEEEFF';
+  ctx.beginPath();
+  ctx.arc(16, 16, 9, 0, 7.4);
+  ctx.stroke();
   
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.moveTo(24, 2);
+  ctx.lineTo(30, 8);
+  ctx.moveTo(30, 24);
+  ctx.lineTo(24, 30);
+  ctx.moveTo(8, 30);
+  ctx.lineTo(2, 24);
+  ctx.moveTo(8, 2);
+  ctx.lineTo(2, 8);
+  ctx.stroke();
+  
+  return "inventory";
+}
+
+function bar(ctx) {
   ctx.lineWidth = 4;
   ctx.strokeStyle = '#000000';
   ctx.beginPath();

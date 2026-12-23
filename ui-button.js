@@ -11,6 +11,7 @@ const BUTTON = {
   windUp: 4,
   snakeBelt: 5,
   connectUnderground: 6,
+  inventory: 7,
 };
 
 function UiButton(parent, x, y) {
@@ -120,6 +121,12 @@ UiButton.prototype.touchEnd = function(e) {
   } else if (this.name == BUTTON.connectUnderground) {
     const entity = this.parent.selectedEntity;
     this.parent.ui.gameMapInput.setUndergroundExitMode(entity);
+    navigator.vibrate(SHORT_VIBRATE);
+  } else if (this.name == BUTTON.inventory) {
+    const uiWindow = this.parent.ui.window;
+    uiWindow.set(this.parent.ui.world.character);
+    const buildMenu = this.parent.ui.buildMenu;
+    buildMenu.setSelectedEntry();
     navigator.vibrate(SHORT_VIBRATE);
   }
 };

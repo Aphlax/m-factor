@@ -185,8 +185,9 @@ export const COLOR = {
 };
 
 export const NATURAL = {
-  resource: -1,
-  tree: -2,
+  character: -1,
+  resource: -2,
+  tree: -3,
 };
 
 export const RESOURCE_NAMES = {

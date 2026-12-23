@@ -79,9 +79,9 @@ const BUILD_MENU = [
     NAME.powerSwitch,
     NAME.programmableSpeaker,
     NAME.radar,
-    NAME.constantCombinator,
     NAME.arithmeticCombinator,
     NAME.deciderCombinator,
+    NAME.constantCombinator,
     NAME.lamp,
   ], [
     NAME.centrifuge,
@@ -115,11 +115,11 @@ function UiBuildMenu(ui, canvas) {
   
   this.menu = BUILD_MENU.map(group => {
     const entries = group.map(entry => {
-      const x = 0, y = 0, size = 0, alpha = 1, amount = 0;
+      const x = 0, y = 0, size = 0, alpha = 1, amount = 0, unavailable = 0;
       if (entry > 0) {
         const entity = ENTITIES.get(entry);
         if (!entity) throw new Error(`Can not find ${entry}.`);
-        return {sprite: entity.icon, entity, x, y, size, alpha, amount};
+        return {sprite: entity.icon, entity, x, y, size, alpha, amount, unavailable};
       } else {
         const sprite = TOOL_ICON.get(entry);
         return {sprite, tool: entry, x, y, size, alpha};
@@ -138,7 +138,7 @@ function UiBuildMenu(ui, canvas) {
   this.selectedEntry = undefined;
 }
 
-UiBuildMenu.prototype.update = function(dt) {
+UiBuildMenu.prototype.update = function(time, dt) {
   this.scroller.update(dt);
   for (let group of this.menu) {
     group.scroller.update(dt);
@@ -180,12 +180,16 @@ UiBuildMenu.prototype.update = function(dt) {
       entry.alpha = Math.max(0, Math.min(2, 3.5 - d)) / 2;
       if (entry.entity) {
         entry.amount = character.getItemCount(entry.entity.item);
+        if (character.unableToCraftItem == entry.entity.item) {
+          character.unableToCraftItem = 0;
+          entry.unavailable = time + 900;
+        }
       }
     }
   }
 };
 
-UiBuildMenu.prototype.draw = function(ctx) {
+UiBuildMenu.prototype.draw = function(ctx, time) {
   if (this.ui.window.height > 150) return false;
   ctx.textAlign = "end";
   ctx.textBaseline = "middle";
@@ -198,17 +202,18 @@ UiBuildMenu.prototype.draw = function(ctx) {
     let j = 0, k = group.entries.length - 1;
     while (j <= k) {
       const l = group.entries[j].size <= group.entries[k].size ? j : k;
-      const {x, y, size, alpha, sprite, amount} = group.entries[l];
+      const {x, y, size, alpha, sprite, amount, unavailable} = group.entries[l];
       const selected = group.entries[l] == this.selectedEntry;
+      const blink = unavailable > time && Math.floor((unavailable - time) / 300) % 2 == 0;
       if (l == j) j++; else k--;
       if (!size || y - size / 2 >= this.canvasHeight) continue;
       const a = alphaMod * alpha;
       if (ctx.globalAlpha != a) ctx.globalAlpha = a;
-      ctx.fillStyle = selected ?
-          COLOR.buildSingleBackground : COLOR.buildBackground;
+      ctx.fillStyle = blink ? COLOR.buildUnavailableBackground :
+          selected ? COLOR.buildSingleBackground : COLOR.buildBackground;
       ctx.fillRect(x - size / 2, y - size / 2, size, size);
-      ctx.strokeStyle = selected ?
-          COLOR.buildSingleBorder : COLOR.buildBorder;
+      ctx.strokeStyle = blink ? COLOR.buildUnavailableBorder :
+          selected ? COLOR.buildSingleBorder : COLOR.buildBorder;
       ctx.lineWidth = selected ? 2 : 1;
       ctx.strokeRect(x - size / 2, y - size / 2, size, size);
       window.numberOtherDraws += 2;

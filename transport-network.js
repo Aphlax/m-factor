@@ -161,7 +161,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
   if (belt.type != TYPE.splitter) {
     const before = belt.data.beltInput;
     const after = belt.data.beltOutput;
-    if (before && before.data.beltSpeed == speed) {
+    if (before && before.data.beltSpeed == speed && !before.isGhost) {
       if (before.type != TYPE.splitter) {
         belt.data.lane = before.data.lane.extendEnd(belt);
       } else if (before.data.leftBeltOutput == belt) {
@@ -169,7 +169,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
       } else {
         belt.data.lane = before.data.rightOutLane.extendEnd(belt);
       }
-      if (after && after.data.beltSpeed == speed) {
+      if (after && after.data.beltSpeed == speed && !after.isGhost) {
         if (after.type != TYPE.splitter) {
           belt.data.lane.appendLaneEnd(after.data.lane);
         } else if (after.data.leftBeltInput == belt) {
@@ -179,7 +179,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
         }
       }
       return;
-    } else if (after && after.data.beltSpeed == speed) {
+    } else if (after && after.data.beltSpeed == speed && !after.isGhost) {
       if (after.type != TYPE.splitter) {
         belt.data.lane =
           after.data.lane.extendBegin(belt);
@@ -195,7 +195,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
     this.lanes.push(Lane.fromBelt(belt, this.laneId++));
   } else {
     const leftIn = belt.data.leftBeltInput;
-    if (leftIn && leftIn.data.beltSpeed == speed) {
+    if (leftIn && leftIn.data.beltSpeed == speed && !leftIn.isGhost) {
       if (leftIn.type != TYPE.splitter) {
         belt.data.leftInLane =
             leftIn.data.lane.extendEnd(belt);
@@ -210,7 +210,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
       this.lanes.push(Lane.fromSplitter(belt, 1, 1, this.laneId++));
     }
     const rightIn = belt.data.rightBeltInput;
-    if (rightIn && rightIn.data.beltSpeed == speed) {
+    if (rightIn && rightIn.data.beltSpeed == speed && !rightIn.isGhost) {
       if (rightIn.type != TYPE.splitter) {
         belt.data.rightInLane =
             rightIn.data.lane.extendEnd(belt);
@@ -225,7 +225,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
       this.lanes.push(Lane.fromSplitter(belt, 1, 0, this.laneId++));
     }
     const leftOut = belt.data.leftBeltOutput;
-    if (leftOut && leftOut.data.beltSpeed == speed) {
+    if (leftOut && leftOut.data.beltSpeed == speed && !leftOut.isGhost) {
       if (leftOut.type != TYPE.splitter) {
         belt.data.leftOutLane =
             leftOut.data.lane.extendBegin(belt);
@@ -240,7 +240,7 @@ TransportNetwork.prototype.addBelt = function(belt) {
       this.lanes.push(Lane.fromSplitter(belt, 0, 1, this.laneId++));
     }
     const rightOut = belt.data.rightBeltOutput;
-    if (rightOut && rightOut.data.beltSpeed == speed) {
+    if (rightOut && rightOut.data.beltSpeed == speed && !rightOut.isGhost) {
       if (rightOut.type != TYPE.splitter) {
         belt.data.rightOutLane =
             rightOut.data.lane.extendBegin(belt);

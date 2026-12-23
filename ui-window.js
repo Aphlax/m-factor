@@ -60,8 +60,11 @@ UiWindow.prototype.update = function(dt) {
   this.x = this.scrollerX.pos;
   this.y = this.canvasHeight - this.scroller.pos;
   this.height = this.canvasHeight - Math.max(this.y, MIN_Y);
-  if (this.scroller.pos < 50 && this.scroller.velocity == 0) {
+  if (this.scroller.pos < 50 && this.selectedEntity && this.scroller.velocity == 0) {
     this.set();
+  } else if (this.scroller.pos <= 0 && this.scroller.velocity) {
+    this.scroller.pos = 0;
+    this.scroller.velocity = 0;
   }
 };
 
@@ -87,14 +90,14 @@ UiWindow.prototype.draw = function(ctx, playTime) {
     ctx.fillStyle = COLOR.primary;
     const label = entity.label ||
         RESOURCE_LABELS[entity.id] ||
-        "Tree";
+        (entity.x ? "Tree" : "Inventory");
     ctx.fillText(label, (width - 362) / 2, y + 18);
     window.numberOtherDraws++;
     
-    if (SETTINGS.debugInfo) {
+    if (SETTINGS.debugInfo && entity.x !== undefined) {
       const info = entity.type ?
           entity.x + " " + entity.y :
-          entity.x.toFixed(1) + " " + entity.y.toFixed(1);
+          entity.x?.toFixed(1) + " " + entity.y?.toFixed(1);
       ctx.textAlign = "end";
       ctx.fillText(info, (width + 362) / 2, y + 18);
       ctx.textAlign = "start";
@@ -208,6 +211,11 @@ UiWindow.prototype.initialize = function() {
         .setWrap(8),
   };
   this.defaultUi.all = Object.values(this.defaultUi);
+  
+  this.entityUis.set(NATURAL.character, {
+    inventory: new UiInventory(this, padding, 40)
+        .setWrap(8),
+  });
   
   this.entityUis.set(NATURAL.resource, {
     resource: new UiResource(this, padding, 40),
@@ -392,13 +400,19 @@ UiWindow.prototype.set = function(entity, scrollToOpenHeight) {
   let usedRows = ui?.all.length ? 1 : 0;
   
   if (!entity.type) {
-    if (entity.id) {
+    if (entity == this.ui.world.character) {
+      this.entityUi = this.entityUis.get(NATURAL.character);
+      this.entityUi.inventory.set(entity.inventory);
+      usedRows = Math.ceil(entity.inventory.capacity / 8);
+    } else if (entity.id) {
       this.entityUi = this.entityUis.get(NATURAL.resource);
       this.entityUi.resource.set(entity);
       this.entityUi.gather.set(entity);
+      usedRows = 2;
     } else if (entity) {
       this.entityUi = this.entityUis.get(NATURAL.tree);
       this.entityUi.gather.set(entity);
+      usedRows = 2;
     }
   } else if (entity.type == TYPE.mine) {
     ui.progress.set(entity);
@@ -507,7 +521,7 @@ UiWindow.prototype.set = function(entity, scrollToOpenHeight) {
   }
   
   if (!(this.showDefaultUi = !!entity.type)) {
-    this.scroller.max = padding + 126;
+    this.scroller.max = padding + usedRows * 46 + 40;
     return;
   }
   const defaultY = usedRows * 46 + 40;

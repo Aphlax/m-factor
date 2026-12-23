@@ -31,6 +31,8 @@ export const COLOR = {
   buildSingleBorder: "#00FF80B0",
   buildMultiBorder: "#FF4080B0",
   buildLabel: "#FFFFFFD0",
+  buildUnavailableBorder: "#FF4080",
+  buildUnavailableBackground: "#FFC0E0A0",
   longTouchIndicator: "#EFEFFF",
   scrim: "#00000060",
   buildPlanner: "#00FF88",
@@ -44,4 +46,6 @@ export const COLOR = {
   bulldozeToolBackdrop: "#FF606020",
   bulldozeToolBackground: "#FF606060",
   blueprintTool: "#0000AA",
+  autoPlaceBorder: "#66AAFF",
+  craftingBorder: "#A09B98",
 };

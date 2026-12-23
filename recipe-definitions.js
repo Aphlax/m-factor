@@ -1806,9 +1806,6 @@ export const RECIPES = [
     duration: 0,
     order: [NONE, 5],
   },
-  
-  
-  
 ];
 
 export const FURNACE_FILTERS = RECIPES
@@ -1818,6 +1815,10 @@ export const FURNACE_FILTERS = RECIPES
 
 export const PROTO_TO_RECIPE = new Map(
     RECIPES.map(r => [r.prototypeName, r]));
+
+export const ITEM_TO_RECIPE = new Map(
+    RECIPES.filter(r => r.entities.includes(NAME.assemblingMachine1))
+        .map(r => [r.outputs[0].item, r]));
 
 export const RECIPE_GROUPS = RECIPES
     .reduce((groups, recipe) => {

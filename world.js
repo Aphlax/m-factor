@@ -42,6 +42,7 @@ World.prototype.update = function(dt) {
   this.playTime += dt;
   
   this.gameMap.update(this.playTime, dt);
+  this.character.update(this.playTime, this.gameMap);
   
   if (this.setupScenario) {
     scenario(this.gameMap, this.playTime);

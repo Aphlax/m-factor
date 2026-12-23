@@ -124,7 +124,7 @@ UiInventory.prototype.touchStart = function(e, doubleTap) {
   const dx = t.clientX - x, dy = t.clientY - y;
   const amount = (this.end < this.inventory.capacity ? this.end : this.inventory.capacity) - this.start;
   const rows = Math.ceil(amount / this.wrap);
-  if (dx >= 0 && dx <= 40 &&
+  if (this.barButton && dx >= 0 && dx <= 40 &&
       dy >= rows * 46 && dy <= rows * 46 + 40) {
     this.pressedSlot = -2;
     return;
@@ -170,7 +170,7 @@ UiInventory.prototype.touchEnd = function(e, shortTouch, doubleTap) {
       if (!item || !amount) break action;
       const world = this.parent.ui.world;
       const entity = this.parent.selectedEntity;
-      if (entity.isGhost) return;
+      if (entity.isGhost || entity == world.character) break action;
       if (this.inventory == world.character.inventory) {
         const count = entity.insert(item, amount, world.playTime);
         this.inventory.extract(item, count);

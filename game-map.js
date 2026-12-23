@@ -341,7 +341,7 @@ GameMap.prototype.drawMap = function(ctx) {
   for (let [x, chunks] of this.chunks.entries()) {
     if ((x + 1) * size <= vx || x * size > vx + vw) continue;
     for (let [y, chunk] of chunks.entries()) {
-  	if ((y + 1) * size <= vy || y * size > vy + vh) continue;
+      if ((y + 1) * size <= vy || y * size > vy + vh) continue;
       chunk.drawMap(ctx, this.view);
     }
   }
@@ -416,8 +416,12 @@ GameMap.prototype.playerCreateEntity = function(entity, time) {
   const character = this.world.character;
   entity.isGhost = character.getItemCount(def.item) < 1;
   const result = this.createEntity(entity, time);
-  if (!entity.isGhost && result) {
-    character.extractItem(def.item);
+  if (result) {
+    if (!entity.isGhost) {
+      character.extractItem(def.item);
+    } else {
+      character.craftItem(def.item, entity);
+    }
   }
   return result;
 };
@@ -434,7 +438,9 @@ GameMap.prototype.deleteEntity = function(entity, time) {
   const cx = Math.floor(entity.x / SIZE);
   const cy = Math.floor(entity.y / SIZE);
   const entities = this.chunks.get(cx).get(cy).entities;
-  entities.splice(entities.indexOf(entity), 1);
+  const index = entities.indexOf(entity);
+  if (index == -1) return;
+  entities.splice(index, 1);
   
   time = time ?? this.world.playTime;
   this.disconnectEntity(entity, time);
@@ -452,6 +458,37 @@ GameMap.prototype.playerDeleteEntity = function(entity, time) {
   const character = this.world.character;
   const def = ENTITIES.get(entity.name);
   character.insertItem(def.item);
+};
+
+GameMap.prototype.replaceGhost = function(entity, time) {
+  const ghost = this.getEntityAt(entity.x, entity.y);
+  if (!ghost || ghost.x != entity.x || ghost.y != entity.y ||
+      ghost.direction != entity.direction ||
+      ghost.name != entity.name || !ghost.isGhost)
+    return;
+  if (!this.canPlace(entity, ghost)) return;
+  this.deleteEntity(ghost, time);
+  entity.isGhost = false;
+  return this.createEntity(entity, time);
+};
+
+GameMap.prototype.playerReplaceGhost = function(entity, time) {
+  const ghost = this.getEntityAt(entity.x, entity.y);
+  if (!ghost || ghost.x != entity.x || ghost.y != entity.y ||
+      ghost.direction != entity.direction ||
+      ghost.name != entity.name || !ghost.isGhost)
+    return;
+  if (!this.canPlace(entity, ghost)) return;
+  const def = ENTITIES.get(entity.name);
+  const character = this.world.character;
+  if (character.getItemCount(def.item) < 1) {
+    character.craftItem(def.item, entity);
+  } else {
+    this.deleteEntity(ghost, time);
+    entity.isGhost = false;
+    this.createEntity(entity, time);
+    character.extractItem(def.item);
+  }
 };
 
 GameMap.prototype.canPlace = function(entity, ignoredEntity) {
@@ -1030,7 +1067,8 @@ GameMap.prototype.createRocket = function(sprite, length, x, y, distance, time, 
   p.yStart = y;
   p.yEnd = y - distance;
   p.move = 2;
-  p.sizeStart = p.sizeEnd = 1;
+  p.sizeStart = 1;
+  p.sizeEnd = 0.95;
   p.startTime = time;
   p.duration = duration + 210;
   p.alphaStart = p.alphaEnd = 1;

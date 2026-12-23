@@ -115,7 +115,7 @@ GameMapInput.prototype.touchMove = function(e, longTouch) {
   this.setTouches(e);
 };
 
-GameMapInput.prototype.touchEnd = function(e, shortTouch) {
+GameMapInput.prototype.touchEnd = function(e, shortTouch, doubleTap) {
   const lastTouch = !e.touches.length;
   const {x: sx, y: sy} = this.touches[0];
   if (this.current?.touchEnd) {
@@ -131,14 +131,19 @@ GameMapInput.prototype.touchEnd = function(e, shortTouch) {
       this.current = this.selectionTool.initialize(
           sx, sy, SELECTION_TYPE.bulldoze, false);
     } else if (entity?.type || (entity && !entry)) {
-      this.ui.window.set(entity);
-      if (SETTINGS.debugInfo) {
-        console.log(entity);
+      if (doubleTap && entity.isGhost) {
+        this.ui.window.set();
+        this.gameMap.playerReplaceGhost(entity.getConstructor());
+      } else {
+        this.ui.window.set(entity);
       }
       if (entry) {
         this.ui.buildMenu.reset();
       }
       navigator.vibrate(SHORT_VIBRATE);
+      if (SETTINGS.debugInfo) {
+        console.log(entity);
+      }
     } else if (entry?.entity) {
       const d = this.ui.rotateButton.direction;
       const entity = this.tryCreateEntityFromScreen(

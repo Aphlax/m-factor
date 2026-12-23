@@ -702,6 +702,7 @@ export const S = {
   bulkInserterIcon: 16590,
   pickaxeIcon: 16591,
   barIcon: 16592,
+  inventoryIcon: 16593,
   
   smoke: 17000, // 60
   oilRefineryFire: 17060, // 60
@@ -2790,6 +2791,10 @@ export const SPRITES = [
   {
     path: "graphics/icons/bar.png",
     sprites: sprites(S.barIcon, 40, 40, 1, 1),
+  },
+  {
+    path: "graphics/icons/inventory.png",
+    sprites: sprites(S.inventoryIcon, 32, 32, 1, 1),
   },
 ];
 

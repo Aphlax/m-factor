@@ -75,12 +75,31 @@ function productionTest(gameMap, time) {
   e(NAME.inserter, -4, 43, 1);
   e(NAME.undergroundBelt, -7, 42, S, {});
   e(NAME.undergroundBelt, -7, 47, S, {undergroundUp: true});
-  
-  // science.
+  let chest = e(NAME.woodenChest, -9, 28, 0);
+  chest.inputInventory.insert(I.ironPlate, 40);
+  chest.inputInventory.bar = 12;
+  gameMap.world.character.addChest(chest);
+  e(NAME.inserter, -8, 28, W);
+  el(-8, 29);
   l(2, 39, E, 21);
+  
+  // steel.
+  e(NAME.electricFurnace, -5, 23, 0);
+  e(NAME.inserter, -6, 24, E);
+  e(NAME.inserter, -5, 26, S);
+  chest = e(NAME.woodenChest, -5, 27, 0);
+  chest.inputInventory.insert(I.steelPlate, 10);
+  chest.inputInventory.bar = 15;
+  gameMap.world.character.addChest(chest);
   
   // copper.
   l(-25, 12, S, 18);
+  chest = e(NAME.woodenChest, -23, 28, 0);
+  chest.inputInventory.insert(I.copperPlate, 40);
+  chest.inputInventory.bar = 12;
+  gameMap.world.character.addChest(chest);
+  e(NAME.inserter, -24, 28, E);
+  el(-23, 29);
   l(-25, 30, E, 16).plusFlow
       .push(...Array(20).fill([0, I.copperPlate]).flat());
   l(-9, 30, S, 14);
@@ -88,6 +107,22 @@ function productionTest(gameMap, time) {
   l(-8, 45, E, 26);
   l(-8, 46, N, 1);
   l(-9, 45, S, 5);
+  
+  // stone.
+  e(NAME.electricMiningDrill, 0, -60, S);
+  e(NAME.electricMiningDrill, 3, -60, S);
+  e(NAME.electricFurnace, 3, -57, N);
+  chest = e(NAME.woodenChest, 1, -57, N);
+  chest.inputInventory.insert(I.stone, 40);
+  chest.inputInventory.bar = 15;
+  gameMap.world.character.addChest(chest);
+  chest = e(NAME.woodenChest, 1, -56, N);
+  chest.inputInventory.insert(I.stoneBrick, 40);
+  chest.inputInventory.bar = 15;
+  gameMap.world.character.addChest(chest);
+  e(NAME.inserter, 2, -56, W);
+  el(2, -57, W, 3);
+  el(-16, -54, S, 5);
   
   // gears.
   e(NAME.inserter, -2, 44, S);
@@ -168,6 +203,9 @@ function productionTest(gameMap, time) {
   const chunk = gameMap.chunks.get(-1).get(0);
   chunk.resources = new Array(32);
   chunk.resources[3] = new Array(32);
+  chunk.resources[3][25] =
+      {x: -29, y: 25, id: RESOURCE_NAMES.crudeOil,
+      amount: 11, sprite: SNAME.crudeOil};
   chunk.resources[3][31] =
       {x: -29, y: 31, id: RESOURCE_NAMES.crudeOil,
       amount: 34, sprite: SNAME.crudeOil};
@@ -185,7 +223,9 @@ function productionTest(gameMap, time) {
   e(NAME.woodenChest, -15, 41, 0)
       .inputInventory.insert(I.coal, 200);
   e(NAME.inserter, -16, 41, 3);
-  e(NAME.woodenChest, -15, 42, 0);
+  chest = e(NAME.woodenChest, -15, 42, 0);
+  chest.inputInventory.insert(I.plasticBar, 1);
+  gameMap.world.character.addChest(chest);
   e(NAME.inserter, -16, 42, 1);
   el(-23, 40, 1, 2);
   
@@ -234,7 +274,7 @@ function productionTest(gameMap, time) {
   assembler = e(NAME.assemblingMachine1, -13, 60, 1);
   assembler.setRecipe(PROTO_TO_RECIPE.get("satellite"));
   assembler.outputInventory.insertFilters();
-  let chest = e(NAME.ironChest, -15, 60, 0).inputInventory;
+  chest = e(NAME.ironChest, -15, 60, 0).inputInventory;
   chest.insert(I.accumulator, 250);
   chest.insert(I.lowDensityStructure, 100);
   chest.insert(I.processingUnit, 100);
