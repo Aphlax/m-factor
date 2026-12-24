@@ -513,6 +513,7 @@ export const S = {
   uranium238Item: 16049,
   uraniumFuelCellItem: 16050,
   usedUpUraniumFuelCellItem: 16051,
+  nuclearFuelItem: 16052,
   
   waterFluid: 16080,
   steamFluid: 16081,
@@ -607,6 +608,7 @@ export const S = {
   heatExchangerItem: 16170,
   steamTurbineItem: 16171,
   bulkInserterItem: 16172,
+  hazardConcreteItem: 16173,
   
   
   gearIcon: 16500,
@@ -703,6 +705,7 @@ export const S = {
   pickaxeIcon: 16591,
   barIcon: 16592,
   inventoryIcon: 16593,
+  hazardConcreteIcon: 16594,
   
   smoke: 17000, // 60
   oilRefineryFire: 17060, // 60
@@ -2621,6 +2624,10 @@ export const SPRITES = [
     sprites: itemSprites(S.concreteItem, S.concreteIcon),
   },
   {
+    path: "graphics/items/hazard-concrete.png",
+    sprites: itemSprites(S.hazardConcreteItem, S.hazardConcreteIcon),
+  },
+  {
     path: "graphics/items/refined-concrete.png",
     sprites: itemSprites(S.refinedConcreteItem, S.refinedConcreteIcon),
   },
@@ -2699,6 +2706,10 @@ export const SPRITES = [
   {
     path: "graphics/items/bulk-inserter.png",
     sprites: itemSprites(S.bulkInserterItem, S.bulkInserterIcon),
+  },
+  {
+    path: "graphics/items/nuclear-fuel.png",
+    sprites: itemSprites(S.nuclearFuelItem),
   },
   
   

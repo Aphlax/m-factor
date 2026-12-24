@@ -1,5 +1,5 @@
 import {I} from './item-definitions.js';
-import {NAME} from './entity-properties.js';
+import {NAME, NATURAL} from './entity-properties.js';
 import {S} from './sprite-pool.js';
 
 /** Order categories  */
@@ -74,7 +74,7 @@ export const RECIPES = [
     outputs: [
       {item: I.ironGear, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [COMPONENT, 1],
   },
@@ -87,7 +87,7 @@ export const RECIPES = [
     outputs: [
       {item: I.electronicCircuit, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [COMPONENT, 3],
   },
@@ -99,7 +99,7 @@ export const RECIPES = [
     outputs: [
       {item: I.copperCable, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [COMPONENT, 2],
   },
@@ -112,9 +112,23 @@ export const RECIPES = [
     outputs: [
       {item: I.automationScience, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [SCIENCE, 1],
+  },
+  {
+    prototypeName: "engine-unit",
+    inputs: [
+      {item: I.ironGear, amount: 1},
+      {item: I.pipe, amount: 2},
+      {item: I.steelPlate, amount: 1},
+    ],
+    outputs: [
+      {item: I.engineUnit, amount: 1},
+    ],
+    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    duration: 10000,
+    order: [COMPONENT, 5],
   },
   {
     prototypeName: "basic-oil-processing",
@@ -152,7 +166,7 @@ export const RECIPES = [
     outputs: [
       {item: I.advancedCircuit, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
     order: [COMPONENT, 4],
   },
@@ -331,7 +345,7 @@ export const RECIPES = [
     outputs: [
       {item: I.ironStick, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [COMPONENT, 12],
   },
@@ -374,7 +388,7 @@ export const RECIPES = [
     outputs: [
       {item: I.flyingRobotFrame, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 20000,
     order: [COMPONENT, 12],
   },
@@ -388,7 +402,7 @@ export const RECIPES = [
     outputs: [
       {item: I.lowDensityStructure, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
     order: [COMPONENT, 11],
   },
@@ -414,7 +428,7 @@ export const RECIPES = [
     outputs: [
       {item: I.logisticScience, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
     order: [SCIENCE, 2],
   },
@@ -428,7 +442,7 @@ export const RECIPES = [
     outputs: [
       {item: I.militaryScience, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
     order: [SCIENCE, 3],
   },
@@ -442,7 +456,7 @@ export const RECIPES = [
     outputs: [
       {item: I.chemicalScience, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 24000,
     order: [SCIENCE, 4],
   },
@@ -456,7 +470,7 @@ export const RECIPES = [
     outputs: [
       {item: I.productionScience, amount: 3},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 21000,
     order: [SCIENCE, 5],
   },
@@ -470,7 +484,7 @@ export const RECIPES = [
     outputs: [
       {item: I.utilityScience, amount: 3},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 21000,
     order: [SCIENCE, 6],
   },
@@ -487,7 +501,7 @@ export const RECIPES = [
     outputs: [
       {item: I.satellite, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [SCIENCE, 7],
   },
@@ -500,7 +514,7 @@ export const RECIPES = [
     outputs: [
       {item: I.constructionRobot, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 10],
   },
@@ -513,7 +527,7 @@ export const RECIPES = [
     outputs: [
       {item: I.logisticRobot, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 11],
   },
@@ -570,9 +584,22 @@ export const RECIPES = [
     outputs: [
       {item: I.uraniumFuelCell, amount: 10},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
     order: [COMPONENT, 24],
+  },
+  {
+    prototypeName: "nuclear-fuel",
+    inputs: [
+      {item: I.rocketFuel, amount: 1},
+      {item: I.uranium235, amount: 1},
+    ],
+    outputs: [
+      {item: I.nuclearFuel, amount: 1},
+    ],
+    entities: [NATURAL.centrifuge],
+    duration: 90000,
+    order: [COMPONENT, 25],
   },
   
   
@@ -587,7 +614,7 @@ export const RECIPES = [
     outputs: [
       {item: I.transportBelt, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 1],
   },
@@ -601,7 +628,7 @@ export const RECIPES = [
     outputs: [
       {item: I.inserter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 10],
   },
@@ -613,7 +640,7 @@ export const RECIPES = [
     outputs: [
       {item: I.woodenChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 1],
   },
@@ -627,7 +654,7 @@ export const RECIPES = [
     outputs: [
       {item: I.burnerDrill, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [PROCESSING, 1],
   },
@@ -639,7 +666,7 @@ export const RECIPES = [
     outputs: [
       {item: I.stoneFurnace, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [PROCESSING, 3],
   },
@@ -653,7 +680,7 @@ export const RECIPES = [
     outputs: [
       {item: I.assemblingMachine1, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [PRODUCTION, 1],
   },
@@ -667,7 +694,7 @@ export const RECIPES = [
     outputs: [
       {item: I.lab, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [PRODUCTION, 20],
   },
@@ -681,7 +708,7 @@ export const RECIPES = [
     outputs: [
       {item: I.offshorePump, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LIQUIDS, 10],
   },
@@ -693,7 +720,7 @@ export const RECIPES = [
     outputs: [
       {item: I.pipe, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LIQUIDS, 11],
   },
@@ -706,7 +733,7 @@ export const RECIPES = [
     outputs: [
       {item: I.boiler, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LIQUIDS, 15],
   },
@@ -720,7 +747,7 @@ export const RECIPES = [
     outputs: [
       {item: I.steamEngine, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LIQUIDS, 16],
   },
@@ -733,7 +760,7 @@ export const RECIPES = [
     outputs: [
       {item: I.smallElectricPole, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [ELECTRIC, 1],
   },
@@ -746,7 +773,7 @@ export const RECIPES = [
     outputs: [
       {item: I.undergroundBelt, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
     order: [LOGISTICS, 2],
   },
@@ -759,7 +786,7 @@ export const RECIPES = [
     outputs: [
       {item: I.pipeToGround, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LIQUIDS, 12],
   },
@@ -773,7 +800,7 @@ export const RECIPES = [
     outputs: [
       {item: I.splitter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
     order: [LOGISTICS, 3],
   },
@@ -786,7 +813,7 @@ export const RECIPES = [
     outputs: [
       {item: I.burnerInserter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 10],
   },
@@ -800,7 +827,7 @@ export const RECIPES = [
     outputs: [
       {item: I.fastInserter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 11],
   },
@@ -814,7 +841,7 @@ export const RECIPES = [
     outputs: [
       {item: I.longHandedInserter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 12],
   },
@@ -829,7 +856,7 @@ export const RECIPES = [
     outputs: [
       {item: I.pumpjack, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [PROCESSING, 7],
   },
@@ -844,7 +871,7 @@ export const RECIPES = [
     outputs: [
       {item: I.oilRefinery, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
     order: [PRODUCTION, 5],
   },
@@ -859,7 +886,7 @@ export const RECIPES = [
     outputs: [
       {item: I.chemicalPlant, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [PRODUCTION, 4],
   },
@@ -873,7 +900,7 @@ export const RECIPES = [
     outputs: [
       {item: I.pump, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [LIQUIDS, 13],
   },
@@ -887,7 +914,7 @@ export const RECIPES = [
     outputs: [
       {item: I.electricFurnace, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [PROCESSING, 5],
   },
@@ -900,7 +927,7 @@ export const RECIPES = [
     outputs: [
       {item: I.fastTransportBelt, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 4],
   },
@@ -913,7 +940,7 @@ export const RECIPES = [
     outputs: [
       {item: I.fastUndergroundBelt, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [LOGISTICS, 5],
   },
@@ -927,7 +954,7 @@ export const RECIPES = [
     outputs: [
       {item: I.fastSplitter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [LOGISTICS, 6],
   },
@@ -984,7 +1011,7 @@ export const RECIPES = [
     outputs: [
       {item: I.mediumElectricPole, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [ELECTRIC, 2],
   },
@@ -998,7 +1025,7 @@ export const RECIPES = [
     outputs: [
       {item: I.bigElectricPole, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [ELECTRIC, 3],
   },
@@ -1012,7 +1039,7 @@ export const RECIPES = [
     outputs: [
       {item: I.substation, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [ELECTRIC, 4],
   },
@@ -1024,7 +1051,7 @@ export const RECIPES = [
     outputs: [
       {item: I.ironChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 2],
   },
@@ -1036,7 +1063,7 @@ export const RECIPES = [
     outputs: [
       {item: I.steelChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 3],
   },
@@ -1049,7 +1076,7 @@ export const RECIPES = [
     outputs: [
       {item: I.storageTank, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
     order: [LIQUIDS, 14],
   },
@@ -1062,7 +1089,7 @@ export const RECIPES = [
     outputs: [
       {item: I.steelFurnace, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
     order: [PROCESSING, 4],
   },
@@ -1074,7 +1101,7 @@ export const RECIPES = [
     outputs: [
       {item: I.wall, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [MILITARY, 1],
   },
@@ -1089,7 +1116,7 @@ export const RECIPES = [
     outputs: [
       {item: I.beacon, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
     order: [PRODUCTION, 10],
   },
@@ -1103,7 +1130,7 @@ export const RECIPES = [
     outputs: [
       {item: I.rail, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [TRAINS, 1],
   },
@@ -1118,7 +1145,7 @@ export const RECIPES = [
     outputs: [
       {item: I.assemblingMachine2, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [PRODUCTION, 2],
   },
@@ -1131,7 +1158,7 @@ export const RECIPES = [
     outputs: [
       {item: I.assemblingMachine3, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [PRODUCTION, 3],
   },
@@ -1144,7 +1171,7 @@ export const RECIPES = [
     outputs: [
       {item: I.speedModule, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
     order: [PRODUCTION, 11],
   },
@@ -1158,7 +1185,7 @@ export const RECIPES = [
     outputs: [
       {item: I.speedModule2, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
     order: [PRODUCTION, 12],
   },
@@ -1172,7 +1199,7 @@ export const RECIPES = [
     outputs: [
       {item: I.speedModule3, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
     order: [PRODUCTION, 13],
   },
@@ -1185,7 +1212,7 @@ export const RECIPES = [
     outputs: [
       {item: I.efficiencyModule, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
     order: [PRODUCTION, 14],
   },
@@ -1199,7 +1226,7 @@ export const RECIPES = [
     outputs: [
       {item: I.efficiencyModule2, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
     order: [PRODUCTION, 15],
   },
@@ -1213,7 +1240,7 @@ export const RECIPES = [
     outputs: [
       {item: I.efficiencyModule3, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
     order: [PRODUCTION, 16],
   },
@@ -1226,7 +1253,7 @@ export const RECIPES = [
     outputs: [
       {item: I.productivityModule, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 15000,
     order: [PRODUCTION, 17],
   },
@@ -1240,7 +1267,7 @@ export const RECIPES = [
     outputs: [
       {item: I.productivityModule2, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
     order: [PRODUCTION, 18],
   },
@@ -1254,7 +1281,7 @@ export const RECIPES = [
     outputs: [
       {item: I.productivityModule3, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 60000,
     order: [PRODUCTION, 19],
   },
@@ -1266,7 +1293,7 @@ export const RECIPES = [
     outputs: [
       {item: I.firearmMagazine, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
     order: [MILITARY, 2],
   },
@@ -1280,7 +1307,7 @@ export const RECIPES = [
     outputs: [
       {item: I.piercingRoundsMagazine, amount: 2},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 6000,
     order: [MILITARY, 3],
   },
@@ -1293,7 +1320,7 @@ export const RECIPES = [
     outputs: [
       {item: I.grenade, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
     order: [MILITARY, 4],
   },
@@ -1307,7 +1334,7 @@ export const RECIPES = [
     outputs: [
       {item: I.locomotive, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 4000,
     order: [TRAINS, 5],
   },
@@ -1321,7 +1348,7 @@ export const RECIPES = [
     outputs: [
       {item: I.cargoWagon, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
     order: [TRAINS, 6],
   },
@@ -1336,7 +1363,7 @@ export const RECIPES = [
     outputs: [
       {item: I.fluidWagon, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1500,
     order: [TRAINS, 7],
   },
@@ -1351,7 +1378,7 @@ export const RECIPES = [
     outputs: [
       {item: I.trainStop, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [TRAINS, 2],
   },
@@ -1364,7 +1391,7 @@ export const RECIPES = [
     outputs: [
       {item: I.railSignal, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [TRAINS, 3],
   },
@@ -1377,7 +1404,7 @@ export const RECIPES = [
     outputs: [
       {item: I.railChainSignal, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [TRAINS, 4],
   },
@@ -1391,7 +1418,7 @@ export const RECIPES = [
     outputs: [
       {item: I.radar, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGIC, 2],
   },
@@ -1404,7 +1431,7 @@ export const RECIPES = [
     outputs: [
       {item: I.accumulator, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
     order: [ELECTRIC, 5],
   },
@@ -1418,7 +1445,7 @@ export const RECIPES = [
     outputs: [
       {item: I.solarPanel, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
     order: [ELECTRIC, 6],
   },
@@ -1434,7 +1461,7 @@ export const RECIPES = [
     outputs: [
       {item: I.rocketSilo, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 30000,
     order: [PRODUCTION, 9],
   },
@@ -1451,6 +1478,18 @@ export const RECIPES = [
     entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 10000,
     order: [COMPONENT, 15],
+  },
+  {
+    prototypeName: "hazard-concrete",
+    inputs: [
+      {item: I.concrete, amount: 10},
+    ],
+    outputs: [
+      {item: I.hazardConcrete, amount: 10},
+    ],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    duration: 250,
+    order: [COMPONENT, 17],
   },
   {
     prototypeName: "refined-concrete",
@@ -1475,7 +1514,7 @@ export const RECIPES = [
     outputs: [
       {item: I.refinedHazardConcrete, amount: 10},
     ],
-    entities: [NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 250,
     order: [COMPONENT, 17],
   },
@@ -1489,7 +1528,7 @@ export const RECIPES = [
     outputs: [
       {item: I.roboport, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 5000,
     order: [STORAGE, 9],
   },
@@ -1503,7 +1542,7 @@ export const RECIPES = [
     outputs: [
       {item: I.storageChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 4],
   },
@@ -1517,7 +1556,7 @@ export const RECIPES = [
     outputs: [
       {item: I.passiveProviderChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 5],
   },
@@ -1531,7 +1570,7 @@ export const RECIPES = [
     outputs: [
       {item: I.requesterChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 6],
   },
@@ -1545,7 +1584,7 @@ export const RECIPES = [
     outputs: [
       {item: I.activeProviderChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 7],
   },
@@ -1559,7 +1598,7 @@ export const RECIPES = [
     outputs: [
       {item: I.bufferChest, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [STORAGE, 8],
   },
@@ -1572,7 +1611,7 @@ export const RECIPES = [
     outputs: [
       {item: I.constantCombinator, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGIC, 3],
   },
@@ -1585,7 +1624,7 @@ export const RECIPES = [
     outputs: [
       {item: I.arithmeticCombinator, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGIC, 4],
   },
@@ -1598,7 +1637,7 @@ export const RECIPES = [
     outputs: [
       {item: I.deciderCombinator, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGIC, 5],
   },
@@ -1612,7 +1651,7 @@ export const RECIPES = [
     outputs: [
       {item: I.powerSwitch, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [LOGIC, 6],
   },
@@ -1627,7 +1666,7 @@ export const RECIPES = [
     outputs: [
       {item: I.programmableSpeaker, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [LOGIC, 7],
   },
@@ -1641,7 +1680,7 @@ export const RECIPES = [
     outputs: [
       {item: I.lamp, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGIC, 1],
   },
@@ -1656,7 +1695,7 @@ export const RECIPES = [
     outputs: [
       {item: I.centrifuge, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 4000,
     order: [PRODUCTION, 8],
   },
@@ -1671,7 +1710,7 @@ export const RECIPES = [
     outputs: [
       {item: I.nuclearReactor, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 8000,
     order: [ELECTRIC, 7],
   },
@@ -1684,7 +1723,7 @@ export const RECIPES = [
     outputs: [
       {item: I.heatPipe, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 1000,
     order: [ELECTRIC, 8],
   },
@@ -1698,7 +1737,7 @@ export const RECIPES = [
     outputs: [
       {item: I.heatExchanger, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
     order: [ELECTRIC, 9],
   },
@@ -1712,7 +1751,7 @@ export const RECIPES = [
     outputs: [
       {item: I.steamTurbine, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 3000,
     order: [ELECTRIC, 10],
   },
@@ -1727,7 +1766,7 @@ export const RECIPES = [
     outputs: [
       {item: I.bulkInserter, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 500,
     order: [LOGISTICS, 14],
   },
@@ -1741,13 +1780,74 @@ export const RECIPES = [
     outputs: [
       {item: I.electricMiningDrill, amount: 1},
     ],
-    entities: [NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
+    entities: [NATURAL.character, NAME.assemblingMachine1, NAME.assemblingMachine2, NAME.assemblingMachine3],
     duration: 2000,
     order: [PROCESSING, 2],
   },
   
   
-  
+  {
+    prototypeName: "iron-ore-mining",
+    inputs: [],
+    outputs: [
+      {item: I.ironOre, amount: 1},
+    ],
+    entities: [NAME.burnerDrill, NAME.electricMiningDrill],
+    duration: 1000,
+    order: [NONE, 1],
+  },
+  {
+    prototypeName: "copper-ore-mining",
+    inputs: [],
+    outputs: [
+      {item: I.copperOre, amount: 1},
+    ],
+    entities: [NAME.burnerDrill, NAME.electricMiningDrill],
+    duration: 1000,
+    order: [NONE, 2],
+  },
+  {
+    prototypeName: "coal-mining",
+    inputs: [],
+    outputs: [
+      {item: I.coal, amount: 1},
+    ],
+    entities: [NAME.burnerDrill, NAME.electricMiningDrill],
+    duration: 1000,
+    order: [NONE, 3],
+  },
+  {
+    prototypeName: "stone-mining",
+    inputs: [],
+    outputs: [
+      {item: I.stone, amount: 1},
+    ],
+    entities: [NAME.burnerDrill, NAME.electricMiningDrill],
+    duration: 1000,
+    order: [NONE, 4],
+  },
+  {
+    prototypeName: "uranium-ore-mining",
+    inputs: [
+      {item: I.sulfuricAcid, amount: 1},
+    ],
+    outputs: [
+      {item: I.uraniumOre, amount: 1},
+    ],
+    entities: [NAME.electricMiningDrill],
+    duration: 2000,
+    order: [NONE, 5],
+  },
+  {
+    prototypeName: "iron-ore-mining",
+    inputs: [],
+    outputs: [
+      {item: I.ironOre, amount: 1},
+    ],
+    entities: [NAME.burnerDrill, NAME.electricMiningDrill],
+    duration: 1000,
+    order: [NONE, 1],
+  },
   {
     prototypeName: "water-pumping",
     inputs: [],
@@ -1756,7 +1856,7 @@ export const RECIPES = [
     ],
     entities: [NAME.offshorePump],
     duration: 1000 / 6,
-    order: [NONE, 1],
+    order: [NONE, 6],
   },
   {
     prototypeName: "steam",
@@ -1768,7 +1868,7 @@ export const RECIPES = [
     ],
     entities: [NAME.boiler],
     duration: 1000 / 6,
-    order: [NONE, 2],
+    order: [NONE, 7],
   },
   {
     prototypeName: "heat-steam",
@@ -1780,7 +1880,7 @@ export const RECIPES = [
     ],
     entities: [NAME.heatExchanger],
     duration: 1000 / 6,
-    order: [NONE, 3],
+    order: [NONE, 8],
   },
   {
     prototypeName: "rocket-part",
@@ -1792,7 +1892,7 @@ export const RECIPES = [
     outputs: [],
     entities: [NAME.rocketSilo],
     duration: 1500,
-    order: [NONE, 4],
+    order: [NONE, 9],
   },
   {
     prototypeName: "rocket-science",
@@ -1804,7 +1904,7 @@ export const RECIPES = [
     ],
     entities: [NAME.rocketSilo],
     duration: 0,
-    order: [NONE, 5],
+    order: [NONE, 10],
   },
 ];
 
@@ -1816,8 +1916,8 @@ export const FURNACE_FILTERS = RECIPES
 export const PROTO_TO_RECIPE = new Map(
     RECIPES.map(r => [r.prototypeName, r]));
 
-export const ITEM_TO_RECIPE = new Map(
-    RECIPES.filter(r => r.entities.includes(NAME.assemblingMachine1))
+export const CHARACTER_CRAFTING = new Map(
+    RECIPES.filter(r => r.entities.includes(NATURAL.character))
         .map(r => [r.outputs[0].item, r]));
 
 export const RECIPE_GROUPS = RECIPES

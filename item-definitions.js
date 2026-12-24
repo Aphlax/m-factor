@@ -34,6 +34,7 @@ export const I = {
   uranium238: 32,
   uraniumFuelCell: 33,
   depletedUraniumFuelCell: 34,
+  nuclearFuel: 35,
   
   automationScience: 40,
   logisticScience: 41,
@@ -136,8 +137,9 @@ export const I = {
   cargoWagon: 213,
   fluidWagon: 214,
   concrete: 215,
-  refinedConcrete: 216,
-  refinedHazardConcrete: 217,
+  hazardConcrete: 216,
+  refinedConcrete: 217,
+  refinedHazardConcrete: 218,
 };
 
 export const FLUID_START = 50;
@@ -455,6 +457,13 @@ export const ITEMS = new Map([
     stackSize: 50,
     prototypeName: "depleted-uranium-fuel-cell",
     order: [COMPONENT, 18],
+  }],
+  [I.nuclearFuel,
+  {
+    sprite: S.nuclearFuelItem,
+    stackSize: 1,
+    prototypeName: "nuclear-fuel",
+    order: [COMPONENT, 19],
   }],
   
   
@@ -805,19 +814,26 @@ export const ITEMS = new Map([
     prototypeName: "concrete",
     order: [MATERIAL, 9],
   }],
+  [I.hazardConcrete,
+  {
+    sprite: S.hazardConcreteItem,
+    stackSize: 100,
+    prototypeName: "hazard-concrete",
+    order: [MATERIAL, 10],
+  }],
   [I.refinedConcrete,
   {
     sprite: S.refinedConcreteItem,
     stackSize: 100,
     prototypeName: "refined-concrete",
-    order: [MATERIAL, 10],
+    order: [MATERIAL, 11],
   }],
   [I.refinedHazardConcrete,
   {
     sprite: S.refinedHazardConcreteItem,
     stackSize: 100,
     prototypeName: "refined-hazard-concrete",
-    order: [MATERIAL, 11],
+    order: [MATERIAL, 12],
   }],
   [I.roboport,
   {

@@ -1,5 +1,5 @@
 import {Inventory} from './inventory.js'
-import {ITEM_TO_RECIPE} from './recipe-definitions.js'
+import {CHARACTER_CRAFTING} from './recipe-definitions.js'
 import {ITEMS} from './item-definitions.js'
 
 function Character() {
@@ -105,7 +105,7 @@ Character.prototype.canCraftHelper = function(item, amount) {
   } else {
     amount = 1;
   }
-  const recipe = ITEM_TO_RECIPE.get(item);
+  const recipe = CHARACTER_CRAFTING.get(item);
   if (!recipe) return false;
   const outAmount = recipe.outputs.find(el => el.item == item).amount;
   for (let ing of recipe.inputs) {
@@ -153,7 +153,7 @@ Character.prototype.craftItemHelper = function(item, amount) {
   } else {
     amount = 1;
   }
-  const recipe = ITEM_TO_RECIPE.get(item);
+  const recipe = CHARACTER_CRAFTING.get(item);
   if (!recipe) return false;
   const outAmount = recipe.outputs.find(el => el.item == item).amount;
   let result = 0;

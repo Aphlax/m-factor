@@ -2,6 +2,7 @@ import {Random} from './utils.js';
 import {GameMap, MAP} from './game-map.js';
 import {Character} from './character.js';
 import {scenario} from './scenario.js';
+import {TECHNOLOGY} from './technology-definitions.js';
 
 
 function World() {

@@ -5,7 +5,7 @@ import {Chunk} from './chunk.js';
 import {ENTITIES, PROTO_TO_NAME} from './entity-definitions.js';
 import {TYPE, ENERGY, STATE} from './entity-properties.js';
 import {ITEMS, PROTO_TO_ITEM} from './item-definitions.js';
-import {PROTO_TO_RECIPE, ITEM_TO_RECIPE} from './recipe-definitions.js';
+import {PROTO_TO_RECIPE, CHARACTER_CRAFTING} from './recipe-definitions.js';
 import {Random} from './utils.js';
 
 
@@ -416,7 +416,7 @@ GMC.deserializeCharacter = function(c, gameMap) {
   }
   let autoPlaceCount = 0;
   for (let {item, amount, autoPlace, output} of c.craftingQueue) {
-    const recipe = ITEM_TO_RECIPE.get(item);
+    const recipe = CHARACTER_CRAFTING.get(item);
     const duration = recipe.duration;
     const sprite = recipe.sprite ?? ITEMS.get(item).sprite;
     character.craftingQueue.push(
