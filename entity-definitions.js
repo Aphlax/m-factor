@@ -1,6 +1,6 @@
 import {S} from './sprite-pool.js';
 import {DIRECTION, TYPE, ENERGY, NAME, SMOKE_TYPE} from './entity-properties.js';
-import {WATER_PUMPING_RECIPE, BOILER_RECIPE, ROCKET_SILO_RECIPE, ROCKET_SCIENCE_RECIPE, HEAT_EXCHANGER_RECIPE} from './recipe-definitions.js';
+import {ITEM_TO_PROTO, WATER_PUMPING_RECIPE, BOILER_RECIPE, ROCKET_SILO_RECIPE, ROCKET_SCIENCE_RECIPE, HEAT_EXCHANGER_RECIPE} from './recipe-definitions.js';
 import {I} from './item-definitions.js';
 
 const {north, east, south, west} = DIRECTION;
@@ -1898,7 +1898,10 @@ export const ITEM_TO_NAME = new Map(
 export const NAME_TO_ITEM = new Map(
     ENTITIES.values().map(def =>
     [def.name, def.item]));
-
+export const NAME_TO_RECIPE_NAME = new Map(
+    ENTITIES.values().map(def =>
+    [def.name, ITEM_TO_PROTO.get(def.item)]));
+    
 export const ENTITY_ELECTRIC_CONSUMPTIONS =
     new Set(ENTITIES.values().flatMap(def => [
     ...(def.energyConsumption ? [def.energyConsumption] : []),

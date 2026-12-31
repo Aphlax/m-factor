@@ -2,7 +2,7 @@ import {UiInventory, UiFluidInventory} from './ui-inventory.js';
 import {PROGRESS, UiProgress, UiResource, UiFuel, UiWindUp, UiFluidIndicator, UiSplitterPriority, UiInserterFilters, UiTemperature, UiResourceGather, UiLabel, UiNotImplemented} from './ui-components.js';
 import {UiButton, BUTTON} from './ui-button.js';
 import {UiChoice, CHOICE} from './ui-choice.js';
-import {COLOR} from './ui-properties.js';
+import {COLOR, FONT} from './ui-properties.js';
 import {TYPE, NAME, RESOURCE_LABELS, ENERGY, NATURAL} from './entity-properties.js';
 import {S} from './sprite-pool.js';
 import {SETTINGS} from './storage.js';
@@ -206,7 +206,7 @@ UiWindow.prototype.initialize = function() {
         .setButton(BUTTON.windUp, S.windUpIcon),
     windUp: new UiWindUp(this, padding + 44, 40),
     inventoryLabel: new UiLabel(this, padding, 84)
-        .set("Inventory", COLOR.secondary, "16px sans", "small-caps"),
+        .set("Inventory", COLOR.secondary, FONT.sans16, FONT.sansVariantCaps),
     inventory: new UiInventory(this, padding, 96)
         .setWrap(8),
   };
@@ -625,4 +625,4 @@ Scroller.prototype.update = function(dt) {
   this.lastPos = this.pos;
 };
 
-export {UiWindow};
+export {UiWindow, Scroller};

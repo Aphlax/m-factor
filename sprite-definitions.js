@@ -706,12 +706,157 @@ export const S = {
   barIcon: 16592,
   inventoryIcon: 16593,
   hazardConcreteIcon: 16594,
+  researchIcon: 16595,
   
   smoke: 17000, // 60
   oilRefineryFire: 17060, // 60
   chemicalPlantSmokeOuter: 17120, // 48
   chemicalPlantSmokeInner: 17170, // 48
   cloud: 17220, // 45
+  
+  advancedElectronics2Tech: 19000,
+  advancedElectronicsTech: 19001,
+  advancedMaterialProcessing2Tech: 19002,
+  advancedMaterialProcessingTech: 19003,
+  automatedRailTransportationTech: 19004,
+  automation1Tech: 19005,
+  automation2Tech: 19006,
+  automation3Tech: 19007,
+  automationSciencePackTech: 19008,
+  batteryTech: 19009,
+  chemicalSciencePackTech: 19010,
+  circuitNetworkTech: 19011,
+  coalLiquefactionTech: 19012,
+  concreteTech: 19013,
+  constructionRoboticsTech: 19014,
+  effectTransmissionTech: 19015,
+  efficiencyModule1Tech: 19016,
+  efficiencyModule2Tech: 19017,
+  efficiencyModule3Tech: 19018,
+  electricEnergyAcumulatorsTech: 19019,
+  electricEnergyDistribution1Tech: 19020,
+  electricEnergyDistribution2Tech: 19021,
+  electricEngineTech: 19022,
+  electronicsTech: 19023,
+  engineTech: 19024,
+  explosivesTech: 19025,
+  fastInserterTech: 19026,
+  fluidHandlingTech: 19027,
+  fluidWagonTech: 19028,
+  inserterCapacityTech: 19029,
+  kovarexEnrichmentProcessTech: 19030,
+  lampTech: 19031,
+  logisticRoboticsTech: 19032,
+  logisticSciencePackTech: 19033,
+  logisticSystemTech: 19034,
+  logistics1Tech: 19035,
+  logistics2Tech: 19036,
+  logistics3Tech: 19037,
+  lowDensityStructureTech: 19038,
+  lubricantTech: 19039,
+  militarySciencePackTech: 19040,
+  miningProductivityTech: 19041,
+  moduleTech: 19042,
+  nuclearFuelReprocessingTech: 19043,
+  nuclearPowerTech: 19044,
+  oilGatheringTech: 19045,
+  oilProcessingTech: 19046,
+  plasticsTech: 19047,
+  productionSciencePackTech: 19048,
+  productivityModule1Tech: 19049,
+  productivityModule2Tech: 19050,
+  productivityModule3Tech: 19051,
+  radarTech: 19052,
+  railSignalsTech: 19053,
+  railwayTech: 19054,
+  researchSpeedTech: 19055,
+  roboticsTech: 19056,
+  rocketFuelTech: 19057,
+  rocketSiloTech: 19058,
+  solarEnergyTech: 19059,
+  spaceSciencePackTech: 19060,
+  speedModule1Tech: 19061,
+  speedModule2Tech: 19062,
+  speedModule3Tech: 19063,
+  stackInserterTech: 19064,
+  steelProcessingTech: 19065,
+  stoneWallTech: 19066,
+  sulfurProcessingTech: 19067,
+  uraniumAmmoTech: 19068,
+  uraniumProcessingTech: 19069,
+  utilitySciencePackTech: 19070,
+  
+  advancedElectronics2TechIcon: 19200,
+  advancedElectronicsTechIcon: 19201,
+  advancedMaterialProcessing2TechIcon: 19202,
+  advancedMaterialProcessingTechIcon: 19203,
+  automatedRailTransportationTechIcon: 19204,
+  automation1TechIcon: 19205,
+  automation2TechIcon: 19206,
+  automation3TechIcon: 19207,
+  automationSciencePackTechIcon: 19208,
+  batteryTechIcon: 19209,
+  chemicalSciencePackTechIcon: 19210,
+  circuitNetworkTechIcon: 19211,
+  coalLiquefactionTechIcon: 19212,
+  concreteTechIcon: 19213,
+  constructionRoboticsTechIcon: 19214,
+  effectTransmissionTechIcon: 19215,
+  efficiencyModule1TechIcon: 19216,
+  efficiencyModule2TechIcon: 19217,
+  efficiencyModule3TechIcon: 19218,
+  electricEnergyAcumulatorsTechIcon: 19219,
+  electricEnergyDistribution1TechIcon: 19220,
+  electricEnergyDistribution2TechIcon: 19221,
+  electricEngineTechIcon: 19222,
+  electronicsTechIcon: 19223,
+  engineTechIcon: 19224,
+  explosivesTechIcon: 19225,
+  fastInserterTechIcon: 19226,
+  fluidHandlingTechIcon: 19227,
+  fluidWagonTechIcon: 19228,
+  inserterCapacityTechIcon: 19229,
+  kovarexEnrichmentProcessTechIcon: 19230,
+  lampTechIcon: 19231,
+  logisticRoboticsTechIcon: 19232,
+  logisticSciencePackTechIcon: 19233,
+  logisticSystemTechIcon: 19234,
+  logistics1TechIcon: 19235,
+  logistics2TechIcon: 19236,
+  logistics3TechIcon: 19237,
+  lowDensityStructureTechIcon: 19238,
+  lubricantTechIcon: 19239,
+  militarySciencePackTechIcon: 19240,
+  miningProductivityTechIcon: 19241,
+  moduleTechIcon: 19242,
+  nuclearFuelReprocessingTechIcon: 19243,
+  nuclearPowerTechIcon: 19244,
+  oilGatheringTechIcon: 19245,
+  oilProcessingTechIcon: 19246,
+  plasticsTechIcon: 19247,
+  productionSciencePackTechIcon: 19248,
+  productivityModule1TechIcon: 19249,
+  productivityModule2TechIcon: 19250,
+  productivityModule3TechIcon: 19251,
+  radarTechIcon: 19252,
+  railSignalsTechIcon: 19253,
+  railwayTechIcon: 19254,
+  researchSpeedTechIcon: 19255,
+  roboticsTechIcon: 19256,
+  rocketFuelTechIcon: 19257,
+  rocketSiloTechIcon: 19258,
+  solarEnergyTechIcon: 19259,
+  spaceSciencePackTechIcon: 19260,
+  speedModule1TechIcon: 19261,
+  speedModule2TechIcon: 19262,
+  speedModule3TechIcon: 19263,
+  stackInserterTechIcon: 19264,
+  steelProcessingTechIcon: 19265,
+  stoneWallTechIcon: 19266,
+  sulfurProcessingTechIcon: 19267,
+  uraniumAmmoTechIcon: 19268,
+  uraniumProcessingTechIcon: 19269,
+  utilitySciencePackTechIcon: 19270,
 };
 
 export const SPRITES = [
@@ -2408,6 +2553,10 @@ export const SPRITES = [
     path: "graphics/items/kovarex-enrichment-process.png",
     sprites: itemSprites(S.kovarexEnrichmentProcess),
   },
+  {
+    path: "graphics/items/nuclear-fuel.png",
+    sprites: itemSprites(S.nuclearFuelItem),
+  },
   
   
   
@@ -2707,10 +2856,6 @@ export const SPRITES = [
     path: "graphics/items/bulk-inserter.png",
     sprites: itemSprites(S.bulkInserterItem, S.bulkInserterIcon),
   },
-  {
-    path: "graphics/items/nuclear-fuel.png",
-    sprites: itemSprites(S.nuclearFuelItem),
-  },
   
   
   
@@ -2807,6 +2952,295 @@ export const SPRITES = [
     path: "graphics/icons/inventory.png",
     sprites: sprites(S.inventoryIcon, 32, 32, 1, 1),
   },
+  {
+    path: "graphics/icons/research.png",
+    sprites: sprites(S.researchIcon, 32, 32, 1, 1),
+  },
+  
+  {
+    path: "graphics/technology/advanced-electronics-2.png",
+    sprites: techSprites(S.advancedElectronics2Tech, S.advancedElectronics2TechIcon),
+  },
+  {
+    path: "graphics/technology/advanced-electronics.png",
+    sprites: techSprites(S.advancedElectronicsTech, S.advancedElectronicsTechIcon),
+  },
+  {
+    path: "graphics/technology/advanced-material-processing-2.png",
+    sprites: techSprites(S.advancedMaterialProcessing2Tech, S.advancedMaterialProcessing2TechIcon),
+  },
+  {
+    path: "graphics/technology/advanced-material-processing.png",
+    sprites: techSprites(S.advancedMaterialProcessingTech, S.advancedMaterialProcessingTechIcon),
+  },
+  {
+    path: "graphics/technology/automated-rail-transportation.png",
+    sprites: techSprites(S.automatedRailTransportationTech, S.automatedRailTransportationTechIcon),
+  },
+  {
+    path: "graphics/technology/automation-1.png",
+    sprites: techSprites(S.automation1Tech, S.automation1TechIcon),
+  },
+  {
+    path: "graphics/technology/automation-2.png",
+    sprites: techSprites(S.automation2Tech, S.automation2TechIcon),
+  },
+  {
+    path: "graphics/technology/automation-3.png",
+    sprites: techSprites(S.automation3Tech, S.automation3TechIcon),
+  },
+  {
+    path: "graphics/technology/automation-science-pack.png",
+    sprites: techSprites(S.automationSciencePackTech, S.automationSciencePackTechIcon),
+  },
+  {
+    path: "graphics/technology/battery.png",
+    sprites: techSprites(S.batteryTech, S.batteryTechIcon),
+  },
+  {
+    path: "graphics/technology/chemical-science-pack.png",
+    sprites: techSprites(S.chemicalSciencePackTech, S.chemicalSciencePackTechIcon),
+  },
+  {
+    path: "graphics/technology/circuit-network.png",
+    sprites: techSprites(S.circuitNetworkTech, S.circuitNetworkTechIcon),
+  },
+  {
+    path: "graphics/technology/coal-liquefaction.png",
+    sprites: techSprites(S.coalLiquefactionTech, S.coalLiquefactionTechIcon),
+  },
+  {
+    path: "graphics/technology/concrete.png",
+    sprites: techSprites(S.concreteTech, S.concreteTechIcon),
+  },
+  {
+    path: "graphics/technology/construction-robotics.png",
+    sprites: techSprites(S.constructionRoboticsTech, S.constructionRoboticsTechIcon),
+  },
+  {
+    path: "graphics/technology/effect-transmission.png",
+    sprites: techSprites(S.effectTransmissionTech, S.effectTransmissionTechIcon),
+  },
+  {
+    path: "graphics/technology/effectivity-module-1.png",
+    sprites: techSprites(S.efficiencyModule1Tech, S.efficiencyModule1TechIcon),
+  },
+  {
+    path: "graphics/technology/effectivity-module-2.png",
+    sprites: techSprites(S.efficiencyModule2Tech, S.efficiencyModule2TechIcon),
+  },
+  {
+    path: "graphics/technology/effectivity-module-3.png",
+    sprites: techSprites(S.efficiencyModule3Tech, S.efficiencyModule3TechIcon),
+  },
+  {
+    path: "graphics/technology/electric-energy-acumulators.png",
+    sprites: techSprites(S.electricEnergyAcumulatorsTech, S.electricEnergyAcumulatorsTechIcon),
+  },
+  {
+    path: "graphics/technology/electric-energy-distribution-1.png",
+    sprites: techSprites(S.electricEnergyDistribution1Tech, S.electricEnergyDistribution1TechIcon),
+  },
+  {
+    path: "graphics/technology/electric-energy-distribution-2.png",
+    sprites: techSprites(S.electricEnergyDistribution2Tech, S.electricEnergyDistribution2TechIcon),
+  },
+  {
+    path: "graphics/technology/electric-engine.png",
+    sprites: techSprites(S.electricEngineTech, S.electricEngineTechIcon),
+  },
+  {
+    path: "graphics/technology/electronics.png",
+    sprites: techSprites(S.electronicsTech, S.electronicsTechIcon),
+  },
+  {
+    path: "graphics/technology/engine.png",
+    sprites: techSprites(S.engineTech, S.engineTechIcon)
+  },
+  {
+    path: "graphics/technology/explosives.png",
+    sprites: techSprites(S.explosivesTech, S.explosivesTechIcon),
+  },
+  {
+    path: "graphics/technology/fast-inserter.png",
+    sprites: techSprites(S.fastInserterTech, S.fastInserterTechIcon),
+  },
+  {
+    path: "graphics/technology/fluid-handling.png",
+    sprites: techSprites(S.fluidHandlingTech, S.fluidHandlingTechIcon),
+  },
+  {
+    path: "graphics/technology/fluid-wagon.png",
+    sprites: techSprites(S.fluidWagonTech, S.fluidWagonTechIcon),
+  },
+  {
+    path: "graphics/technology/inserter-capacity.png",
+    sprites: techSprites(S.inserterCapacityTech, S.inserterCapacityTechIcon),
+  },
+  {
+    path: "graphics/technology/kovarex-enrichment-process.png",
+    sprites: techSprites(S.kovarexEnrichmentProcessTech, S.kovarexEnrichmentProcessTechIcon),
+  },
+  {
+    path: "graphics/technology/lamp.png",
+    sprites: techSprites(S.lampTech, S.lampTechIcon),
+  },
+  {
+    path: "graphics/technology/logistic-robotics.png",
+    sprites: techSprites(S.logisticRoboticsTech, S.logisticRoboticsTechIcon),
+  },
+  {
+    path: "graphics/technology/logistic-science-pack.png",
+    sprites: techSprites(S.logisticSciencePackTech, S.logisticSciencePackTechIcon),
+  },
+  {
+    path: "graphics/technology/logistic-system.png",
+    sprites: techSprites(S.logisticSystemTech, S.logisticSystemTechIcon),
+  },
+  {
+    path: "graphics/technology/logistics-1.png",
+    sprites: techSprites(S.logistics1Tech, S.logistics1TechIcon),
+  },
+  {
+    path: "graphics/technology/logistics-2.png",
+    sprites: techSprites(S.logistics2Tech, S.logistics2TechIcon),
+  },
+  {
+    path: "graphics/technology/logistics-3.png",
+    sprites: techSprites(S.logistics3Tech, S.logistics3TechIcon),
+  },
+  {
+    path: "graphics/technology/low-density-structure.png",
+    sprites: techSprites(S.lowDensityStructureTech, S.lowDensityStructureTechIcon),
+  },
+  {
+    path: "graphics/technology/lubricant.png",
+    sprites: techSprites(S.lubricantTech, S.lubricantTechIcon),
+  },
+  {
+    path: "graphics/technology/military-science-pack.png",
+    sprites: techSprites(S.militarySciencePackTech, S.militarySciencePackTechIcon),
+      },
+  {
+    path: "graphics/technology/mining-productivity.png",
+    sprites: techSprites(S.miningProductivityTech, S.miningProductivityTechIcon),
+  },
+  {
+    path: "graphics/technology/module.png",
+    sprites: techSprites(S.moduleTech, S.moduleTechIcon),
+  },
+  {
+    path: "graphics/technology/nuclear-fuel-reprocessing.png",
+    sprites: techSprites(S.nuclearFuelReprocessingTech, S.nuclearFuelReprocessingTechIcon),
+  },
+  {
+    path: "graphics/technology/nuclear-power.png",
+    sprites: techSprites(S.nuclearPowerTech, S.nuclearPowerTechIcon),
+  },
+  {
+    path: "graphics/technology/oil-gathering.png",
+    sprites: techSprites(S.oilGatheringTech, S.oilGatheringTechIcon),
+  },
+  {
+    path: "graphics/technology/oil-processing.png",
+    sprites: techSprites(S.oilProcessingTech, S.oilProcessingTechIcon),
+  },
+  {
+    path: "graphics/technology/plastics.png",
+    sprites: techSprites(S.plasticsTech, S.plasticsTechIcon),
+  },
+  {
+    path: "graphics/technology/production-science-pack.png",
+    sprites: techSprites(S.productionSciencePackTech, S.productionSciencePackTechIcon),
+  },
+  {
+    path: "graphics/technology/productivity-module-1.png",
+    sprites: techSprites(S.productivityModule1Tech, S.productivityModule1TechIcon),
+  },
+  {
+    path: "graphics/technology/productivity-module-2.png",
+    sprites: techSprites(S.productivityModule2Tech, S.productivityModule2TechIcon),
+  },
+  {
+    path: "graphics/technology/productivity-module-3.png",
+    sprites: techSprites(S.productivityModule3Tech, S.productivityModule3TechIcon),
+  },
+  {
+    path: "graphics/technology/radar.png",
+    sprites: techSprites(S.radarTech, S.radarTechIcon),
+  },
+  {
+    path: "graphics/technology/rail-signals.png",
+    sprites: techSprites(S.railSignalsTech, S.railSignalsTechIcon),
+  },
+  {
+    path: "graphics/technology/railway.png",
+    sprites: techSprites(S.railwayTech, S.railwayTechIcon),
+  },
+  {
+    path: "graphics/technology/research-speed.png",
+    sprites: techSprites(S.researchSpeedTech, S.researchSpeedTechIcon),
+  },
+  {
+    path: "graphics/technology/robotics.png",
+    sprites: techSprites(S.roboticsTech, S.roboticsTechIcon),
+  },
+  {
+    path: "graphics/technology/rocket-fuel.png",
+    sprites: techSprites(S.rocketFuelTech, S.rocketFuelTechIcon),
+  },
+  {
+    path: "graphics/technology/rocket-silo.png",
+    sprites: techSprites(S.rocketSiloTech, S.rocketSiloTechIcon),
+  },
+  {
+    path: "graphics/technology/solar-energy.png",
+    sprites: techSprites(S.solarEnergyTech, S.solarEnergyTechIcon),
+  },
+  {
+    path: "graphics/technology/space-science-pack.png",
+    sprites: techSprites(S.spaceSciencePackTech, S.spaceSciencePackTechIcon),
+  },
+  {
+    path: "graphics/technology/speed-module-1.png",
+    sprites: techSprites(S.speedModule1Tech, S.speedModule1TechIcon),
+  },
+  {
+    path: "graphics/technology/speed-module-2.png",
+    sprites: techSprites(S.speedModule2Tech, S.speedModule2TechIcon),
+  },
+  {
+    path: "graphics/technology/speed-module-3.png",
+    sprites: techSprites(S.speedModule3Tech, S.speedModule3TechIcon),
+  },
+  {
+    path: "graphics/technology/stack-inserter.png",
+    sprites: techSprites(S.stackInserterTech, S.stackInserterTechIcon),
+  },
+  {
+    path: "graphics/technology/steel-processing.png",
+    sprites: techSprites(S.steelProcessingTech, S.steelProcessingTechIcon),
+  },
+  {
+    path: "graphics/technology/stone-wall.png",
+    sprites: techSprites(S.stoneWallTech, S.stoneWallTechIcon),
+  },
+  {
+    path: "graphics/technology/sulfur-processing.png",
+    sprites: techSprites(S.sulfurProcessingTech, S.sulfurProcessingTechIcon),
+  },
+  {
+    path: "graphics/technology/uranium-ammo.png",
+    sprites: techSprites(S.uraniumAmmoTech, S.uraniumAmmoTechIcon),
+  },
+  {
+    path: "graphics/technology/uranium-processing.png",
+    sprites: techSprites(S.uraniumProcessingTech, S.uraniumProcessingTechIcon),
+  },
+  {
+    path: "graphics/technology/utility-science-pack.png",
+    sprites: techSprites(S.utilitySciencePackTech, S.utilitySciencePackTechIcon),
+  },
 ];
 
 function sprites(id, width, height, xCount, yCount) {
@@ -2872,11 +3306,19 @@ function entitySprites4Way(id, width, height, xCount, yCount,
   });
   return sprites;
 }
+
 function itemSprites(id, iconId) {
   if (!id && !iconId) throw new Error("no id");
   return [
     ...(id ? [{id, ...rect(64)}] : []),
     ...(iconId ? [{id: iconId, ...rect(0, 0, 64, 64)}] : []),
+  ];
+}
+
+function techSprites(id, iconId) {
+  return [
+    {id, ...rect(256 + 128 + 64)},
+    {id: iconId, ...rect(256 + 128, 0, 64, 64)},
   ];
 }
 

@@ -4,12 +4,13 @@ import {UiButton, BUTTON} from './ui-button.js'
 import {S} from './sprite-pool.js'
 
 function UiCharacter(ui, canvas) {
+  this.x = 10;
+  this.y = canvas.height - 100;
   this.ui = ui;
-  this.canvasHeight = canvas.height;
   this.character = undefined;
   
   this.mode = 0;
-  this.inventoryButton = new UiButton({x: 0, y: 0, ui}, 5, canvas.height - 120);
+  this.inventoryButton = new UiButton(this, 0, -40);
   this.inventoryButton.setButton(BUTTON.inventory, S.inventoryIcon);
 }
 
@@ -23,7 +24,7 @@ UiCharacter.prototype.draw = function(ctx, playTime) {
   ctx.textBaseline = "middle";
   ctx.lineWidth = 1;
   {
-    const x = 12, y = this.canvasHeight - 124;
+    const x = this.x + 7, y = this.y - 44;
     for (let i = 0; i < 5 && i < craftingQueue.length; i++) {
       const entry = craftingQueue[i];
       

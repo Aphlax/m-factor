@@ -2,6 +2,7 @@ import {I} from './item-definitions.js';
 import {PROTO_TO_RECIPE} from './recipe-definitions.js';
 import {STATE, DIRECTION, NAME, RESOURCE_NAMES} from './entity-properties.js';
 import {S as SNAME} from './sprite-pool.js';
+import {TECHNOLOGIES} from './technology-definitions.js';
 
 const {north, east, south, west} = DIRECTION;
 const {north: N, east: E, south: S, west: W} = DIRECTION;
@@ -332,6 +333,11 @@ function productionTest(gameMap, time) {
   e(NAME.steamTurbine, 15, 61, E);
   e(NAME.steamTurbine, 20, 61, E);
   el(21, 64, W, 2);
+  
+  gameMap.world.addTechnology(TECHNOLOGIES.get("steam-power"));
+  gameMap.world.addTechnology(TECHNOLOGIES.get("electronics"));
+  gameMap.world.addTechnology(TECHNOLOGIES.get("automation-science-pack"));
+  gameMap.world.addTechnology(TECHNOLOGIES.get("logistic-science-pack"));
   
   gameMap.centerView(20, 55);
 };

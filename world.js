@@ -2,7 +2,8 @@ import {Random} from './utils.js';
 import {GameMap, MAP} from './game-map.js';
 import {Character} from './character.js';
 import {scenario} from './scenario.js';
-import {TECHNOLOGY} from './technology-definitions.js';
+import {NAME_TO_RECIPE_NAME} from './entity-definitions.js';
+import {TECHNOLOGIES, MODE} from './technology-definitions.js';
 
 
 function World() {
@@ -15,6 +16,13 @@ function World() {
   this.playTime = 0;
   this.setupScenario = false;
   this.achievedVictory = false;
+  
+  this.researchQueue = [];
+  this.progress = 0;
+  this.technologies = new Set();
+  this.unlockedEntities = new Set();
+  this.unlockedRecipes = new Set();
+  this.startedTechnologies = new Map();
   
   this.productionRandom = undefined;
 }
@@ -30,6 +38,10 @@ World.create = function(seed, canvas) {
   world.achievedVictory = false;
   
   world.productionRandom = new Random(seed, 86, 14, 666);
+  for (let tech of TECHNOLOGIES.values()) {
+    if (tech.mode != MODE.initial) continue;
+    world.addTechnology(tech);
+  }
   return world;
 }
 
@@ -48,6 +60,24 @@ World.prototype.update = function(dt) {
   if (this.setupScenario) {
     scenario(this.gameMap, this.playTime);
     this.setupScenario = false;
+  }
+  
+  if (!this.researchQueue.length) return;
+  if (this.progress >= this.researchQueue[0].amount) {
+    const tech = this.researchQueue.shift();
+    this.addTechnology(tech);
+  }
+};
+
+World.prototype.addTechnology = function(tech) {
+  this.technologies.add(tech.prototypeName);
+  for (let entityName of tech.unlockEntities) {
+    this.unlockedEntities.add(entityName);
+    const recipe = NAME_TO_RECIPE_NAME.get(entityName);
+    this.unlockedRecipes.add(recipe);
+  }
+  for (let recipe of tech.unlockRecipes) {
+    this.unlockedRecipes.add(recipe);
   }
 };
 

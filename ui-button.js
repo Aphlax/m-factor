@@ -12,6 +12,7 @@ const BUTTON = {
   snakeBelt: 5,
   connectUnderground: 6,
   inventory: 7,
+  research: 8,
 };
 
 function UiButton(parent, x, y) {
@@ -127,6 +128,10 @@ UiButton.prototype.touchEnd = function(e) {
     uiWindow.set(this.parent.ui.world.character);
     const buildMenu = this.parent.ui.buildMenu;
     buildMenu.setSelectedEntry();
+    navigator.vibrate(SHORT_VIBRATE);
+  } else if (this.name == BUTTON.research) {
+    const game = this.parent.ui.game;
+    game.openResearchScreen();
     navigator.vibrate(SHORT_VIBRATE);
   }
 };

@@ -1919,6 +1919,9 @@ export const PROTO_TO_RECIPE = new Map(
 export const CHARACTER_CRAFTING = new Map(
     RECIPES.filter(r => r.entities.includes(NATURAL.character))
         .map(r => [r.outputs[0].item, r]));
+export const ITEM_TO_PROTO = new Map(
+    RECIPES.filter(r => r.outputs.length)
+        .map(r => [r.outputs[0].item, r.prototypeName]));
 
 export const RECIPE_GROUPS = RECIPES
     .reduce((groups, recipe) => {

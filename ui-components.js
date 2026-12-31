@@ -1,4 +1,4 @@
-import {COLOR, SHORT_VIBRATE} from './ui-properties.js';
+import {COLOR, FONT, SHORT_VIBRATE} from './ui-properties.js';
 import {STATE, RESOURCE_NAMES, NATURAL, MINE_PRODUCTS} from './entity-properties.js';
 import {SPRITES, S} from './sprite-pool.js';
 import {CHOICE} from './ui-choice.js';
@@ -59,7 +59,7 @@ UiProgress.prototype.draw = function(ctx, playTime) {
   ctx.strokeRect(x, y, this.width, 40);
   
   if (this.width >= 30) {
-    ctx.font = "16px monospace";
+    ctx.font = FONT.mono16;
     ctx.textBaseline = "middle";
     ctx.textAlign = "end";
     ctx.fillStyle = this.entity.state == STATE.running ||
@@ -102,7 +102,7 @@ UiResource.prototype.draw = function(ctx) {
   ctx.lineWidth = 1;
   ctx.strokeStyle = COLOR.border2;
   ctx.strokeRect(x, y, 40, 40);
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillStyle = COLOR.primary;
   const text = this.resource.amount +
@@ -165,7 +165,7 @@ UiWindUp.prototype.draw = function(ctx, playTime) {
         y = Math.floor(this.parent.y + this.y);
   
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillText(Math.floor(this.entity.energyStored), x, y + 21);
   window.numberOtherDraws += 1;
@@ -194,7 +194,7 @@ UiFluidIndicator.prototype.draw = function(ctx, playTime) {
   ctx.strokeRect(x, y, 40, 40);
   
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   const xOffset =
       ctx.measureText(this.entity.data.channel.capacity).width -
@@ -270,7 +270,7 @@ UiSplitterPriority.prototype.draw = function(ctx, playTime) {
   ctx.strokeRect(x + 72 + i * 2 + dx, y + 48, SPLITTER_BUTTON_WIDTH[i], 36);
   
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillText("OUTPUT", x, y + 22);
   ctx.fillText("LEFT", x + 76, y + 22);
@@ -379,7 +379,7 @@ UiInserterFilters.prototype.draw = function(ctx, playTime) {
   }
   
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillText("ALLOW", x + 6, y + 22);
   ctx.fillText("BLOCK", x + 71, y + 22);
@@ -472,7 +472,7 @@ UiTemperature.prototype.draw = function(ctx, playTime) {
   const text = Math.round(conduit.getTemp(this.entity)) +
       "°C";
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillText(text, x + 34, y + 21);
   window.numberOtherDraws++;
@@ -653,7 +653,7 @@ UiNotImplemented.prototype.draw = function(ctx, playTime) {
   window.numberImageDraws++;
   
   ctx.fillStyle = COLOR.primary;
-  ctx.font = "16px monospace";
+  ctx.font = FONT.mono16;
   ctx.textBaseline = "middle";
   ctx.fillText("Not Implemented!", x + 42, y + 21);
   window.numberOtherDraws++;

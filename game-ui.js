@@ -4,6 +4,7 @@ import {UiWindow} from './ui-window.js';
 import {UiBuildMenu} from './ui-build-menu.js';
 import {UiRotateButton} from './ui-rotate-button.js';
 import {UiCharacter} from './ui-character.js';
+import {UiResearchHud} from './ui-research.js';
 import {UiButton, BUTTON} from './ui-button.js';
 import {TYPE, RESOURCE_LABELS} from './entity-properties.js';
 import {SPRITES} from './sprite-pool.js';
@@ -20,6 +21,7 @@ const MODE = {
   rotateButton: 4,
   menuButton: 5,
   uiCharacter: 6,
+  research: 7,
 };
 const LONG_TOUCH_DURATION = 400;
 const DOUBLE_TAP_INTERVAL = 400;
@@ -33,7 +35,8 @@ function GameUi(game, canvas) {
   this.buildMenu = new UiBuildMenu(this, canvas);
   this.rotateButton = new UiRotateButton(this, canvas);
   this.uiCharacter = new UiCharacter(this, canvas);
-  this.menuButton = new UiButton({x: 0, y: 0, ui: this}, canvas.width - 55, 15);
+  this.research = new UiResearchHud(this);
+  this.menuButton = new UiButton({x: 0, y: 0, ui: this}, canvas.width - 50, 10);
   this.menuButton.setButton(BUTTON.gameMenu, S.menuIcon);
   
   this.mode = MODE.none;
@@ -57,6 +60,7 @@ GameUi.prototype.setWorld = function(world) {
   this.buildMenu.reset();
   this.window.set();
   this.uiCharacter.set(world.character);
+  this.research.set(world);
 };
 
 GameUi.prototype.update = function(time) {
@@ -111,6 +115,7 @@ GameUi.prototype.draw = function(ctx, time) {
   this.buildMenu.draw(ctx, time);
   this.rotateButton.draw(ctx);
   this.uiCharacter.draw(ctx, this.world.playTime);
+  this.research.draw(ctx, this.world.playTime); 
   this.window.draw(ctx, this.world.playTime);
   this.menuButton.draw(ctx);
   
@@ -160,6 +165,8 @@ GameUi.prototype.touchStart = function(e) {
       this.mode = MODE.menuButton;
     } else if (this.uiCharacter.inBounds(e.touches[0])) {
       this.mode = MODE.uiCharacter;
+    } else if (this.research.inBounds(e.touches[0])) {
+      this.mode = MODE.research;
     } else {
       this.mode = MODE.map;
     }
@@ -176,6 +183,8 @@ GameUi.prototype.touchStart = function(e) {
     this.menuButton.touchStart(e);
   } else if (this.mode == MODE.uiCharacter) {
     this.uiCharacter.touchStart(e);
+  } else if (this.mode == MODE.research) {
+    this.research.touchStart(e);
   }
 };
 
@@ -198,6 +207,8 @@ GameUi.prototype.touchMove = function(e) {
     this.menuButton.touchMove(e, this.longTouch, this.doubleTap);
   } else if (this.mode == MODE.uiCharacter) {
     this.uiCharacter.touchMove(e, this.longTouch, this.doubleTap);
+  } else if (this.mode == MODE.research) {
+    this.research.touchMove(e, this.longTouch, this.doubleTap);
   }
 };
 
@@ -214,6 +225,8 @@ GameUi.prototype.touchEnd = function(e) {
     this.menuButton.touchEnd(e, this.shortTouch, this.doubleTap);
   } else if (this.mode == MODE.uiCharacter) {
     this.uiCharacter.touchEnd(e, this.shortTouch, this.doubleTap);
+  } else if (this.mode == MODE.research) {
+    this.research.touchEnd(e, this.shortTouch, this.doubleTap);
   }
   if (this.longTouchEnd) {
     this.longTouchEnd = 0;

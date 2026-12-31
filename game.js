@@ -3,6 +3,7 @@
 import {World} from './world.js';
 import {GameUi} from './game-ui.js';
 import {UiPauseMenu, UiSettingsMenu, UiVictoryScreen} from './game-menu.js';
+import {UiResearchScreen} from './ui-research.js';
 import {Storage, STORAGE} from './storage.js';
 import {SPRITES} from './sprite-pool.js';
 import {GMC} from './game-map-converter.js';
@@ -16,6 +17,7 @@ const MODE = {
   pauseMenu: 3,
   settingsMenu: 4,
   victoryScreen: 5,
+  researchScreen: 6,
 };
 
 function Game(canvas) {
@@ -31,6 +33,7 @@ function Game(canvas) {
   this.pauseMenu = new UiPauseMenu(this, canvas);
   this.settingsMenu = new UiSettingsMenu(this, canvas);
   this.victoryScreen = new UiVictoryScreen(this, canvas);
+  this.researchScreen = new UiResearchScreen(this, canvas);
   this.lastUpdate = 0;
   
   this.world = undefined;
@@ -66,6 +69,8 @@ Game.prototype.update = function(time) {
     }
   } else if (this.mode == MODE.pauseMenu) {
     this.ui.update(time);
+  } else if (this.mode == MODE.researchScreen) {
+    this.researchScreen.update(time);
   }
   this.lastUpdate = time;
 };
@@ -105,6 +110,8 @@ Game.prototype.draw = function(ctx, time) {
     }
     this.ui.window.draw(ctx, this.world.playTime);
     this.victoryScreen.draw(ctx);
+  } else if (this.mode == MODE.researchScreen) {
+    this.researchScreen.draw(ctx, time);
   }
 };
 
@@ -125,6 +132,11 @@ Game.prototype.openVicoryScreen = function() {
   if (this.world.achievedVictory) return;
   this.world.achievedVictory = true;
   this.mode = MODE.victoryScreen;
+};
+
+Game.prototype.openResearchScreen = function() {
+  this.mode = MODE.researchScreen;
+  this.researchScreen.set(this.world);
 };
 
 Game.prototype.saveGame = function() {
@@ -152,6 +164,8 @@ Game.prototype.touchStart = function(e) {
     this.settingsMenu.touchStart(e);
   } else if (this.mode == MODE.victoryScreen) {
     this.victoryScreen.touchStart(e);
+  } else if (this.mode == MODE.researchScreen) {
+    this.researchScreen.touchStart(e);
   }
 };
 
@@ -164,6 +178,8 @@ Game.prototype.touchMove = function(e) {
     this.settingsMenu.touchMove(e);
   } else if (this.mode == MODE.victoryScreen) {
     this.victoryScreen.touchMove(e);
+  } else if (this.mode == MODE.researchScreen) {
+    this.researchScreen.touchMove(e);
   }
 };
 
@@ -176,6 +192,8 @@ Game.prototype.touchEnd = function(e) {
     this.settingsMenu.touchEnd(e);
   } else if (this.mode == MODE.victoryScreen) {
     this.victoryScreen.touchEnd(e);
+  } else if (this.mode == MODE.researchScreen) {
+    this.researchScreen.touchEnd(e);
   }
 };
 

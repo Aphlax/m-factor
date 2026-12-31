@@ -33,7 +33,8 @@ window.onload = function() {
   //temp(ctx); // 40, 40
   //pick(ctx); // 80, 80
   //bar(ctx); // 40, 40
-  inventory(ctx); // 32, 32
+  //inventory(ctx); // 32, 32
+  research(ctx); // 32, 32
   
   // Open in web browser to download.
   let link = document.createElement('a');
@@ -47,6 +48,42 @@ window.onload = function() {
   document.body.appendChild(link);
   document.body.appendChild(canvas);
 };
+
+function research(ctx) {
+  ctx.save()
+  ctx.beginPath()
+  ctx.moveTo(12, 5)
+  ctx.lineTo(20, 5)
+  ctx.lineTo(20, 14)
+  ctx.lineTo(28, 26)
+  ctx.quadraticCurveTo(28, 28, 26, 28)
+  ctx.lineTo(6, 28)
+  ctx.quadraticCurveTo(4, 28, 4, 26)
+  ctx.lineTo(12, 14)
+  ctx.closePath()
+  ctx.clip()
+
+  ctx.fillStyle = "#eeeeff"
+  ctx.fillRect(0, 21, 32, 10)
+
+  ctx.restore()
+
+  ctx.beginPath()
+  ctx.moveTo(12, 5)
+  ctx.lineTo(20, 5)
+  ctx.lineTo(20, 14)
+  ctx.lineTo(28, 26)
+  ctx.quadraticCurveTo(28, 28, 26, 28)
+  ctx.lineTo(6, 28)
+  ctx.quadraticCurveTo(4, 28, 4, 26)
+  ctx.lineTo(12, 14)
+  ctx.closePath()
+  ctx.lineWidth = 2
+  ctx.strokeStyle = "#eeeeff"
+  ctx.stroke()
+  
+  return "research";
+}
 
 function inventory(ctx) {
   ctx.lineWidth = 4;

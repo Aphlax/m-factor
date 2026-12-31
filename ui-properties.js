@@ -5,8 +5,6 @@ export const TOOL = {
   bulldoze: -3,
 };
 
-export const SHORT_VIBRATE = 1;
-
 export const COLOR = {
   background1: "#333335",
   background2: "#373739",
@@ -17,6 +15,7 @@ export const COLOR = {
   border2: "#555565",
   primary: "#FFFBF8",
   secondary: "#9F9A98",
+  disabled: "#7F7A78",
   progressBar: "#109A40",
   buttonBackground: "#505562",
   buttonBackgroundPressed: "#808588",
@@ -48,4 +47,17 @@ export const COLOR = {
   blueprintTool: "#0000AA",
   autoPlaceBorder: "#66AAFF",
   craftingBorder: "#A09B98",
+  researchAvailableBackground: "#407040",
+  researchNotAvailableBackground: "#704040",
 };
+
+export const FONT = {
+  mono16: "16px monospace",
+  mono20: "20px monospace",
+  mono32: "32px monospace",
+  sans16: "16px sans",
+  sansVariantCaps: "small-caps",
+};
+
+
+export const SHORT_VIBRATE = 1;

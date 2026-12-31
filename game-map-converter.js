@@ -2,10 +2,11 @@ import {GameMap, MAP} from './game-map.js';
 import {World} from './world.js';
 import {Character} from './character.js';
 import {Chunk} from './chunk.js';
-import {ENTITIES, PROTO_TO_NAME} from './entity-definitions.js';
+import {ENTITIES, PROTO_TO_NAME, NAME_TO_RECIPE_NAME} from './entity-definitions.js';
 import {TYPE, ENERGY, STATE} from './entity-properties.js';
 import {ITEMS, PROTO_TO_ITEM} from './item-definitions.js';
 import {PROTO_TO_RECIPE, CHARACTER_CRAFTING} from './recipe-definitions.js';
+import {TECHNOLOGIES} from './technology-definitions.js';
 import {Random} from './utils.js';
 
 
@@ -21,6 +22,11 @@ GMC.serializeWorld = function(world) {
     
     gameMap: GMC.serializeMap(world.gameMap),
     character: GMC.serializeCharacter(world.character),
+    
+    researchQueue: world.researchQueue.map(r => r.prototypeName),
+    progress: world.progress,
+    technologies: [...world.technologies.values()],
+    startedTechnologies: [...world.startedTechnologies.entries()].flat(),
     
     productionRandom: world.productionRandom.getState(),
   };
@@ -229,6 +235,23 @@ GMC.deserializeWorld = function(w) {
   
   world.gameMap = GMC.deserializeMap(w.gameMap, w.seed),
   world.character = GMC.deserializeCharacter(w.character, world.gameMap),
+  
+  world.researchQueue = w.researchQueue
+      .map(n => TECHNOLOGY.get(n));
+  world.progress = w.progress;
+  world.technologies = new Set(w.technologies);
+  world.unlockedEntities = new Set(w.technologies
+      .flatmap(n => TECHNOLOGIES.get(n).unlockEntities));
+  world.unlockedRecipes = new Set(w.technologies
+      .flatmap(n => {
+        const tech = TECHNOLOGIES.get(n);
+        return [...tech.unlockRecipes,
+            ...tech.unlockEntities.map(entity => NAME_TO_RECIPE_NAME.get(entity))];
+      }));
+  world.startedTechnologies = new Map(
+    Array.from({length: w.startedTechnologies.length},
+      (_, i) => w.startedTechnologies.slice(i * 2, i * 2 + 2)));
+  
   
   world.productionRandom =
       Random.fromState(w.productionRandom);
