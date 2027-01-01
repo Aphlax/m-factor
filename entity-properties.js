@@ -151,6 +151,7 @@ export const STATE = {
   noRecipe: 14,
   idle: 15, // No work todo for other reason
   rocket: 17,
+  noResearch: 18,
 };
 
 export const DIRECTION = {
@@ -239,6 +240,12 @@ export const INSERTER_PICKUP_BEND = {
 
 export const LAB_FILTERS = [
   {item: I.automationScience, amount: 1},
+  {item: I.logisticScience, amount: 1},
+  {item: I.militaryScience, amount: 1},
+  {item: I.chemicalScience, amount: 1},
+  {item: I.productionScience, amount: 1},
+  {item: I.utilityScience, amount: 1},
+  {item: I.spaceScience, amount: 1},
 ];
 
 

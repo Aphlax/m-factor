@@ -937,6 +937,10 @@ const TECHNOLOGIES = new Map([
   
 ].map(s => [s.prototypeName, s]));
 
+for (let tech of TECHNOLOGIES.values()) {
+  tech.items = tech.requiredItems.map(item => ({item, amount: 1}));
+}
+
 /*
 for (let tech of TECHNOLOGIES.values()) {
   if (tech.requiredItems.includes())

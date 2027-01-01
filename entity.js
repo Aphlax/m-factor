@@ -4,6 +4,7 @@ import {ENTITIES} from './entity-definitions.js';
 import {TYPE, NAME, MAX_SIZE, NEVER, STATE, MINE_PRODUCTS, INSERTER_PICKUP_BEND, LAB_FILTERS, FUEL_FILTERS, ROBOT_FILTERS, ENERGY, MIN_SATISFACTION, DIRECTION, SMOKE_TYPE} from './entity-properties.js';
 import {ITEMS, I} from './item-definitions.js';
 import {RECIPES, FURNACE_FILTERS} from './recipe-definitions.js';
+import {TECHNOLOGIES} from './technology-definitions.js';
 import {S, SPRITES} from './sprite-pool.js';
 import * as entityLogic from './entity-logic.js';
 import * as entityDrawing from './entity-drawing.js';
@@ -215,12 +216,13 @@ Entity.prototype.setup = function(name, x, y, direction, isGhost, time, data) {
     this.taskEnd = NEVER;
     this.taskDuration = def.taskDuration;
     this.inputInventory = this.outputInventory =
-        new Inventory(1)
+        new Inventory(LAB_FILTERS.length)
         .setFilters(LAB_FILTERS)
         .setIsFilteredSlots(true);
     this.energySource = ENERGY.electric;
     this.energyDrain = 0;
     this.energyConsumption = def.energyConsumption;
+    this.data.tech = undefined;
     this.data.grid = undefined;
   } else if (this.type == TYPE.pipe) {
     this.data.pipeConnections = def.pipeConnections[direction];
@@ -947,43 +949,67 @@ Entity.prototype.update = function(gameMap, time) {
     this.state = state;
     this.nextUpdate = nextUpdate;
   } else if (this.type == TYPE.lab) {
-    if (this.state == STATE.running ||
-        this.state == STATE.missingItem) {
-      if (this.state == STATE.running) {
-        this.animation = Math.floor(this.animation +
-            (time - this.taskStart) * this.animationSpeed / 60) %
-            this.animationLength;
-      }
-      if (!this.inputInventory.extractFilters()) {
-        if (this.data.grid && this.state == STATE.running) {
-          this.data.grid.consumerss.get(this.energyConsumption).delete(this);
-          this.data.grid.consumerss.get(this.energyDrain).add(this);
+    let state = this.state, nextUpdate = NEVER;
+    lab: {
+      if (state == STATE.running) {
+        if (state == STATE.running) {
+          this.animation = Math.floor(this.animation +
+              (time - this.taskStart) * this.animationSpeed / 60) %
+              this.animationLength;
         }
-        this.state = STATE.missingItem;
-        this.nextUpdate = NEVER;
-        this.taskStart = this.taskEnd = NEVER;
-        this.animation = 0;
-        return;
-      }
-      for (let inputEntity of this.inputEntities) {
-        if (inputEntity.state == STATE.outputFull ||
-            inputEntity.state == STATE.itemReady) {
-          inputEntity.nextUpdate = this.nextUpdate;
+        if (!gameMap.world.progressTechnology(this.data.tech)) {
+          for (let item of this.data.tech.requiredItems) {
+            this.inputInventory.insert(item, 1);
+          }
         }
+        this.data.tech = undefined;
+        state = STATE.missingItem;
       }
-      if (this.data.grid && this.state != STATE.running) {
+      if (state == STATE.missingItem ||
+          state == STATE.noResearch) {
+        if (!gameMap.world.researchQueue.length) {
+          state = STATE.noResearch;
+          break lab;
+        }
+        const tech = gameMap.world.researchQueue[0];
+        if (!this.inputInventory.extractItems(tech.items)) {
+          state = STATE.missingItem;
+          break lab;
+        }
+        this.data.tech = tech;
+        for (let inputEntity of this.inputEntities) {
+          if (inputEntity.state == STATE.outputFull ||
+              inputEntity.state == STATE.itemReady) {
+            inputEntity.nextUpdate = this.nextUpdate;
+          }
+        }
+        
+        state = STATE.running;
+        this.taskDuration = tech.duration;
+        this.taskStart = this.nextUpdate;
+        const sat = this.data.grid?.satisfaction ?? 0;
+        this.taskEnd = nextUpdate =
+            sat < MIN_SATISFACTION ? NEVER :
+            this.taskStart + this.taskDuration / sat;
+        this.animationSpeed = sat < MIN_SATISFACTION ?
+            1 / NEVER : sat;
+      }
+    } // break lab:
+    if (this.energySource == ENERGY.electric && this.data.grid) {
+      if (this.state != STATE.running && state == STATE.running) {
         this.data.grid.consumerss.get(this.energyDrain).delete(this);
         this.data.grid.consumerss.get(this.energyConsumption).add(this);
       }
-      this.state = STATE.running;
-      this.taskStart = this.nextUpdate;
-      const sat = this.data.grid?.satisfaction ?? 0;
-      this.taskEnd = this.nextUpdate =
-          sat < MIN_SATISFACTION ? NEVER :
-          this.taskStart + this.taskDuration / sat;
-      this.animationSpeed = sat < MIN_SATISFACTION ?
-          1 / NEVER : sat;
+      if (this.state == STATE.running && state != STATE.running) {
+        this.data.grid.consumerss.get(this.energyConsumption).delete(this);
+        this.data.grid.consumerss.get(this.energyDrain).add(this);
+      }
     }
+    if (state != STATE.running) {
+      this.animation = 0;
+    }
+    this.state = state;
+    this.nextUpdate = nextUpdate;
   } else if (this.type == TYPE.offshorePump) {
     this.outputFluidTank.tanklets[0].amount =
         Math.min(this.outputFluidTank.tanklets[0].capacity,

@@ -304,8 +304,8 @@ UiWindow.prototype.initialize = function() {
   
   this.entityUis.set(TYPE.lab, {
     inventory: new UiInventory(this, padding, 40),
-    progress: new UiProgress(this, padding + 46, 40)
-        .setWidth(this.canvasWidth - 2 * padding - 46),
+    progress: new UiProgress(this, padding + 46 * 7, 40)
+        .setWidth(this.canvasWidth - 2 * padding - 46 * 7),
   });
   
   this.entityUis.set(TYPE.pipe, {

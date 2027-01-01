@@ -4,6 +4,7 @@ import {UiButton, BUTTON} from './ui-button.js';
 import {Scroller} from './ui-window.js';
 import {TECHNOLOGIES, MODE} from './technology-definitions.js';
 import {ENTITIES} from './entity-definitions.js';
+import {TYPE, STATE} from './entity-properties.js';
 import {PROTO_TO_RECIPE} from './recipe-definitions.js';
 import {ITEMS, FLUIDS, FLUID_START, FLUID_END} from './item-definitions.js';
 
@@ -12,6 +13,7 @@ function UiResearchHud(ui) {
   this.x = this.y = 0;
   this.ui = ui;
   this.world = undefined;
+  this.completedBlink = 0;
   
   this.openButton = new UiButton(this, 10, 10);
   this.openButton.setButton(BUTTON.research, S.researchIcon);
@@ -21,15 +23,36 @@ UiResearchHud.prototype.set = function(world) {
   this.world = world;
 };
 
-UiResearchHud.prototype.draw = function(ctx) {
+UiResearchHud.prototype.draw = function(ctx, time) {
   this.openButton.draw(ctx);
+  
+  const blink = this.completedBlink > time &&
+      Math.floor((this.completedBlink - time) / 300) % 2 == 0;
+  if (blink) {
+    ctx.strokeStyle = COLOR.progressBar;
+    ctx.lineWidth = 2;
+    ctx.strokeRect(this.x + 10, this.y + 10, 40, 40);
+  }
   
   if (this.world.researchQueue.length) {
     const tech = this.world.researchQueue[0];
-    const s = SPRITES.get(tech.sprite);
+    const s = SPRITES.get(tech.sprite ?? S.researchIcon);
     ctx.drawImage(s.image,
         s.x, s.y, s.width, s.height,
-        this.x + 50, this.y + 20, 32, 32);
+        this.x + 60, this.y + 16, 32, 32);
+    const progress = (this.world.researchProgress.get(tech.prototypeName) ?? 0) /
+        tech.amount;
+    ctx.beginPath();
+    ctx.moveTo(this.x + 60, this.y + 50);
+    ctx.lineTo(this.x + 60 + 32 * progress, this.y + 50);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.progressBar;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(this.x + 60 + 32 * progress, this.y + 50);
+    ctx.lineTo(this.x + 92, this.y + 50);
+    ctx.strokeStyle = COLOR.border1;
+    ctx.stroke();
   }
 };
 
@@ -97,6 +120,9 @@ UiResearchScreen.prototype.draw = function(ctx) {
   
   {
     const x = 15, y = 10, w = 63;
+    ctx.lineWidth = 2;
+    ctx.lineCap = "butt";
+    ctx.strokeStyle = COLOR.progressBar;
     for (let i = 0; i < this.world.researchQueue.length; i++) {
       const tech = this.world.researchQueue[i];
       ctx.fillStyle = this.pressedIndex == -i - 6 ?
@@ -105,6 +131,12 @@ UiResearchScreen.prototype.draw = function(ctx) {
       const s = SPRITES.get(tech.icon ?? S.researchIcon);
       ctx.drawImage(s.image, s.x, s.y, s.width, s.height,
           x + i * w + 7, y + 2, 46, 46);
+      const progress = (this.world.researchProgress.get(tech.prototypeName) ?? 0) /
+          tech.amount;
+      ctx.beginPath();
+      ctx.moveTo(x + i * w + 5, y + 50);
+      ctx.lineTo(x + i * w + 5 + 50 * progress, y + 50);
+      ctx.stroke();
     }
   }
   
@@ -133,6 +165,15 @@ UiResearchScreen.prototype.draw = function(ctx) {
     ctx.textAlign = "start";
     ctx.fillStyle = COLOR.primary;
     ctx.fillText(tech.label, x + 90, y + 41);
+    
+    const progress = (this.world.researchProgress.get(tech.prototypeName) ?? 0) /
+        tech.amount;
+    ctx.beginPath();
+    ctx.moveTo(0, y + 76);
+    ctx.lineTo(w * progress, y + 76);
+    ctx.lineWidth = 2;
+    ctx.strokeStyle = COLOR.progressBar;
+    ctx.stroke();
     
     {
       const x = 20, y = 160;
@@ -393,6 +434,7 @@ UiResearchScreen.prototype.touchEnd = function(e) {
   if (this.listScroller.isDragging) {
     this.listScroller.endDrag();
   }
+  const queue = this.world.researchQueue;
   if (this.pressedIndex == -1) {
     this.game.continuePlay();
     navigator.vibrate(SHORT_VIBRATE);
@@ -400,24 +442,27 @@ UiResearchScreen.prototype.touchEnd = function(e) {
     this.selectedTech = this.technologies[this.pressedIndex - 1];
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex == -2) {
-    this.world.researchQueue.push(this.selectedTech.tech);
+    queue.push(this.selectedTech.tech);
+    if (queue.length == 1) {
+      this.world.gameMap.touchEntities(TYPE.lab, STATE.noResearch, this.world.playTime);
+    }
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex == -3) {
-    const pos = this.world.researchQueue.indexOf(this.selectedTech.tech);
-    this.world.researchQueue.splice(pos, 1);
-    this.world.researchQueue.splice(pos - 1, 0, this.selectedTech.tech);
+    const pos = queue.indexOf(this.selectedTech.tech);
+    queue.splice(pos, 1);
+    queue.splice(pos - 1, 0, this.selectedTech.tech);
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex == -4) {
-    const pos = this.world.researchQueue.indexOf(this.selectedTech.tech);
-    this.world.researchQueue.splice(pos, 1);
+    const pos = queue.indexOf(this.selectedTech.tech);
+    queue.splice(pos, 1);
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex == -5) {
-    const pos = this.world.researchQueue.indexOf(this.selectedTech.tech);
-    this.world.researchQueue.splice(pos, 1);
-    this.world.researchQueue.splice(pos + 1, 0, this.selectedTech.tech);
+    const pos = queue.indexOf(this.selectedTech.tech);
+    queue.splice(pos, 1);
+    queue.splice(pos + 1, 0, this.selectedTech.tech);
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex <= -6 && this.pressedIndex > -12) {
-    const tech = this.world.researchQueue[-6 - this.pressedIndex]
+    const tech = queue[-6 - this.pressedIndex]
     this.selectedTech = this.technologies.find(t => t.tech == tech);
     navigator.vibrate(SHORT_VIBRATE);
   } else if (this.pressedIndex <= -12) {

@@ -24,9 +24,8 @@ GMC.serializeWorld = function(world) {
     character: GMC.serializeCharacter(world.character),
     
     researchQueue: world.researchQueue.map(r => r.prototypeName),
-    progress: world.progress,
     technologies: [...world.technologies.values()],
-    startedTechnologies: [...world.startedTechnologies.entries()].flat(),
+    researchProgress: [...world.researchProgress.entries()].flat(),
     
     productionRandom: world.productionRandom.getState(),
   };
@@ -189,6 +188,8 @@ GMC.serializeEntity = function(index, entity, blueprintOnly) {
           minedResource: entity.data.minedResource} : {}),
       ...(entity.type == TYPE.rocketSilo ?
           {progress: entity.data.progress} : {}),
+      ...(entity.type == TYPE.lab ?
+          {tech: entity.data.tech?.prototypeName} : {}),
     }),
   };
 };
@@ -238,7 +239,6 @@ GMC.deserializeWorld = function(w) {
   
   world.researchQueue = w.researchQueue
       .map(n => TECHNOLOGY.get(n));
-  world.progress = w.progress;
   world.technologies = new Set(w.technologies);
   world.unlockedEntities = new Set(w.technologies
       .flatmap(n => TECHNOLOGIES.get(n).unlockEntities));
@@ -248,9 +248,9 @@ GMC.deserializeWorld = function(w) {
         return [...tech.unlockRecipes,
             ...tech.unlockEntities.map(entity => NAME_TO_RECIPE_NAME.get(entity))];
       }));
-  world.startedTechnologies = new Map(
-    Array.from({length: w.startedTechnologies.length},
-      (_, i) => w.startedTechnologies.slice(i * 2, i * 2 + 2)));
+  world.researchProgress = new Map(
+    Array.from({length: w.researchProgress.length / 2},
+      (_, i) => w.researchProgress.slice(i * 2, i * 2 + 2)));
   
   
   world.productionRandom =
@@ -422,6 +422,9 @@ GMC.deserializeEntityCustomFields = function(e, entity) {
           [recipe.inputs.length + i].item = science.inputs[i].item;
       }
     }
+  }
+  if (entity.type == TYPE.lab) {
+    entity.data.tech = TECHNOLOGIES.get(e.tech);
   }
 };
 

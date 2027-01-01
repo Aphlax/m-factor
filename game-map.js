@@ -592,6 +592,18 @@ GameMap.prototype.getEntitiesIn = function(x, y, width, height, entityType) {
   return result;
 };
 
+GameMap.prototype.touchEntities = function(type, state, time) {
+  for (let [x, chunks] of this.chunks.entries()) {
+    for (let [y, chunk] of chunks.entries()) {
+  	  for (let entity of chunk.entities) {
+        if (entity.type == type && entity.state == state) {
+          entity.nextUpdate = time;
+        }
+      }
+    }
+  }
+};
+
 GameMap.prototype.connectEntity = function(entity, time) {
   const isPole = entity.type == TYPE.electricPole;
   const isElectric = isPole ||

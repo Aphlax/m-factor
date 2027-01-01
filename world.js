@@ -18,11 +18,10 @@ function World() {
   this.achievedVictory = false;
   
   this.researchQueue = [];
-  this.progress = 0;
+  this.researchProgress = new Map();
   this.technologies = new Set();
   this.unlockedEntities = new Set();
   this.unlockedRecipes = new Set();
-  this.startedTechnologies = new Map();
   
   this.productionRandom = undefined;
 }
@@ -61,12 +60,6 @@ World.prototype.update = function(dt) {
     scenario(this.gameMap, this.playTime);
     this.setupScenario = false;
   }
-  
-  if (!this.researchQueue.length) return;
-  if (this.progress >= this.researchQueue[0].amount) {
-    const tech = this.researchQueue.shift();
-    this.addTechnology(tech);
-  }
 };
 
 World.prototype.addTechnology = function(tech) {
@@ -79,6 +72,23 @@ World.prototype.addTechnology = function(tech) {
   for (let recipe of tech.unlockRecipes) {
     this.unlockedRecipes.add(recipe);
   }
+  this.researchProgress.delete(tech.prototypeName);
+};
+
+World.prototype.progressTechnology = function(tech) {
+  if (!tech || this.technologies.has(tech.prototypeName)) return false;
+  const progress = (this.researchProgress.get(tech.prototypeName) ?? 0) + 1;
+  if (progress >= tech.amount) {
+    const i = this.researchQueue.indexOf(tech);
+    if (i != -1) {
+      this.researchQueue.splice(i, 1);
+    }
+    this.addTechnology(tech);
+    this.game.ui.research.completedBlink = this.playTime + 900;
+  } else {
+    this.researchProgress.set(tech.prototypeName, progress);
+  }
+  return true;
 };
 
 World.prototype.drawGround = function(ctx) {

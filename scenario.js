@@ -338,6 +338,8 @@ function productionTest(gameMap, time) {
   gameMap.world.addTechnology(TECHNOLOGIES.get("electronics"));
   gameMap.world.addTechnology(TECHNOLOGIES.get("automation-science-pack"));
   gameMap.world.addTechnology(TECHNOLOGIES.get("logistic-science-pack"));
+  gameMap.world.researchQueue.push(TECHNOLOGIES.get("logistics"));
+  gameMap.world.researchProgress.set("logistics", 19);
   
   gameMap.centerView(20, 55);
 };
